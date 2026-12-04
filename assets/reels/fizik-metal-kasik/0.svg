@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 800">
+<style>
+.fizik-metal-kasik-0-scan{animation:fizik-metal-kasik-0-sc 5s linear infinite}
+@keyframes fizik-metal-kasik-0-sc{from{transform:translateY(0)}to{transform:translateY(440px)}}
+.fizik-metal-kasik-0-flow{stroke-dasharray:6 10;animation:fizik-metal-kasik-0-fl 1s linear infinite}
+.fizik-metal-kasik-0-slow{stroke-dasharray:6 10;animation:fizik-metal-kasik-0-fl 4s linear infinite}
+@keyframes fizik-metal-kasik-0-fl{to{stroke-dashoffset:-32}}
+.fizik-metal-kasik-0-glow{animation:fizik-metal-kasik-0-gl 3s ease-in-out infinite alternate}
+@keyframes fizik-metal-kasik-0-gl{from{opacity:.55}to{opacity:1}}
+.fizik-metal-kasik-0-bub{animation:fizik-metal-kasik-0-bb 4s ease-in-out infinite alternate}
+@keyframes fizik-metal-kasik-0-bb{to{transform:translateY(-6px)}}
+.fizik-metal-kasik-0-t{font-family:Helvetica,Arial,sans-serif;font-weight:700}
+
+</style>
+<defs>
+<radialGradient id="fizik-metal-kasik-0-bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#3a2a1e"/><stop offset=".55" stop-color="#1a120d"/><stop offset="1" stop-color="#080507"/></radialGradient>
+<linearGradient id="fizik-metal-kasik-0-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#03020f" stop-opacity=".75"/><stop offset="1" stop-color="#020108"/></linearGradient>
+<filter id="fizik-metal-kasik-0-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="fizik-metal-kasik-0-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="fizik-metal-kasik-0-met" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".45" stop-color="#9aa3b0"/><stop offset="1" stop-color="#4b525e"/></linearGradient>
+<linearGradient id="fizik-metal-kasik-0-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2a86a"/><stop offset=".6" stop-color="#a8682f"/><stop offset="1" stop-color="#6b3d18"/></linearGradient>
+<radialGradient id="fizik-metal-kasik-0-lamp" cx="50%" cy="20%" r="60%"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="450" height="800" fill="url(#fizik-metal-kasik-0-bg)"/>
+<rect x="52" y="140" width="346" height="420" rx="14" fill="#5a3a22"/><rect x="70" y="158" width="310" height="384" rx="8" fill="#2b1c12"/><rect x="70" y="158" width="310" height="384" rx="8" fill="none" stroke="#8a5d38" stroke-width="2" opacity=".6"/><line x1="225" y1="160" x2="225" y2="540" stroke="#8a5d38" stroke-width="4" opacity=".5"/>
+<rect width="450" height="800" fill="url(#fizik-metal-kasik-0-lamp)"/>
+<g transform="rotate(-6 150 330)"><path d="M144 290 L141 500 Q150 516 159 500 L156 290 Z" fill="url(#fizik-metal-kasik-0-met)"/><ellipse cx="150" cy="240" rx="34" ry="52" fill="url(#fizik-metal-kasik-0-met)"/><ellipse cx="140" cy="225" rx="9" ry="26" fill="#ffffff" opacity=".55"/><rect x="147" y="300" width="2.5" height="190" fill="#ffffff" opacity=".45"/></g>
+<g transform="rotate(5 300 330)"><path d="M294 290 L291 500 Q300 516 309 500 L306 290 Z" fill="url(#fizik-metal-kasik-0-wood)"/><ellipse cx="300" cy="240" rx="34" ry="52" fill="url(#fizik-metal-kasik-0-wood)"/><ellipse cx="290" cy="225" rx="9" ry="26" fill="#ffd8a8" opacity=".55"/><rect x="297" y="300" width="2.5" height="190" fill="#ffd8a8" opacity=".45"/>
+<path d="M285 215 Q300 260 312 228" stroke="#7a461c" stroke-width="1.5" fill="none" opacity=".6"/><path d="M296 330 L297 470" stroke="#7a461c" stroke-width="1.2" opacity=".5"/></g>
+<g class="fizik-metal-kasik-0-glow"><circle cx="225" cy="350" r="34" fill="#0d0805" opacity=".7"/><circle cx="225" cy="350" r="34" fill="none" stroke="#ffd9a0" stroke-width="2"/>
+<text class="fizik-metal-kasik-0-t" x="225" y="366" font-size="44" fill="#ffd9a0" text-anchor="middle">?</text></g>
+<rect width="450" height="800" fill="url(#fizik-metal-kasik-0-fade)"/>
+</svg>

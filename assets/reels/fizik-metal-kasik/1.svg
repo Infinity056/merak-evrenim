@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 800">
+<style>
+.fizik-metal-kasik-1-scan{animation:fizik-metal-kasik-1-sc 5s linear infinite}
+@keyframes fizik-metal-kasik-1-sc{from{transform:translateY(0)}to{transform:translateY(440px)}}
+.fizik-metal-kasik-1-flow{stroke-dasharray:6 10;animation:fizik-metal-kasik-1-fl 1s linear infinite}
+.fizik-metal-kasik-1-slow{stroke-dasharray:6 10;animation:fizik-metal-kasik-1-fl 4s linear infinite}
+@keyframes fizik-metal-kasik-1-fl{to{stroke-dashoffset:-32}}
+.fizik-metal-kasik-1-glow{animation:fizik-metal-kasik-1-gl 3s ease-in-out infinite alternate}
+@keyframes fizik-metal-kasik-1-gl{from{opacity:.55}to{opacity:1}}
+.fizik-metal-kasik-1-bub{animation:fizik-metal-kasik-1-bb 4s ease-in-out infinite alternate}
+@keyframes fizik-metal-kasik-1-bb{to{transform:translateY(-6px)}}
+.fizik-metal-kasik-1-t{font-family:Helvetica,Arial,sans-serif;font-weight:700}
+
+</style>
+<defs>
+<radialGradient id="fizik-metal-kasik-1-bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1b1f5e"/><stop offset=".55" stop-color="#0d0c33"/><stop offset="1" stop-color="#05041a"/></radialGradient>
+<linearGradient id="fizik-metal-kasik-1-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#03020f" stop-opacity=".75"/><stop offset="1" stop-color="#020108"/></linearGradient>
+<filter id="fizik-metal-kasik-1-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="fizik-metal-kasik-1-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="fizik-metal-kasik-1-scale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe14d"/><stop offset=".3" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#d92e7a"/><stop offset=".8" stop-color="#3b3fd6"/><stop offset="1" stop-color="#16127a"/></linearGradient>
+<radialGradient id="fizik-metal-kasik-1-sp" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffc35a"/><stop offset="1" stop-color="#d9622a"/></radialGradient>
+</defs>
+<rect width="450" height="800" fill="url(#fizik-metal-kasik-1-bg)"/>
+<rect x="52" y="140" width="346" height="420" rx="14" fill="#2a1d6e"/><rect x="70" y="158" width="310" height="384" rx="8" fill="#1d1658"/><rect x="70" y="158" width="310" height="384" rx="8" fill="none" stroke="#5a4bd0" stroke-width="2" opacity=".6"/><line x1="225" y1="160" x2="225" y2="540" stroke="#5a4bd0" stroke-width="4" opacity=".5"/>
+<g opacity=".5" filter="url(#fizik-metal-kasik-1-blur)"><g transform="rotate(-6 150 330)"><path d="M144 290 L141 500 Q150 516 159 500 L156 290 Z" fill="#f0a23a"/><ellipse cx="150" cy="240" rx="34" ry="52" fill="#f0a23a"/></g><g transform="rotate(5 300 330)"><path d="M294 290 L291 500 Q300 516 309 500 L306 290 Z" fill="#f0a23a"/><ellipse cx="300" cy="240" rx="34" ry="52" fill="#f0a23a"/></g></g>
+<g transform="rotate(-6 150 330)"><path d="M144 290 L141 500 Q150 516 159 500 L156 290 Z" fill="url(#fizik-metal-kasik-1-sp)"/><ellipse cx="150" cy="240" rx="34" ry="52" fill="url(#fizik-metal-kasik-1-sp)"/></g>
+<g transform="rotate(5 300 330)"><path d="M294 290 L291 500 Q300 516 309 500 L306 290 Z" fill="url(#fizik-metal-kasik-1-sp)"/><ellipse cx="300" cy="240" rx="34" ry="52" fill="url(#fizik-metal-kasik-1-sp)"/></g>
+<g stroke="#9fe8ff" stroke-width="2" fill="none" opacity=".55"><path d="M40 122V100H62"/><path d="M410 122V100H388"/><path d="M40 518V540H62"/><path d="M410 518V540H388"/></g><g class="fizik-metal-kasik-1-scan"><rect x="40" y="96" width="370" height="2" fill="#9fe8ff" opacity=".18"/></g><rect x="395" y="180" width="8" height="180" rx="4" fill="url(#fizik-metal-kasik-1-scale)" opacity=".9"/><text class="fizik-metal-kasik-1-t" x="56" y="128" font-size="13" fill="#9fe8ff" opacity=".8" letter-spacing="2">TERMAL</text>
+<g class="fizik-metal-kasik-1-glow"><rect x="102" y="420" width="80" height="34" rx="17" fill="#0d0c33" stroke="#ffc35a"/><text class="fizik-metal-kasik-1-t" x="142" y="443" font-size="18" fill="#ffc35a" text-anchor="middle">21°C</text>
+<rect x="268" y="420" width="80" height="34" rx="17" fill="#0d0c33" stroke="#ffc35a"/><text class="fizik-metal-kasik-1-t" x="308" y="443" font-size="18" fill="#ffc35a" text-anchor="middle">21°C</text>
+<text class="fizik-metal-kasik-1-t" x="225" y="443" font-size="22" fill="#ffffff" text-anchor="middle">=</text></g>
+<rect width="450" height="800" fill="url(#fizik-metal-kasik-1-fade)"/>
+</svg>
