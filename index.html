@@ -813,23 +813,30 @@ function killReels(){CTRLS.forEach(c=>c.destroy());CTRLS=[];if(window.__io){wind
 
 /* video reels */
 /* Tek, paylaşılan oynatıcılar: telefonda bir kez dokunuşla açılınca sonraki videolar da sesli oynar */
-const KVID=document.createElement('video');KVID.playsInline=true;KVID.setAttribute('playsinline','');KVID.preload='auto';
+const mkVid=()=>{const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.muted=true;return v};
+const KVID=mkVid(),VPOOL=[KVID,mkVid(),mkVid()];let VACT=null;const VPREP={};/* reelId -> video; video.__r -> reelId */
+function vFor(r){let v=VPREP[r.id];if(v&&v.__r===r.id)return v;
+  v=VPOOL.filter(x=>x!==VACT).sort((x,y)=>(x.__t||0)-(y.__t||0))[0];if(v.__r)delete VPREP[v.__r];
+  v.__r=r.id;v.__t=performance.now();v.__warm=false;v.muted=true;v.src=r.video;try{v.load()}catch(e){}VPREP[r.id]=v;return v}
+function vWarm(r){const v=vFor(r);v.__t=performance.now();if(v.__warm||v===VACT)return;v.__warm=true;
+  const go=()=>{if(v===VACT||v.__r!==r.id)return;v.muted=true;const p=v.play();p&&p.then(()=>{if(v!==VACT){v.pause();try{v.currentTime=0}catch(e){}}}).catch(()=>{})};
+  if(v.readyState>=2)go();else v.addEventListener('loadeddata',go,{once:true})}
 const KAUD=new Audio();KAUD.preload='auto';
 let MEDIA_OK=false,SOUND_ON=true;
 function sharedAudio(src){KAUD.pause();KAUD.src=src;KAUD.muted=!SOUND_ON;return KAUD}
-function unlockMedia(){if(MEDIA_OK)return;MEDIA_OK=true;[KVID,KAUD].forEach(m=>{try{if(!m.src)m.load();const p=m.play();p&&p.catch(()=>{});if(!m.src)m.pause()}catch(e){}})}
+function unlockMedia(){if(MEDIA_OK)return;MEDIA_OK=true;[...VPOOL,KAUD].forEach(m=>{try{if(!m.src)m.load();const p=m.play();p&&p.catch(()=>{});if(!m.src)m.pause()}catch(e){}})}
 document.addEventListener('touchend',unlockMedia,{passive:true});document.addEventListener('click',unlockMedia);
-const WARM={};function warm(r){if(!r||!r.video||WARM[r.id])return;WARM[r.id]=1;const v=document.createElement('video');v.preload='auto';v.muted=true;v.src=r.video;v.load();const i=new Image();i.src=r.frames[0]}
+function warm(r){if(!r||!r.video)return;vWarm(r);const i=new Image();i.src=r.frames[0]}
 const _reelHTML=reelHTML,_mountReel=mountReel;
 reelHTML=function(r){if(!r.video)return _reelHTML(r);return `<div class="reel vreel" data-reel="${r.id}"><img class="vposter" src="${r.frames[0]}" alt=""><div class="vslot"></div><div class="vbar"><i></i></div><div class="rside"><button data-like aria-label="Beğen" class="${S.liked[r.id]?'on':''}">${HEART}</button><button aria-label="Kaydet">${SAVE}</button></div><button class="vmute" hidden>🔇 Sesi aç</button><div class="paused" hidden><span>${PLAY}</span></div><div class="stopq" hidden></div></div>`};
 mountReel=function(el,r,o={}){if(!r.video)return _mountReel(el,r,o);
-  const v=KVID,ac=new AbortController(),on=(ev,fn)=>v.addEventListener(ev,fn,{signal:ac.signal});
+  const v=vFor(r);VACT=v;v.__t=performance.now();const ac=new AbortController(),on=(ev,fn)=>v.addEventListener(ev,fn,{signal:ac.signal});
   CTRLS.filter(c=>c.shared).forEach(c=>c.destroy());CTRLS=CTRLS.filter(c=>!c.shared);
-  v.pause();el.querySelector('.vslot').appendChild(v);v.muted=!SOUND_ON;v.src=r.video;v.currentTime=0;
+  VPOOL.forEach(x=>{if(x!==v&&!x.paused)x.pause()});v.pause();el.querySelector('.vslot').appendChild(v);v.muted=!SOUND_ON;try{if(v.currentTime>.05)v.currentTime=0}catch(e){}
   const pz=el.querySelector('.paused'),bar=el.querySelector('.vbar i'),sq=el.querySelector('.stopq'),mb=el.querySelector('.vmute'),pst=el.querySelector('.vposter');
   const C={el,r,ended:false,stopped:false,qDone:!r.vq,raf:0,shared:true};
   const watch=()=>{cancelAnimationFrame(C.raf);if(v.paused||C.qDone)return;if(v.currentTime>=r.vq.at){v.pause();showQ();return}C.raf=requestAnimationFrame(watch)};
-  on('playing',()=>{pst.style.opacity=0;watch()});
+  on('playing',()=>{pst.style.opacity=0;watch()});if(v.readyState>=2)pst.style.opacity=0;else on('loadeddata',()=>{pst.style.opacity=0});
   function showQ(){C.stopped=true;el.classList.add('asking');const q=r.vq;sq.hidden=false;sq.innerHTML=`<small>DUR, TAHMİN ET</small><h5>${esc(q.q)}</h5><div class="opts">${q.o.map((x,i)=>`<button class="opt" data-sa="${i}"><span class="n">${i+1}</span>${esc(x)}</button>`).join('')}</div><p></p>`}
   function answerQ(k){const q=r.vq,ok=k===q.c;sq.querySelectorAll('[data-sa]').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('ok');else if(j===k)b.classList.add('no')});
     sq.querySelector('p').textContent=ok?'Doğru tahmin! +2 puan':'Çoğu kişi böyle düşünüyor. Şimdi izle…';beep(ok);if(ok)addXp(2);
@@ -841,7 +848,7 @@ mountReel=function(el,r,o={}){if(!r.video)return _mountReel(el,r,o);
   C.pause=u=>{v.pause();if(u)pz.hidden=false};
   C.skip=()=>{v.pause();C.qDone=true;sq.hidden=true;el.classList.remove('asking');C.stopped=false;if(!C.ended){C.ended=true;bar.style.width='100%';if(o.onEnd)o.onEnd(C)}};
   C.replay=()=>{C.ended=false;C.qDone=!r.vq;v.currentTime=0;C.play_()};
-  C.destroy=()=>{C.dead=true;cancelAnimationFrame(C.raf);ac.abort();v.pause();if(v.parentNode===el.querySelector('.vslot'))v.remove()};
+  C.destroy=()=>{C.dead=true;cancelAnimationFrame(C.raf);ac.abort();v.pause();v.muted=true;if(VACT===v)VACT=null;if(v.parentNode===el.querySelector('.vslot'))v.remove()};
   mb.addEventListener('click',e=>{e.stopPropagation();SOUND_ON=true;v.muted=false;mb.hidden=true;if(v.paused)C.play_()});
   el.addEventListener('click',e=>{const sa=e.target.closest('[data-sa]');if(sa){if(!sa.disabled)answerQ(+sa.dataset.sa);return}if(e.target.closest('.stopq'))return;const lk=e.target.closest('[data-like]');if(lk){S.liked[r.id]=!S.liked[r.id];lk.classList.toggle('on');return}
     if(e.target.closest('button'))return;if(C.ended)return;if(v.muted&&!mb.hidden){mb.click();return}v.paused?C.play_():C.pause(true)});
@@ -868,7 +875,7 @@ function vKesfet(){if(!KF.items.length)kfMore(10);
   return `<div class="kwrap"><div class="feed" id="kfeed">${KF.items.map(kfSlot).join('')}</div><div class="kchips cps" id="kchips">${chips}</div></div>`}
 function setupKesfet(){const feed=document.getElementById('kfeed');if(!feed)return;let cur=null,curC=null,pend=0;const chips=document.getElementById('kchips');
   const deact=()=>{if(curC){curC.destroy();CTRLS=CTRLS.filter(c=>c!==curC);curC=null}if(cur&&cur.dataset.r)cur.innerHTML=kfPoster(R[cur.dataset.r])};
-  const ahead=i=>{for(let k=i+1;k<=i+2&&k<KF.items.length;k++){const x=KF.items[k];if(x.startsWith('r:'))warm(R[x.slice(2)]);else{const im=new Image();void im}}};
+  const ahead=i=>{for(let k=Math.max(0,i-1);k<=i+3&&k<KF.items.length;k++){if(k===i)continue;const x=KF.items[k];if(x.startsWith('r:'))warm(R[x.slice(2)]);else{const im=new Image();void im}}};
   const act=sl=>{if(sl===cur)return;deact();cur=sl;const i=+sl.dataset.i;
     if(sl.dataset.r){const r=R[sl.dataset.r];sl.innerHTML=reelHTML(r);const el=sl.querySelector('.reel');
       curC=mountReel(el,r,{onEnd:c=>{const x='r:'+r.id;if(!S.seen.includes(x)){S.seen.push(x);addXp(1);toast('+1 puan · kartlarına eklendi');scheduleSave()}
@@ -876,8 +883,9 @@ function setupKesfet(){const feed=document.getElementById('kfeed');if(!feed)retu
     ahead(i);
     if(i>=KF.items.length-4){const n0=KF.items.length;kfMore(6);feed.insertAdjacentHTML('beforeend',KF.items.slice(n0).map((x,k)=>kfSlot(x,n0+k)).join(''));feed.querySelectorAll('.slot').forEach((s,k)=>{if(k>=n0)io.observe(s)})}};
   /* hızlı kaydırmada aradakileri yükleme: öğe 140 ms ekranda kalırsa başlat */
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.75){clearTimeout(pend);const t=en.target;pend=setTimeout(()=>act(t),140)}else if(en.target===cur&&en.intersectionRatio<.3&&curC){curC.pause()}}),{root:feed,threshold:[.3,.75]});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){clearTimeout(pend);const t=en.target;pend=setTimeout(()=>act(t),40)}else if(en.target===cur&&en.intersectionRatio<.3&&curC){curC.pause()}}),{root:feed,threshold:[.3,.6]});
   window.__io=io;feed.querySelectorAll('.slot').forEach(s=>io.observe(s));
+  {const i0=Math.round((KF.top||0)/(feed.clientHeight||1));KF.items.slice(i0,i0+3).forEach(x=>{if(x.startsWith('r:'))warm(R[x.slice(2)])})}
   feed.addEventListener('click',e=>{const nx=e.target.closest('[data-knext]');if(nx){e.stopPropagation();feed.scrollTo({top:(+nx.dataset.knext+1)*feed.clientHeight,behavior:'smooth'});return}
     const b=e.target.closest('[data-kq]');if(!b||b.disabled)return;e.stopPropagation();const [i,k]=b.dataset.kq.split(':').map(Number),x=KF.items[i],q=QS[x.slice(2)];
     KF.ans[i]=k;const ok=k===q.correct;beep(ok);if(ok)addXp(2);if(!S.seen.includes(x))S.seen.push(x);scheduleSave();const el=document.getElementById('kq'+i);el.innerHTML=kfCard(x,i);el.classList.add(ok?'okf':'badf')});
