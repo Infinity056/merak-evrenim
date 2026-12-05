@@ -732,32 +732,32 @@ html,body{-webkit-tap-highlight-color:transparent}
 .ygch{border:2px solid rgba(255,255,255,.2);background:none;color:#fff;border-radius:12px;padding:6px 10px;font:800 12px Nunito;cursor:pointer}
 /* harita */
 .ym{padding:4px 16px 0;display:flex;flex-direction:column;align-items:center}
-.ymh{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:18px;background:#3b7bd8;box-shadow:0 5px 0 #275aa6;margin:4px 0 46px;color:#fff}
+.ymh{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:18px;background:var(--c,#3b7bd8);box-shadow:0 5px 0 var(--cd,#275aa6);margin:4px 0 46px;color:#fff}
 .ymh b{display:block;font:900 17px Nunito}.ymh small{font:800 13px Nunito;opacity:.85}
 .ymn{position:relative;display:flex;flex-direction:column;align-items:center;transform:translateX(var(--x));margin-bottom:44px;width:180px}
 .ymn p{margin:8px 0 0;text-align:center;line-height:1.2}
 .ymn p b{display:block;font:900 14px Nunito;color:#fff}.ymn p small{font:700 12px Nunito;color:#a9a2cc}
-.ymb{width:72px;height:66px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:#3b7bd8;box-shadow:0 7px 0 #275aa6;color:#fff;transition:transform 80ms,box-shadow 80ms}
+.ymb{width:72px;height:66px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:var(--c,#3b7bd8);box-shadow:0 7px 0 var(--cd,#275aa6);color:#fff;transition:transform 80ms,box-shadow 80ms}
 .ymb b{font:900 26px Nunito}
-.ymb:active{transform:translateY(5px);box-shadow:0 2px 0 #275aa6}
+.ymb:active{transform:translateY(5px);box-shadow:0 2px 0 var(--cd,#275aa6)}
 .ymb.ok{background:#ffc93c;box-shadow:0 7px 0 #d99a00}
-.ymb.cur{box-shadow:0 7px 0 #275aa6,0 0 0 7px rgba(79,200,255,.25);animation:ypulse 1.6s ease-in-out infinite}
+.ymb.cur{box-shadow:0 7px 0 var(--cd,#275aa6),0 0 0 7px rgba(79,200,255,.25);animation:ypulse 1.6s ease-in-out infinite}
 .ymb.lock{background:#3a3560;box-shadow:0 7px 0 #24203f;color:#7d76a8}
 .ymb.proj{background:#3a3560;box-shadow:0 7px 0 #24203f}.ymb.proj.cur{background:#ffc93c;box-shadow:0 7px 0 #d99a00}
-.ybub{position:absolute;top:-30px;background:#fff;color:#3b7bd8;font:900 12px Nunito;letter-spacing:.06em;padding:5px 10px;border-radius:10px;box-shadow:0 3px 0 #d6d0f0;animation:ybob 1.4s ease-in-out infinite}
+.ybub{position:absolute;top:-30px;background:#fff;color:var(--c,#3b7bd8);font:900 12px Nunito;letter-spacing:.06em;padding:5px 10px;border-radius:10px;box-shadow:0 3px 0 #d6d0f0;animation:ybob 1.4s ease-in-out infinite}
 .ybub::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
-@keyframes ypulse{50%{box-shadow:0 7px 0 #275aa6,0 0 0 12px rgba(79,200,255,.12)}}
+@keyframes ypulse{50%{box-shadow:0 7px 0 var(--cd,#275aa6),0 0 0 12px rgba(79,200,255,.12)}}
 @keyframes ybob{50%{transform:translateY(-4px)}}
 /* ders */
 .yds{background:#fff;color:#2b2438}
 .yds .top{position:relative}.yds .x{position:static}
-.yds .bar i{background:#3b7bd8}
+.yds .bar i{background:var(--c,#3b7bd8)}
 .ydn{font:900 13px Nunito;color:#8a84a0;flex:none}
 .yds .body{padding:6px 18px 20px}
 .yds h3{font:900 22px/1.25 Nunito;margin:10px 0 8px}
 .yds p{font:700 16px/1.5 Nunito;color:#4a4458;margin:0 0 10px}
 .yr ul{margin:0 0 14px;padding-left:20px}.yr li{font:700 16px/1.5 Nunito;color:#4a4458;margin-bottom:8px}
-.yds code{font:700 14px ui-monospace,Menlo,monospace;background:#eef3fc;color:#275aa6;padding:1px 5px;border-radius:6px}
+.yds code{font:700 14px ui-monospace,Menlo,monospace;background:#eef3fc;color:var(--cd,#275aa6);padding:1px 5px;border-radius:6px}
 .ycode{border-radius:16px;background:#1d1a33;color:#fff;overflow:hidden}
 .ycode small,.yterm small{display:block;font:900 11px Nunito;letter-spacing:.08em;color:#8f88b0;padding:10px 14px 0}
 .ycode pre,.yterm pre{margin:0;padding:6px 14px 12px;font:600 15px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -770,7 +770,7 @@ html,body{-webkit-tap-highlight-color:transparent}
 .yterm.ok{border-color:#2fc48d}.yterm.ok pre{color:#7ef0b5}
 .yterm.warn{border-color:#ffc93c}.yterm.err{border-color:#ff4b4b}.yterm.err pre{color:#ff9b9b}
 .ymsg.ok{background:#d7ffb8;color:#2d6b00!important}.ymsg.warn{background:#fff3c4;color:#7a5800!important}.ymsg.err{background:#ffdfe0;color:#a11!important}
-.ys>small{display:block;font:900 12px Nunito;letter-spacing:.1em;color:#3b7bd8;margin-top:10px}
+.ys>small{display:block;font:900 12px Nunito;letter-spacing:.1em;color:var(--c,#3b7bd8);margin-top:10px}
 .ys h3{white-space:normal}
 .ys .opt{margin-bottom:10px}
 .ys .opt.ok{background:#d7ffb8;border-color:#58cc02;box-shadow:0 4px 0 #58a700}
@@ -806,7 +806,7 @@ html,body{-webkit-tap-highlight-color:transparent}
 #ycode{position:relative;display:block;width:100%;min-height:170px;resize:none;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:#ffd43b;outline:none;overflow:auto;font-size:15px}
 #ycode::selection{background:rgba(79,200,255,.35);-webkit-text-fill-color:transparent}
 .yed.big #ycode{min-height:320px}
-.yed:focus-within{border-color:#3b7bd8}
+.yed:focus-within{border-color:var(--c,#3b7bd8)}
 .ykeys{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#1d1a33;scrollbar-width:none}.ykeys::-webkit-scrollbar{display:none}
 .yky{flex:none;min-width:40px;height:38px;padding:0 10px;border:0;border-radius:10px;background:#3a3560;color:#fff;font:700 15px ui-monospace,Menlo,monospace;box-shadow:0 3px 0 #15122a;cursor:pointer}
 .yky:active{transform:translateY(2px);box-shadow:0 1px 0 #15122a}
@@ -820,7 +820,7 @@ html,body{-webkit-tap-highlight-color:transparent}
 .ymsg b{font:900 15px Nunito}.ymsg span{font:700 14px/1.45 Nunito}
 .ymsg.ok{background:#d7ffb8;color:#2d6b00}.ymsg.warn{background:#fff3c4;color:#7a5800}.ymsg.err{background:#ffdfe0;color:#a11}
 .yhelp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:flex-start}
-.ylink{display:inline-flex;align-items:center;gap:6px;border:2px solid #e3defa;background:#fff;border-radius:12px;padding:8px 12px;font:800 14px Nunito;color:#3b7bd8;cursor:pointer;box-shadow:0 3px 0 #e3defa}
+.ylink{display:inline-flex;align-items:center;gap:6px;border:2px solid #e3defa;background:#fff;border-radius:12px;padding:8px 12px;font:800 14px Nunito;color:var(--c,#3b7bd8);cursor:pointer;box-shadow:0 3px 0 #e3defa}
 .yhint{display:flex;gap:8px;align-items:flex-start;width:100%;background:#fff8dc;border:2px solid #ffe08a;border-radius:12px;padding:10px 12px;font:700 14px/1.45 Nunito;color:#5e4a00}.yhint svg{flex:none;margin-top:1px}
 .yds .skip{background:none;border:0;color:#8a84a0;font:800 14px Nunito;padding:6px;cursor:pointer}
 /* ders sonu + harita sonu */
@@ -833,6 +833,85 @@ html,body{-webkit-tap-highlight-color:transparent}
 .yfin{width:100%;text-align:center;padding:14px;border-radius:18px;background:rgba(255,201,60,.14);border:2px solid #ffc93c;color:#fff;display:flex;flex-direction:column;gap:4px}
 .yfin b{font:900 17px Nunito;color:#ffc93c}.yfin span{font:700 13px Nunito;color:#d9d3f2}
 @media (prefers-reduced-motion:reduce){.ymb.cur,.ybub,.ycar{animation:none;opacity:1}}
+
+/* kariyer yolları: görseller */
+.yart{margin-top:6px;animation:yfade .5s ease both}
+@keyframes yfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.zphl{outline:3px solid #ffd43b;outline-offset:2px;border-radius:10px}
+.zpc{border:2px solid #e3defa;border-radius:18px;overflow:hidden;background:#fff;color:#2b2438;text-align:left}
+.zpb{height:58px;background:linear-gradient(120deg,var(--c,#3b7bd8),#7b61ff)}
+.zpa{width:64px;height:64px;border-radius:50%;margin:-34px 0 0 14px;border:4px solid #fff;background:#ffc93c;display:grid;place-items:center;font:900 22px Nunito;color:#2b2438}
+.zpa.sm{width:42px;height:42px;margin:0;border-width:0;font-size:15px;flex:none}
+.zpt{padding:6px 14px 12px;display:flex;flex-direction:column;gap:2px}
+.zpt b{font:900 18px Nunito}.zpt span{font:700 14px/1.35 Nunito;color:#2b2438;padding:1px 2px}.zpt small{font:700 12px Nunito;color:#8a84a0}
+.zps{border-top:2px solid #f0edfb;padding:10px 14px 12px}
+.zps small{display:block;font:900 12px Nunito;color:#2b2438;margin-bottom:2px}.zps p{margin:0!important;font:700 14px/1.45 Nunito!important;color:#4a4458!important;white-space:pre-wrap}
+.zps em{font-style:normal;color:#8a84a0}.zpr{display:block;font:800 13px Nunito;margin-bottom:2px}
+.mcv{background:#fff;border:2px solid #e3defa;border-radius:6px;padding:16px 16px 12px;color:#2b2438;box-shadow:0 6px 0 #ece8fb;text-align:left}
+.mcvh{text-align:center;padding-bottom:8px;border-bottom:2px solid #2b2438;margin-bottom:8px}.mcvh b{display:block;font:900 19px Nunito;letter-spacing:.02em}.mcvh small{font:700 11px Nunito;color:#6c6680}
+.mcvs{padding:4px 2px 6px}.mcvs small{display:block;font:900 10.5px Nunito;letter-spacing:.12em;color:var(--c,#3b7bd8);border-bottom:1px solid #eee;margin-bottom:4px;padding-bottom:2px}
+.mcvs p{margin:0 0 2px!important;font:700 12.5px/1.4 Nunito!important;color:#3a3446!important;white-space:pre-wrap}.mcvs p span{float:right;color:#8a84a0}
+.mcvl{display:block;height:7px;border-radius:4px;background:#eeebf8;margin:5px 0}.mcvl:nth-child(odd){width:80%}
+.mnc{border:2px solid #e3defa;border-radius:18px;padding:12px;background:#fff;text-align:left}
+.mnh{display:flex;gap:10px;align-items:center}.mnh b{display:block;font:900 15px Nunito}.mnh small{font:700 12px Nunito;color:#8a84a0}
+.mnn{margin:10px 0;background:#f6f4ff;border-radius:12px;padding:8px 10px}.mnn small{font:900 11px Nunito;color:#8a84a0}.mnn p{margin:2px 0 0!important;font:700 14px/1.45 Nunito!important}
+.mnb{text-align:right}.mnb span{display:inline-block;background:var(--c,#3b7bd8);color:#fff;font:900 13px Nunito;border-radius:20px;padding:6px 16px}
+.ycmp{display:grid;gap:8px;margin:4px 0 6px}
+.ycb,.ycg{border-radius:14px;padding:9px 12px;text-align:left}.ycb{background:#ffeceb;border:2px solid #ffc9c5}.ycg{background:#e8fbdc;border:2px solid #b8eb98}
+.ycb small,.ycg small{font:900 11px Nunito;letter-spacing:.08em}.ycb small{color:#c0392b}.ycg small{color:#2d7a00}
+.ycb p,.ycg p{margin:2px 0 0!important;font:700 14.5px/1.4 Nunito!important;color:#2b2438!important}.ycb p{text-decoration:line-through;text-decoration-color:rgba(192,57,43,.45)}
+.ycross{display:flex;flex-direction:column;gap:7px;background:#fff;border:2px solid #e3defa;border-radius:18px;padding:12px 14px}
+.ycross span{display:flex;gap:10px;align-items:center;font:800 15px Nunito;color:#2b2438}.ycross span.no{color:#8a84a0;text-decoration:line-through}
+.ycross i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 13px Nunito;font-style:normal;color:#fff;background:#58cc02}.ycross .no i{background:#ff4b4b}
+/* yazma görevi */
+.ywf{display:block;margin:10px 0 0}
+.ywf span{display:flex;justify-content:space-between;font:900 13px Nunito;color:#2b2438;margin-bottom:4px}.ywf em{font-style:normal;color:#a49dbf;font-weight:800}
+.ywf textarea,.ywf input{display:block;width:100%;border:2px solid #e3defa;border-radius:14px;padding:10px 12px;font:700 16px/1.45 Nunito;color:#2b2438;background:#fbfaff;resize:vertical;outline:none;box-shadow:0 3px 0 #ece8fb}
+.ywf textarea:focus,.ywf input:focus{border-color:var(--c,#3b7bd8);background:#fff}
+.ywk{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ywk li{display:flex;gap:8px;align-items:center;font:800 14px/1.3 Nunito;color:#8a84a0;transition:color .2s}
+.ywk li i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #d8d2ef;display:grid;place-items:center;transition:all .2s}.ywk li i svg{width:14px;height:14px;opacity:0}
+.ywk li.on{color:#2d6b00}.ywk li.on i{background:#58cc02;border-color:#58cc02}.ywk li.on i svg{opacity:1}
+.ywk li.bad{color:#c62828}.ywk li.bad i{border-color:#ff4b4b}
+.yw .ylink{margin-top:12px}
+.ywex{margin-top:12px;background:#f6f4ff;border-radius:14px;padding:10px 12px}.ywex small{font:900 11px Nunito;letter-spacing:.08em;color:#8a84a0}.ywex p{margin:2px 0 0!important;font-size:15px!important}
+.ypv{margin-top:14px}.ypv>small{display:block;font:900 11px Nunito;letter-spacing:.08em;color:#8a84a0;margin-bottom:6px}
+/* sıralama */
+.yoa{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.yoa li.emp{display:flex;align-items:center;gap:10px;height:50px;border:2px dashed #d8d2ef;border-radius:14px;padding:0 12px}
+.yoa li.emp span,.yoi span{flex:none;width:26px;height:26px;border-radius:8px;background:#f0edfb;display:grid;place-items:center;font:900 13px Nunito;color:#8a84a0}
+.yoi{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;border:2px solid var(--c,#3b7bd8);border-radius:14px;padding:0 12px;background:#fff;font:800 15px Nunito;color:#2b2438;box-shadow:0 3px 0 var(--cd,#275aa6);cursor:pointer;text-align:left}
+.yoi.ok{border-color:#58cc02;box-shadow:0 3px 0 #58a700;background:#effde5}.yoi.no{border-color:#ff4b4b;box-shadow:0 3px 0 #ea2b2b;background:#fff0f0}
+.yop{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.yoc{border:2px solid #e3defa;border-radius:14px;padding:10px 14px;background:#fff;font:800 15px Nunito;color:#2b2438;box-shadow:0 3px 0 #e3defa;cursor:pointer}
+.yoc:active,.yoi:active{transform:translateY(2px);box-shadow:none}
+.yo .ylink,.yo .ymsg,.yo .ysw{margin-top:12px}
+/* excel */
+.xfb{display:flex;align-items:center;gap:6px;border:2px solid #d5ead9;border-radius:14px;padding:4px 4px 4px 6px;background:#fff;margin-top:6px}
+.xfb:focus-within{border-color:var(--c,#21a366)}
+.xfb b{flex:none;font:900 13px ui-monospace,Menlo,monospace;color:#fff;background:var(--c,#21a366);border-radius:8px;padding:5px 7px}
+.xfb i{flex:none;font:italic 800 14px Georgia,serif;color:#8a84a0}
+#xin{flex:1;min-width:0;border:0;outline:none;font:700 17px ui-monospace,Menlo,monospace;color:#2b2438;background:transparent;height:40px}
+.xfb .yico{background:#f0edfb;color:#8a84a0}
+.yx .ykeys{background:transparent;padding:8px 0}
+.yx .yky{background:#eaf6ee;color:#14532d;box-shadow:0 3px 0 #c9e6d2;font-size:14px}
+.xg{overflow-x:auto;border:2px solid #d5ead9;border-radius:12px;margin-top:4px;-webkit-overflow-scrolling:touch}
+.xg table{border-collapse:collapse;width:100%;font:700 14px Nunito;color:#2b2438}
+.xg th{background:#f1f5f2;color:#7a8a7f;font:800 12px Nunito;padding:4px 6px;border:1px solid #dfe8e2;min-width:24px}
+.xg td{border:1px solid #e3ebe5;padding:7px 8px;white-space:nowrap;background:#fff;cursor:pointer;transition:background .15s}
+.xg td.n{text-align:right;font-variant-numeric:tabular-nums}
+.xg td.fm{color:#157a4a}
+.xg td.tg{outline:2px dashed #f0a500;outline-offset:-3px;background:#fff9e6;text-align:center;color:#b07800;font-weight:900}
+.xg td.dn{background:#eef6ff;color:#1d4f91;outline-color:#4f8ff0}.xg td.ok{background:#e3f9d4;color:#2d6b00;outline:2px solid #58cc02;outline-offset:-3px}.xg td.er{background:#ffe6e6;color:#c62828;outline-color:#ff4b4b}
+.xg td.tap{background:#d7f0ff}
+.xg.sm{margin:0;background:#fff}.xg.sm td{cursor:default}.xg.sm td.hi{background:#e9f7ee;outline:2px solid var(--c,#21a366);outline-offset:-2px}
+.xtip{font:700 13px Nunito!important;color:#8a84a0!important;margin:6px 0 0!important}
+/* proje sonu */
+.ypv.big{margin-top:6px}
+.ycopyb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;border:2px solid var(--c,#3b7bd8);border-radius:14px;background:#fff;color:var(--cd,#275aa6);padding:11px;font:900 15px Nunito;box-shadow:0 4px 0 var(--cd,#275aa6);cursor:pointer}
+.ycopyb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--cd,#275aa6)}
+.yraw{margin-top:10px}.yraw summary{font:800 14px Nunito;color:#8a84a0;cursor:pointer}.yraw pre{white-space:pre-wrap;font:600 13px/1.5 ui-monospace,Menlo,monospace;background:#f6f4ff;border-radius:12px;padding:10px;user-select:text;-webkit-user-select:text}
+@media (prefers-reduced-motion:reduce){.yart{animation:none}}
 </style></head><body>
 <div class="stage"><div class="side"><span class="k">Taslak C · Evrenim</span><h1>Konunu seç ya da rastgele keşfet</h1><p>Evrenim kişisel evren haritan: 7 gezegen (kategori), 22 alt konu, her alt konu bir ders. Yanında "Beni şaşırt" çarkı rastgele yeni bir merak getiriyor. İçerik: merak.'ın 109 soru kartı ve Çınar'ın 160 videosu.</p><div class="anno"><b>Bu ekranda</b><span id="anno"></span></div><a class="alt" href="#" id="reset">↺ Baştan başlat</a></div>
 <div class="phone"><div id="app"></div></div></div>
@@ -1965,12 +2044,286 @@ async function run(src,io){const prog=parse(src.endsWith('\n')?src:src+'\n');con
   try{await exec(prog,null)}catch(x){if(x instanceof Brk)throw new PyErr('SyntaxError',"'break' outside loop",'break sadece bir döngünün içinde kullanılır.',line);if(x instanceof Cnt)throw new PyErr('SyntaxError',"'continue' not properly in loop",'continue sadece bir döngünün içinde kullanılır.',line);if(x instanceof Ret)throw new PyErr('SyntaxError',"'return' outside function",'return sadece bir fonksiyonun içinde kullanılır.',line);throw x}}
 return {run,PyErr}})();
 
+/* ---------- mini Excel: derslerdeki formüller için hesap motoru ---------- */
+const XL=(()=>{
+const COLS='ABCDEFGHIJ';
+class XErr extends Error{constructor(code,tr){super(code);this.code=code;this.tr=tr}}
+const isE=v=>v!==null&&typeof v==='object'&&'e' in v;
+const E=c=>({e:c});
+const FN={TOPLA:'sum',SUM:'sum',ORTALAMA:'avg',AVERAGE:'avg',MAK:'max',MAX:'max','MİN':'min',MIN:'min','BAĞ_DEĞ_SAY':'count',COUNT:'count','BAĞ_DEĞ_DOLU_SAY':'counta',COUNTA:'counta','EĞER':'if',IF:'if','EĞERSAY':'countif',COUNTIF:'countif',ETOPLA:'sumif',SUMIF:'sumif','EĞERORTALAMA':'avgif',AVERAGEIF:'avgif',YUVARLA:'round',ROUND:'round','DÜŞEYARA':'vlookup',VLOOKUP:'vlookup',VE:'and',AND:'and',YADA:'or',OR:'or','BİRLEŞTİR':'concat',CONCAT:'concat',CONCATENATE:'concat','ARALIKBİRLEŞTİR':'concat',UZUNLUK:'len',LEN:'len'};
+const fnOf=n=>{const t=n.toLocaleUpperCase('tr').replace(/\./g,'_'),e=n.toUpperCase().replace(/\./g,'_');return FN[t]||FN[e]||null};
+const L='A-Za-zÇĞİÖŞÜçğıöşü_';
+function tok(f){const T=[];let i=0;f=f.replace(/[“”„″]/g,'"');
+  while(i<f.length){const c=f[i],r=f.slice(i);let m;
+    if(c===' '){i++;continue}
+    if((m=r.match(/^\$?[A-Za-z]\$?\d+(?::\$?[A-Za-z]\$?\d+)?/))&&!new RegExp('^['+L+'(0-9]').test(r.slice(m[0].length))){T.push({t:'ref',v:m[0].toUpperCase()});i+=m[0].length;continue}
+    if((m=r.match(/^\d+(?:\.\d+)?/))){T.push({t:'num',v:parseFloat(m[0])});i+=m[0].length;continue}
+    if(c==='"'){const j=f.indexOf('"',i+1);if(j<0)throw new XErr('#DEĞER!','Tırnak kapanmamış. Yazıyı " ile açtıysan " ile kapat.');T.push({t:'str',v:f.slice(i+1,j)});i=j+1;continue}
+    if((m=r.match(new RegExp('^['+L+']['+L+'0-9.]*')))){const up=m[0].toLocaleUpperCase('tr'),en=m[0].toUpperCase(),nx=r.slice(m[0].length).trimStart()[0];
+      if(nx!=='('&&(up==='DOĞRU'||en==='TRUE'))T.push({t:'bool',v:true});else if(nx!=='('&&(up==='YANLIŞ'||en==='FALSE'))T.push({t:'bool',v:false});else T.push({t:'name',v:m[0]});i+=m[0].length;continue}
+    const two=r.slice(0,2);if(['<>','<=','>='].includes(two)){T.push({t:'op',v:two});i+=2;continue}
+    if('+-*/^&=<>(),;:%'.includes(c)){T.push({t:'op',v:c});i++;continue}
+    throw new XErr('#AD?',`"${c}" işaretini Excel tanımıyor.`)}
+  return T}
+function parse(f){const T=tok(f);let i=0;const pk=()=>T[i],nx=()=>T[i++],is=(t,v)=>T[i]&&T[i].t===t&&(v===undefined||T[i].v===v);
+  const cmp=()=>{let a=cat();while(is('op')&&['=','<>','<','>','<=','>='].includes(pk().v)){const o=nx().v;a={k:'bin',o,a,b:cat()}}return a};
+  const cat=()=>{let a=add();while(is('op','&')){nx();a={k:'bin',o:'&',a,b:add()}}return a};
+  const add=()=>{let a=mul();while(is('op','+')||is('op','-')){const o=nx().v;a={k:'bin',o,a,b:mul()}}return a};
+  const mul=()=>{let a=pow();while(is('op','*')||is('op','/')){const o=nx().v;a={k:'bin',o,a,b:pow()}}return a};
+  const pow=()=>{let a=un();while(is('op','^')){nx();a={k:'bin',o:'^',a,b:un()}}return a};
+  const un=()=>{if(is('op','-')){nx();return {k:'neg',a:un()}}if(is('op','+')){nx();return un()}return pct()};
+  const pct=()=>{let a=prim();while(is('op','%')){nx();a={k:'bin',o:'/',a,b:{k:'val',v:100}}}return a};
+  const prim=()=>{const t=pk();if(!t)throw new XErr('#DEĞER!','Formül yarım kalmış, sonunda bir parça eksik.');
+    if(t.t==='num'||t.t==='str'||t.t==='bool'){nx();return {k:'val',v:t.v}}
+    if(t.t==='ref'){nx();return {k:'ref',v:t.v}}
+    if(t.t==='name'){nx();if(!is('op','('))throw new XErr('#AD?',`Excel "${t.v}" adını tanımıyor. Yazıysa tırnak içine al: "${t.v}"`);nx();const fn=fnOf(t.v),args=[];
+      if(!is('op',')'))for(;;){args.push(is('op',';')||is('op',',')||is('op',')')?{k:'val',v:''}:cmp());if(is('op',';')||is('op',',')){nx();continue}break}
+      if(!is('op',')'))throw new XErr('#DEĞER!',T[i]?`Fonksiyonun içindeki bilgileri ; ile ayır.`:'Parantezi kapatmayı unutma.');nx();
+      if(!fn)throw new XErr('#AD?',`Excel "${t.v}" diye bir fonksiyon tanımıyor. Yazımını kontrol et.`);return {k:'fn',fn,args}}
+    if(is('op','(')){nx();const e=cmp();if(!is('op',')'))throw new XErr('#DEĞER!','Parantezi kapatmayı unutma.');nx();return e}
+    if(t.v===';'||t.v===',')throw new XErr('#DEĞER!','; işareti sadece fonksiyon parantezinin içinde kullanılır.');
+    throw new XErr('#DEĞER!',`Burada beklenmeyen bir işaret var: ${t.v}`)};
+  if(!T.length)throw new XErr('#DEĞER!','= işaretinden sonra bir formül yaz.');
+  const e=cmp();if(i<T.length){const t=T[i];throw new XErr('#DEĞER!',t.v===')'?'Fazladan bir kapanan parantez var.':t.t==='ref'||t.t==='num'?'İki değer arasına bir işlem işareti (+ - * /) koymayı unutma.':`Burada beklenmeyen bir işaret var: ${t.v}`)}return e}
+const rc=ref=>{const m=ref.replace(/\$/g,'').match(/^([A-Z])(\d+)$/);return [COLS.indexOf(m[1]),+m[2]]};
+function calc(grid,over){const cache={},stack=new Set();
+  const raw=ref=>{if(over&&ref in over)return over[ref];const [c,r]=rc(ref);const row=grid[r-1];return row?row[c]:''};
+  function cell(ref){ref=ref.replace(/\$/g,'');if(ref in cache)return cache[ref];if(stack.has(ref))return E('#BAŞV!');const x=raw(ref);let v;
+    if(x==null||x==='')v='';else if(typeof x==='string'&&x[0]==='='){stack.add(ref);try{v=scal(ev(parse(x.slice(1))))}catch(e){v=E(e.code||'#DEĞER!')}stack.delete(ref)}else v=x;
+    cache[ref]=v;return v}
+  const rng=s=>{const [a,b]=s.split(':'),[c1,r1]=rc(a),[c2,r2]=rc(b),out=[];for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++){const row=[];for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++)row.push(cell(COLS[c]+r));out.push(row)}return {rng:out}};
+  const scal=v=>v&&v.rng?(v.rng.length===1&&v.rng[0].length===1?v.rng[0][0]:E('#DEĞER!')):v;
+  const num=v=>{v=scal(v);if(isE(v))return v;if(v===''||v==null)return 0;if(typeof v==='boolean')return +v;if(typeof v==='number')return v;const t=String(v).trim().replace(',','.');return /^[-+]?\d+(\.\d+)?$/.test(t)?parseFloat(t):E('#DEĞER!')};
+  const str=v=>v===true?'DOĞRU':v===false?'YANLIŞ':typeof v==='number'?String(Math.round(v*1e10)/1e10).replace('.',','):String(v);
+  const lo=s=>String(s).toLocaleLowerCase('tr').trim();
+  const flat=args=>{const o=[];for(const a of args){if(a&&a.rng)a.rng.forEach(r=>r.forEach(x=>o.push({x,r:1})));else o.push({x:a,r:0})}return o};
+  const nums=args=>{const o=[];for(const {x,r} of flat(args)){if(isE(x))return x;if(r){if(typeof x==='number')o.push(x)}else{const n=num(x);if(isE(n))return n;o.push(n)}}return o};
+  function crit(c){c=scal(c);let op='=',val=c;if(typeof c==='string'){const m=c.match(/^(<=|>=|<>|<|>|=)?(.*)$/);op=m[1]||'=';val=m[2]}const vn=num(val),isNum=!isE(vn)&&val!=='';
+    return x=>{if(isNum&&(typeof x==='number'||(typeof x==='string'&&!isE(num(x))&&x!==''))){const a=typeof x==='number'?x:num(x);return op==='='?a===vn:op==='<>'?a!==vn:op==='<'?a<vn:op==='>'?a>vn:op==='<='?a<=vn:a>=vn}
+      if(op==='='||op==='<>'){const eq=lo(x)===lo(val);return op==='='?eq:!eq}return false}}
+  const truth=v=>{v=scal(v);if(isE(v))return v;if(typeof v==='boolean')return v;if(typeof v==='number')return v!==0;if(v==='')return false;const u=String(v).toLocaleUpperCase('tr');if(u==='DOĞRU'||u==='TRUE')return true;if(u==='YANLIŞ'||u==='FALSE')return false;return E('#DEĞER!')};
+  function ev(n){switch(n.k){
+    case 'val':return n.v;
+    case 'ref':return n.v.includes(':')?rng(n.v):cell(n.v);
+    case 'neg':{const a=num(ev(n.a));return isE(a)?a:-a}
+    case 'bin':{const a=scal(ev(n.a)),b=scal(ev(n.b));if(isE(a))return a;if(isE(b))return b;
+      if(n.o==='&')return str(a)+str(b);
+      if(['=','<>','<','>','<=','>='].includes(n.o)){let x=a,y=b;const xn=typeof a==='number'||a==='',yn=typeof b==='number'||b==='';
+        if(xn&&yn){x=a===''?0:a;y=b===''?0:b}else if(typeof a==='string'&&typeof b==='string'){x=lo(a);y=lo(b)}else if(n.o==='=')return false;else if(n.o==='<>')return true;else{x=xn?0:1;y=yn?0:1}
+        return n.o==='='?x===y:n.o==='<>'?x!==y:n.o==='<'?x<y:n.o==='>'?x>y:n.o==='<='?x<=y:x>=y}
+      const x=num(a),y=num(b);if(isE(x))return x;if(isE(y))return y;
+      switch(n.o){case '+':return x+y;case '-':return x-y;case '*':return x*y;case '/':return y===0?E('#BÖL/0!'):x/y;case '^':return x**y}}
+    case 'fn':{const A=n.args.map(ev);
+      switch(n.fn){
+        case 'sum':{const v=nums(A);return isE(v)?v:v.reduce((s,x)=>s+x,0)}
+        case 'avg':{const v=nums(A);return isE(v)?v:v.length?v.reduce((s,x)=>s+x,0)/v.length:E('#BÖL/0!')}
+        case 'max':{const v=nums(A);return isE(v)?v:v.length?Math.max(...v):0}
+        case 'min':{const v=nums(A);return isE(v)?v:v.length?Math.min(...v):0}
+        case 'count':return flat(A).filter(({x,r})=>typeof x==='number'||(!r&&!isE(num(x))&&x!=='')).length;
+        case 'counta':return flat(A).filter(({x})=>x!==''&&x!=null).length;
+        case 'if':{const c=truth(A[0]);if(isE(c))return c;const pick=c?A[1]:A[2];return pick===undefined?c:scal(pick)}
+        case 'countif':{if(!A[0]||!A[0].rng)return E('#DEĞER!');const f=crit(A[1]);return flat([A[0]]).filter(({x})=>f(x)).length}
+        case 'sumif':case 'avgif':{if(!A[0]||!A[0].rng)return E('#DEĞER!');const f=crit(A[1]),src=flat([A[0]]),tg=A[2]&&A[2].rng?flat([A[2]]):src;let s=0,k=0;src.forEach(({x},i)=>{if(f(x)&&tg[i]&&typeof tg[i].x==='number'){s+=tg[i].x;k++}});return n.fn==='sumif'?s:k?s/k:E('#BÖL/0!')}
+        case 'round':{const x=num(A[0]),d=A.length>1?num(A[1]):0;if(isE(x))return x;if(isE(d))return d;const p=10**d;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-9)/p}
+        case 'vlookup':{const look=scal(A[0]),t=A[1];if(isE(look))return look;if(!t||!t.rng)return E('#DEĞER!');const col=num(A[2]);if(isE(col))return col;if(col<1||col>t.rng[0].length)return E('#BAŞV!');
+          const exact=A.length>3&&(A[3]===0||A[3]===false||A[3]==='0');const key=r=>r[0];
+          if(exact||typeof look==='string'){const row=t.rng.find(r=>typeof look==='number'?key(r)===look:lo(key(r))===lo(look));return row?row[col-1]:E('#YOK')}
+          let best=null;for(const r of t.rng){if(typeof key(r)==='number'&&key(r)<=look)best=r}return best?best[col-1]:E('#YOK')}
+        case 'and':case 'or':{const v=flat(A).map(({x})=>truth(x));const e=v.find(isE);if(e)return e;return n.fn==='and'?v.every(Boolean):v.some(Boolean)}
+        case 'concat':return flat(A).map(({x})=>str(x)).join('');
+        case 'len':{const v=scal(A[0]);return isE(v)?v:str(v).length}
+      }}}}
+  return {cell,str}}
+function shift(f,dr){return f.split('"').map((p,i)=>i%2?p:p.replace(new RegExp('(?<!['+L+'$])(\\$?)([A-Za-z])(\\$?)(\\d+)(?![\\d('+L+'])','g'),(m,a,c,b,r)=>a+c.toUpperCase()+b+(b?r:(+r+dr)))).join('"')}
+const fmt=v=>isE(v)?v.e:v===true?'DOĞRU':v===false?'YANLIŞ':typeof v==='number'?v.toLocaleString('tr-TR',{maximumFractionDigits:2}):String(v??'');
+const EMSG={'#BÖL/0!':'Bir sayı sıfıra ya da boş bir hücreye bölünüyor.','#DEĞER!':'Yazı içeren bir hücreyle matematik işlemi yapılıyor ya da formülde yanlış türde bir bilgi var.','#AD?':'Excel bir adı tanımıyor. Fonksiyon adını ve tırnakları kontrol et.','#YOK':'Aranan değer tabloda bulunamadı. Yazımı ve aralığı kontrol et.','#BAŞV!':'Formül kendi hücresine ya da tablonun dışına bakıyor.'};
+/* formülü hedef hücreye (ya da aşağı doğru aralığa) yaz, sonuçları getir */
+function run(grid,tgt,fill,f){f=f.trim();if(f[0]!=='=')throw new XErr('','Formüller = ile başlar. En başa = koy, yoksa Excel bunu yazı sanar.');parse(f.slice(1));
+  const over={},[c,r0]=rc(tgt),r1=fill?rc(fill)[1]:r0;for(let r=r0;r<=r1;r++)over[COLS[c]+r]=shift(f,r-r0);
+  const S=calc(grid,over),vals={};let err=null;for(const k in over){vals[k]=S.cell(k);if(isE(vals[k])&&!err)err=vals[k].e}
+  return {vals,over,err,S}}
+return {run,calc,fmt,XErr,EMSG,COLS,isE,shift}})();
+
+/* ---------- LinkedIn, CV, Excel yolları: içerik + görseller ---------- */
+const ini=n=>(n||'').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toLocaleUpperCase('tr')||'?';
+const trunc=(s,n)=>s.length>n?s.slice(0,n).replace(/\s+\S*$/,''):s;
+function artProfile(d={},o={}){const name=d.name||'Ece Yılmaz',about=d.about,exp=d.exp,ab=about||'Hakkında metnin burada görünecek.';
+  return `<div class="zpc"><div class="zpb"></div><div class="zpa">${esc(ini(name))}</div><div class="zpt"><b>${esc(name)}</b><span class="${o.hl==='head'?'zphl':''}">${esc(d.head||'Başlığın burada görünecek')}</span><small>${esc(d.loc||'İstanbul')} · 240 bağlantı</small></div>
+  ${about!==undefined?`<div class="zps ${o.hl==='about'?'zphl':''}"><small>Hakkında</small><p>${esc(o.full?ab:trunc(ab,150))}${!o.full&&ab.length>150?'<em> …daha fazla gör</em>':''}</p></div>`:''}
+  ${exp!==undefined?`<div class="zps ${o.hl==='exp'?'zphl':''}"><small>Deneyim</small>${d.role?`<b class="zpr">${esc(d.role)}</b>`:''}<p>• ${esc(exp||'Deneyim maddesi burada görünecek.')}</p></div>`:''}</div>`}
+const bars=n=>'<i class="mcvl"></i>'.repeat(n);
+function artCV(d={},o={}){const sec=(t,b,k)=>`<div class="mcvs ${o.hl===k?'zphl':''}"><small>${t}</small>${b}</div>`;
+  return `<div class="mcv"><div class="mcvh ${o.hl==='top'?'zphl':''}"><b>${esc(d.name||'Ad Soyad')}</b><small>${esc([d.mail,d.city,d.link].filter(Boolean).join(' · ')||'e-posta · şehir · linkedin')}</small></div>
+  ${sec('ÖZET',d.sum?`<p>${esc(d.sum)}</p>`:bars(2),'sum')}${sec('EĞİTİM',d.school?`<p><b>${esc(d.school)}</b>${d.dept?' · '+esc(d.dept):''}${d.year?`<span>${esc(d.year)}</span>`:''}</p>`:bars(1),'edu')}
+  ${sec('DENEYİM',d.bullet?`${d.role?`<p><b>${esc(d.role)}</b></p>`:''}<p>• ${esc(d.bullet)}</p>`:bars(2),'exp')}${sec('BECERİLER',d.skills?`<p>${esc(d.skills)}</p>`:bars(1),'skl')}</div>`}
+function artSheet(grid,hi){return `<div class="xg sm"><table><tr><th></th>${grid[0].map((_,c)=>`<th>${XL.COLS[c]}</th>`).join('')}</tr>${grid.map((row,r)=>`<tr><th>${r+1}</th>${row.map((x,c)=>{const ref=XL.COLS[c]+(r+1);return `<td class="${hi&&hi.includes(ref)?'hi':''} ${typeof x==='number'?'n':''}">${esc(typeof x==='number'?x.toLocaleString('tr-TR'):String(x))}</td>`}).join('')}</tr>`).join('')}</table></div>`}
+function artNote(){return `<div class="mnc"><div class="mnh"><div class="zpa sm">AY</div><div><b>Ayşe Yıldız</b><small>Pazarlama Müdürü · Okulunun mezunu</small></div></div><div class="mnn"><small>Bağlantı isteğine not ekle</small><p>Merhaba Ayşe Hanım, aynı bölümün 3. sınıf öğrencisiyim. Pazarlamaya geçiş hikâyenizi okudum, ağınızda olmak isterim.</p></div><div class="mnb"><span>Gönder</span></div></div>`}
+function artCmp(pairs){return `<div class="ycmp">${pairs.map(([b,g])=>`<div class="ycb"><small>ZAYIF</small><p>${esc(b)}</p></div><div class="ycg"><small>GÜÇLÜ</small><p>${esc(g)}</p></div>`).join('')}</div>`}
+function artCross(xs){return `<div class="ycross">${xs.map(([t,ok])=>`<span class="${ok?'ok':'no'}"><i>${ok?'✓':'✕'}</i>${esc(t)}</span>`).join('')}</div>`}
+/* yazma görevi kontrolleri */
+const EW='(?=[\\s.,!?;:)"\'…]|$)';
+const tx=(v,k)=>(v[k]||'').trim();
+const W={
+  len:(k,a,b)=>[`${a}–${b} karakter`,v=>{const n=tx(v,k).length;return n>=a&&n<=b}],
+  min:(k,a,l)=>[l||`En az ${a} karakter`,v=>tx(v,k).length>=a],
+  sent:(k,n=2)=>[`En az ${n} cümle`,v=>(tx(v,k).match(/[.!?…]+(\s|$)/g)||[]).length>=n],
+  num:k=>['İçinde bir sayı var',v=>/\d/.test(tx(v,k))],
+  past:k=>['Bir fiille bitiyor (hazırladım, artırdım…)',v=>/(dım|dim|dum|düm|tım|tim|tum|tüm|dık|dik|duk|dük|tık|tik|tuk|tük)[.!]?$/i.test(tx(v,k))],
+  first:k=>['Birinci ağızdan (ben, -yorum, -dım…)',v=>new RegExp('(^|\\s)(ben|benim)'+EW+'|(yorum|dım|dim|dum|düm|tım|tim|tum|tüm|yım|yim|yum|yüm|ım|im|um|üm)'+EW,'i').test(tx(v,k))],
+  nopass:k=>['"Sorumluydum, görev aldım" gibi belirsiz değil',v=>!/sorumluydum|görev aldım|yardım ettim|yer aldım/i.test(tx(v,k))]
+};
+const near=(a,b)=>typeof a==='number'&&Math.abs(a-b)<1e-6;
+const same=(a,b)=>String(a??'').toLocaleLowerCase('tr').trim()===b.toLocaleLowerCase('tr');
+const usesF=(f,...n)=>n.some(x=>f.toLocaleUpperCase('tr').includes(x)||f.toUpperCase().includes(x));
+const HEADF={id:'head',l:'Başlık',ph:'Ör: Psikoloji Öğrencisi | Araştırma · Veri Analizi',rows:2,max:220};
+const HEADCK=[W.len('head',30,220),['En az iki parça (| ya da · ile ayır)',v=>tx(v,'head').split(/[|·•]/).filter(x=>x.trim().length>1).length>=2],['Ünlem yok, sakin ve net',v=>!/!/.test(tx(v,'head'))]];
+const EXPCK=k=>[W.min(k,40),W.num(k),W.past(k),W.nopass(k)];
+
+/* ===== LinkedIn ===== */
+const LID=[
+ {t:'Profilin, vitrinin',d:'Fotoğraf, kapak ve ilk izlenim',learn:['Profil birkaç saniyede değerlendirilir','Yüzünün net göründüğü bir fotoğraf','Kısa, adını içeren profil adresi'],steps:[
+  {k:'v',h:'LinkedIn senin dijital vitrinin',p:'İşverenler, staj yerleri, hatta hocaların seni arattığında ilk bunu görür. İyi bir profil, sen uyurken bile senin için çalışır.',art:()=>artProfile({name:'Ece Yılmaz',head:'Bilgisayar Mühendisliği Öğrencisi | Python · Veri Analizi',about:'Sayıların arkasındaki hikâyeyi bulmayı seviyorum. Üniversitede veri kulübünde 3 proje yönettim.'})},
+  {k:'r',h:'İlk bakışta görünenler',b:['<b>Fotoğraf:</b> Yüzün karenin yarısından fazlasını kaplasın; sade arka plan, doğal bir gülümseme. Tatil ya da grup fotoğrafı değil.','<b>Kapak görseli:</b> Boş gri alan yerine sade bir görsel: okulun, şehrin ya da alanını anlatan bir tasarım.','<b>Ad ve konum:</b> Adını tam yaz, konum olarak çalışmak istediğin şehri seç.','<b>Profil adresi:</b> "Herkese açık profil ve URL" kısmından adresini <code>linkedin.com/in/adsoyad</code> yap. Bu linki CV\'ne koyacaksın.']},
+  {k:'s',q:'Hangisi profil fotoğrafı için en iyi seçim?',o:['Arkadaşlarla tatil fotoğrafı','Sade arka planlı, yüzün net göründüğü fotoğraf','Sevdiğin bir manzara ya da logo'],c:1,w:'İnsanlar bir kişiyle bağlantı kurmak ister. Fotoğrafta sadece sen olmalısın ve yüzün net görünmeli.'},
+  {k:'s',q:'Profil adresin hangisi olmalı?',o:['linkedin.com/in/ece-yilmaz-8a7b3c21','linkedin.com/in/eceyilmaz','linkedin.com/in/kralice_ece'],c:1,w:'Kısa ve adını içeren adres CV\'de temiz durur, kolay hatırlanır.'}
+ ]},
+ {t:'Başlık: tek satırda sen',d:'İsminin altındaki en önemli satır',learn:['Başlık aramalarda ve yorumlarda görünür','Kim olduğun + becerilerin + hedefin','İşverenin arayacağı kelimeleri kullan'],steps:[
+  {k:'v',h:'İsminin altındaki satır',p:'Başlık her yerde adınla birlikte görünür: aramalarda, yorumlarda, bağlantı isteklerinde. Kimse profiline tıklamadan seni tanıyacağı tek yer burası.',art:()=>artProfile({name:'Ece Yılmaz',head:'İşletme Öğrencisi | Dijital Pazarlama · Sosyal Medya Analizi | Yaz stajı arıyorum'},{hl:'head'})},
+  {k:'r',h:'İyi başlığın formülü',b:['<b>Kim olduğun</b> (bölüm, rol) + <b>neyle uğraştığın</b> (beceriler) + <b>ne aradığın</b> ya da ne sunduğun.','Parçaları <b>|</b> ya da <b>·</b> ile ayır. 220 karaktere kadar yazabilirsin ama en çok baştaki kelimeler okunur.','İşverenlerin arayacağı kelimeleri kullan: "Python", "Grafik Tasarım", "Muhasebe" gibi.'],cmp:[['Öğrenci','İşletme Öğrencisi | Dijital Pazarlama · Sosyal Medya Analizi | Yaz stajı arıyorum'],['İş arıyorum!!!','Yeni Mezun İnşaat Mühendisi | AutoCAD · Şantiye Planlama']]},
+  {k:'w',h:'Kendi başlığını yaz',g:'En az iki parçalı bir başlık yaz. Altında canlı önizlemesi var.',f:[HEADF],ck:HEADCK,ex:'Psikoloji Öğrencisi | Araştırma Asistanı · SPSS ile Veri Analizi | Klinik psikoloji stajı arıyorum',pv:v=>artProfile({name:v.name,head:v.head},{hl:'head'})},
+  {k:'s',q:'Başlıkta hangisi en çok işe yarar?',o:['Emoji ve ünlemler','İşverenin arayacağı beceri kelimeleri','Sevdiğin bir alıntı'],c:1,w:'İşe alımcılar unvan ve beceri kelimeleriyle arama yapar. Başlığındaki kelimeler seni bulunur kılar.'}
+ ]},
+ {t:'Hakkında: hikâyeni anlat',d:'İlk iki satır her şeyi belirler',learn:['"Daha fazla gör"den önce sadece baş görünür','Birinci ağızdan, samimi yaz','Sonunda ne aradığını söyle'],steps:[
+  {k:'v',h:'Kısa tanıtım konuşman',p:'Hakkında bölümüne 2.600 karaktere kadar yazabilirsin ama çoğu kişi sadece ilk satırları okur. O yüzden en ilginç cümle başta olmalı.',art:()=>artProfile({name:'Ece Yılmaz',head:'Bilgisayar Mühendisliği Öğrencisi | Python · Veri Analizi',about:'Sayıların arkasındaki hikâyeyi bulmayı seviyorum. Üniversitede veri kulübünde 3 proje yönettim, kampüs anketini 1.200 öğrenciye ulaştırdım. Şu an veri analizi stajları için yeni insanlarla tanışmak istiyorum.'},{hl:'about'})},
+  {k:'r',h:'Üç parçalı plan',b:['<b>Kanca:</b> Seni anlatan ilginç bir ilk cümle. "Merhaba, ben Ece" yerine "Sayıların arkasındaki hikâyeyi bulmayı seviyorum."','<b>Kanıt:</b> Ne yaptın? Projeler, kulüpler, stajlar, mümkünse sayılarla.','<b>Çağrı:</b> Ne arıyorsun, sana nasıl ulaşılır? "Veri analizi stajları için bana yazabilirsiniz."','Birinci ağızdan yaz (yapıyorum, öğrendim). "Ece, ... yapmaktadır" gibi üçüncü şahıs soğuk durur.']},
+  {k:'w',h:'Açılış cümlelerini yaz',g:'Hakkında bölümünün ilk iki cümlesini yaz: seni heyecanlandıran şey ve ne yaptığın.',f:[{id:'about',l:'Hakkında (açılış)',ph:'Ör: Sayıların arkasındaki hikâyeyi bulmayı seviyorum. Veri kulübünde 3 proje yönettim.',rows:4,max:600}],ck:[W.min('about',80),W.sent('about'),W.first('about'),['"Merhaba, ben…" ile başlamıyor',v=>!/^merhaba/i.test(tx(v,'about'))]],ex:'Bir binanın nasıl ayakta durduğunu çözmek beni hep heyecanlandırdı. İnşaat mühendisliği 3. sınıftayım ve geçen yaz bir şantiyede 2 ay staj yaptım.',pv:v=>artProfile({name:v.name,head:v.head,about:v.about},{hl:'about'})},
+  {k:'s',q:'Hakkında bölümünde ilk cümle neden bu kadar önemli?',o:['Arama motorları sadece onu okur','"Daha fazla gör"e basılmadan sadece ilk satırlar görünür','LinkedIn kısa metinleri öne çıkarır'],c:1,w:'Profilde Hakkında metninin sadece başı görünür. Devamını okutmak için ilk cümle merak uyandırmalı.'}
+ ]},
+ {t:'Deneyim ve yetenekler',d:'Ne yaptığını sonuçlarla göster',learn:['Görev değil sonuç yaz','Sayı kullan: kaç kişi, yüzde kaç','Yetenekler aramada seni bulunur kılar'],steps:[
+  {k:'v',h:'Staj yoksa ne yazacağım?',p:'Kulüp görevleri, gönüllülük, okul projeleri, yarışmalar, yarı zamanlı işler: hepsi deneyim. Önemli olan ne yaptığını ve neyi değiştirdiğini anlatmak.',art:()=>artCmp([['Kulüpte sosyal medyadan sorumluydum.','Kulübün Instagram hesabını yönettim, 6 ayda takipçiyi 800\'den 2.300\'e çıkardım.']])},
+  {k:'r',h:'Güçlü madde nasıl yazılır?',b:['<b>Ne yaptın + nasıl + sonuç ne oldu.</b>','Mümkünse <b>sayı</b> ekle: kişi sayısı, yüzde, süre, bütçe.','Fiille bitir: düzenledim, hazırladım, artırdım, yönettim.','<b>Yetenekler</b> bölümüne en önemli becerilerini ekle. En üsttekiler profilinde öne çıkar.'],cmp:[['Etkinliklere yardım ettim.','150 kişilik kariyer gününün sponsor ve konuşmacı iletişimini yürüttüm.']]},
+  {k:'w',h:'Bir deneyim maddesi yaz',g:'Kulüp, proje, gönüllülük ya da iş, ne olursa. Ne yaptığını ve sonucunu tek cümlede anlat.',f:[{id:'exp',l:'Deneyim maddesi',ph:'Ör: Okul projesinde 4 kişilik ekibe liderlik ettim, uygulamamızı 300 öğrenci kullandı.',rows:3,max:300}],ck:EXPCK('exp'),ex:'Gönüllü olarak 20 lise öğrencisine haftada 2 saat matematik dersi verdim.',pv:v=>artProfile({name:v.name,head:v.head,exp:v.exp},{hl:'exp'})},
+  {k:'s',q:'Hangisi daha güçlü bir deneyim maddesi?',o:['Etkinlik ekibinde görev aldım.','Etkinlik ekibindeydim ve çok şey öğrendim.','3 etkinliğin tanıtımını yaptım, katılım %40 arttı.'],c:2,w:'Sayı ve sonuç içeren madde, katkını kanıtlar. "Görev aldım" ne yaptığını anlatmaz.'}
+ ]},
+ {t:'Ağını büyüt, görünür ol',d:'Bağlantı, yorum, paylaşım',learn:['Bağlantı isteğine kısa not ekle','Düşünceli yorumlar da görünürlüktür','"İşe açık" ayarını kullan'],steps:[
+  {k:'v',h:'Profil hazır, sırada ne var?',p:'Profil vitrinse, ağın o vitrinin önünden geçen insanlar. Doğru kişilerle bağlantıda oldukça fırsatlar sana daha kolay ulaşır.',art:()=>artNote()},
+  {k:'r',h:'Etkili kullanmanın yolları',b:['<b>Bağlantı isteğine not ekle:</b> Kim olduğun ve neden bağlantı kurmak istediğin, 2-3 cümle.','<b>Önce tanıdıklar:</b> Sınıf arkadaşları, hocalar, kulüp üyeleri. Sonra okulunun mezunları ve ilgilendiğin şirketlerdeki kişiler.','<b>Yorum yap:</b> Alanındaki paylaşımlara düşünceli yorumlar yazmak seni paylaşım yapmak kadar görünür kılar.','<b>Paylaş:</b> Bitirdiğin bir proje, aldığın bir sertifika, öğrendiğin bir şey. Ayda birkaç paylaşım yeter.','<b>İşe açık:</b> Profilinden "İşe açık" ayarını aç; sadece işe alımcılara ya da herkese göstermeyi seçebilirsin.']},
+  {k:'w',h:'Bağlantı notu yaz',g:'Okulunun bir mezunuyla bağlantı kurmak istiyorsun. Kısa bir not yaz.',f:[{id:'note',l:'Bağlantı notu',ph:'Ör: Merhaba Ayşe Hanım, aynı bölümün 3. sınıf öğrencisiyim…',rows:4,max:300}],ck:[['Selamlama var',v=>/merhaba|selam|iyi günler/i.test(tx(v,'note'))],['Kendini tanıtıyor (öğrenci, mezun…)',v=>/öğrenci|mezun|sınıf|çalışıyorum|okuyorum/i.test(tx(v,'note'))],['Neden bağlantı kurmak istediğini söylüyor',v=>/için|ilgi|takip|merak|isterim|öğrenmek|konuşmak|okudum|gördüm/i.test(tx(v,'note'))],W.len('note',40,300)],ex:'Merhaba Can Bey, ODTÜ Endüstri Mühendisliği 3. sınıf öğrencisiyim. Lojistik alanındaki paylaşımlarınızı takip ediyorum, ağınızda olmak isterim.'},
+  {k:'s',q:'Hangisi görünürlüğünü en hızlı artırır?',o:['Profili açıp hiçbir şey yapmamak','Alanındaki paylaşımlara düşünceli yorumlar yazmak','Herkese notsuz bağlantı isteği atmak'],c:1,w:'Yorumların adın ve başlığınla birlikte o paylaşımı gören herkese görünür.'}
+ ]}
+];
+const LIP={t:'Profil taslağını tamamla',d:'Başlık, hakkında, deneyim tek ekranda',learn:['Profilinin ana parçaları hazır','Metinleri kopyalayıp LinkedIn\'e yapıştırabilirsin','Yeni bir şey yaptıkça güncelle'],steps:[
+  {k:'v',h:'Taslağını birleştiriyoruz',p:'Derslerde yazdıkların buraya taşındı. Eksikleri tamamla, sonra hepsini kopyalayıp kendi profiline yapıştır.',art:()=>artProfile({...ycStore(),about:ycStore().about||'',exp:ycStore().exp||''})},
+  {k:'w',h:'Adın ve şehrin',g:'Profilinin en üstü.',f:[{id:'name',l:'Ad soyad',ph:'Ece Yılmaz',rows:1,max:60},{id:'loc',l:'Şehir',ph:'İstanbul',rows:1,max:40}],ck:[['Ad ve soyad',v=>tx(v,'name').split(/\s+/).length>=2],['Şehir',v=>tx(v,'loc').length>=2]],pv:v=>artProfile(v)},
+  {k:'w',h:'Başlığın',g:'Gerekirse düzelt. Kim olduğun + becerilerin + ne aradığın.',f:[HEADF],ck:HEADCK,pv:v=>artProfile(v,{hl:'head'})},
+  {k:'w',h:'Hakkında bölümünün tamamı',g:'Açılışın hazır. Kanıt ve çağrı cümlelerini ekle: ne yaptın, ne arıyorsun?',f:[{id:'about',l:'Hakkında',ph:'Kanca + kanıt + çağrı',rows:6,max:2600}],ck:[W.min('about',150),W.sent('about',3),W.first('about'),['Sonda bir çağrı var (yazabilirsiniz, ulaşın…)',v=>/yaz|ulaş|iletişim|mesaj|bağlantı|konuşmak|tanışmak/i.test(tx(v,'about'))]],pv:v=>artProfile({...v,about:v.about},{hl:'about',full:1})},
+  {k:'w',h:'Deneyimin',g:'Rolünü ve en güçlü maddeni yaz.',f:[{id:'role',l:'Rol ve yer',ph:'Sosyal Medya Sorumlusu · Girişimcilik Kulübü',rows:1,max:80},{id:'exp',l:'Madde',ph:'Ne yaptın + sonuç',rows:3,max:300}],ck:[['Rol yazılı',v=>tx(v,'role').length>=3],...EXPCK('exp')],pv:v=>artProfile({...v},{hl:'exp'})},
+  {k:'p',h:'Profil taslağın hazır',p:'Metni kopyala, LinkedIn\'de ilgili bölümlere yapıştır.',pv:st=>artProfile({...st,about:st.about||'',exp:st.exp||''},{full:1}),txt:st=>`${st.name||''}\n${st.head||''}\n${st.loc||''}\n\nHAKKINDA\n${st.about||''}\n\nDENEYİM\n${st.role||''}\n• ${st.exp||''}`}
+]};
+
+/* ===== CV ===== */
+const CVD=[
+ {t:'CV birkaç saniyede okunur',d:'İlk izlenim ve temel kurallar',learn:['İlk bakış birkaç saniye sürer','Öğrenci ve yeni mezuna 1 sayfa','En yeni bilgi en üstte'],steps:[
+  {k:'v',h:'CV bir hikâye değil, bir özet',p:'Bir ilana yüzlerce başvuru gelebilir ve işe alımcı her CV\'ye önce hızlıca göz atar. İyi bir CV o kısa bakışta "bu kişiyle görüşmeliyim" dedirtir.',art:()=>artCV({name:'Ece Yılmaz',mail:'ece.yilmaz@mail.com',city:'İstanbul',sum:'Veri analizine meraklı bilgisayar mühendisliği öğrencisi. Python ve Excel ile 3 kulüp projesi yürüttüm; yaz stajı arıyorum.',school:'Boğaziçi Üniversitesi',dept:'Bilgisayar Müh.',year:'2027',role:'Proje Lideri · Veri Kulübü',bullet:'Kampüs anketini 1.200 öğrenciye ulaştırdım, sonuçları dekanlığa sundum.',skills:'Python, Excel, SQL, İngilizce (B2)'})},
+  {k:'r',h:'Temel kurallar',b:['<b>1 sayfa:</b> Öğrenci ve yeni mezunsan bir sayfa yeter. Deneyim arttıkça 2 sayfa olabilir.','<b>Ters kronolojik:</b> Her bölümde en yeni bilgi en üstte.','<b>Okunaklı:</b> Tek yazı tipi, 10–12 punto, bol boşluk, aynı tarih biçimi (Eyl 2024 – Haz 2025).','<b>Hatasız:</b> Yazım hatası en hızlı elenme sebeplerinden. Göndermeden önce bir arkadaşına okut.']},
+  {k:'s',q:'2. sınıf öğrencisinin CV\'si kaç sayfa olmalı?',o:['1','2','Ne kadar çok, o kadar iyi'],c:0,w:'Kısa ve odaklı CV daha iyi okunur. Sayfayı doldurmak için gereksiz bilgi ekleme.'},
+  {k:'s',q:'"Ters kronolojik" ne demek?',o:['Eskiden yeniye sıralamak','En yeni bilgiyi en üste koymak','Alfabetik sıralamak'],c:1,w:'İşvereni en çok şu an ne yaptığın ilgilendirir, o yüzden en yeni bilgi en üstte.'}
+ ]},
+ {t:'Bölümler ve sıralama',d:'Neyin nerede olacağını bil',learn:['İletişim ve özet en üstte','Öğrenciysen eğitim deneyimden önce','Beceri ve diller seviyeyle'],steps:[
+  {k:'v',h:'Her CV\'de olan bölümler',p:'İşe alımcı her CV\'de aynı yerlere bakar. Bölümleri alıştığı sırada bulursa hakkında daha hızlı karar verir.',art:()=>artCV({})},
+  {k:'r',h:'Bölümler',b:['<b>İletişim:</b> Ad soyad, telefon, profesyonel e-posta, şehir, LinkedIn linki.','<b>Özet:</b> 2-3 cümlede kim olduğun ve ne aradığın.','<b>Eğitim:</b> Okul, bölüm, (beklenen) mezuniyet tarihi; iyiyse not ortalaması.','<b>Deneyim:</b> Staj, iş, kulüp, gönüllülük. Her birinin altında 2-4 madde.','<b>Beceriler ve diller:</b> Seviyesiyle: "İngilizce (B2)", "Excel (pivot tablo)".']},
+  {k:'o',h:'Doğru sıraya koy',g:'Bir üniversite öğrencisinin CV\'sindeki bölümleri yukarıdan aşağı sırala. Önce en üstte olacak olana dokun.',items:['İletişim bilgileri','Özet','Eğitim','Deneyim','Beceriler ve diller'],w:'Öğrenciyken eğitim deneyimden önce gelir. Birkaç yıllık iş deneyimin olunca deneyim öne geçer.'},
+  {k:'s',q:'Hangisi profesyonel bir e-posta adresi?',o:['tatlikiz_2004@…','ece.yilmaz@…','xXgamerXx@…'],c:1,w:'ad.soyad biçimi en güvenli seçim. Yeni bir adres açmak beş dakika sürer.'}
+ ]},
+ {t:'Güçlü madde yazmak',d:'Görev değil, başarı',learn:['Ne yaptın + nasıl + sonuç','Sayılar ikna eder','Her deneyime 2-4 madde'],steps:[
+  {k:'v',h:'Aynı iş, iki farklı CV',p:'İki kişi aynı kulüpte aynı işi yapmış olabilir. Hangisinin görüşmeye çağrılacağını maddelerin nasıl yazıldığı belirler.',art:()=>artCmp([['Kafede çalıştım.','Yoğun saatlerde günde 200\'den fazla müşteriye servis verdim, 3 yeni çalışana kasa eğitimi verdim.']])},
+  {k:'r',h:'Madde formülü',b:['<b>Ne yaptın:</b> Somut bir eylem: tasarladım, analiz ettim, düzenledim.','<b>Nasıl:</b> Hangi araçla ya da yöntemle: Excel ile, 3 kişilik ekiple.','<b>Sonuç:</b> Ne değişti? Sayıyla söyle: %20 artış, 150 katılımcı, 2 hafta erken.'],cmp:[['Bitirme projesi yaptım.','Python ile yemekhane için menü öneri uygulaması geliştirdim; 4 haftada 500 kullanıcıya ulaştı.']]},
+  {k:'w',h:'Madde yaz',g:'Yaptığın bir şeyi (iş, kulüp, proje, ödev) formüle göre tek maddede yaz.',f:[{id:'bullet',l:'CV maddesi',ph:'Ör: Kulübün sponsorluk dosyasını hazırladım, 3 şirketten 15.000 ₺ destek aldık.',rows:3,max:300}],ck:EXPCK('bullet'),ex:'Excel ile 6 aylık satış verisini analiz ettim, en çok satan 5 ürünü belirleyip mağaza düzenini değiştirdim.',pv:v=>artCV({...v},{hl:'exp'})},
+  {k:'s',q:'Hangisi en güçlü CV maddesi?',o:['Müşteri ilişkilerinden sorumluydum.','Müşteri şikâyetleriyle ilgilendim.','Haftada 40\'tan fazla müşteri talebini yanıtladım, memnuniyet puanını 3,8\'den 4,5\'e çıkardım.'],c:2,w:'Ne yaptığını, ne kadar yaptığını ve sonucunu söyleyen madde akılda kalır.'}
+ ]},
+ {t:'Neleri yazmamalı?',d:'Gereksiz ve riskli bilgiler',learn:['Kimlik no ve tam adres yazma','Fotoğraf başvurduğun ülkeye göre değişir','Her satır yerini hak etmeli'],steps:[
+  {k:'v',h:'Daha az, daha iyi',p:'CV\'deki her satır yer kaplar. İşine yaramayan ya da kişisel verini gereksiz yere paylaşan bilgiler hem dikkati dağıtır hem risk yaratır.',art:()=>artCross([['Şehir',1],['Profesyonel e-posta',1],['LinkedIn linki',1],['TC kimlik no',0],['Tam ev adresi',0],['Kan grubu, medeni durum',0]])},
+  {k:'r',h:'Çıkar listesi',b:['<b>TC kimlik no, tam ev adresi, medeni durum, kan grubu:</b> Gerekmez ve kişisel verini riske atar. Şehir yazman yeterli.','<b>Fotoğraf:</b> Türkiye\'de yaygın; koyacaksan sade ve profesyonel olsun. ABD ve İngiltere gibi ülkelere başvururken fotoğraf koyma, orada beklenmez.','<b>Lise bilgisi:</b> Üniversitedeysen genelde gerekmez (özel bir başarın yoksa).','<b>"Referanslar istenirse verilir":</b> Zaten biliniyor, yer kaplamasın.','<b>Abartı:</b> "İleri seviye İngilizce" yazdıysan mülakat İngilizce olabilir.']},
+  {k:'s',q:'Hangisini CV\'ne yazmana gerek yok?',o:['LinkedIn profil linki','TC kimlik numarası','Bildiğin diller ve seviyesi'],c:1,w:'Kimlik numarası işe alım için gerekmez; işe başlarken zaten istenir.'},
+  {k:'s',q:'Londra\'daki bir şirkete başvuruyorsun. Fotoğraf?',o:['Koymalıyım','Koymamalıyım','Fark etmez'],c:1,w:'İngiltere ve ABD\'de ayrımcılığı önlemek için fotoğraflı CV beklenmez.'}
+ ]},
+ {t:'ATS ve ilana uyarlama',d:'Önce yazılımı, sonra insanı geç',learn:['Sade şablon, standart başlıklar','İlandaki anahtar kelimeleri kullan','PDF ve düzgün dosya adı'],steps:[
+  {k:'v',h:'CV\'ni önce bir yazılım okuyabilir',p:'Büyük şirketler başvuruları başvuru takip sistemleriyle (ATS) toplar. Bu sistemler CV\'deki metni okur ve ilandaki kelimelerle karşılaştırır.',art:()=>artCross([['Sade, tek sütun düzen',1],['"Eğitim", "Deneyim" başlıkları',1],['Metin seçilebilen PDF',1],['Bilgiyi görsel ya da tablo içine koymak',0],['"Yolculuğum" gibi yaratıcı başlık',0]])},
+  {k:'r',h:'ATS dostu CV',b:['<b>Sade düzen:</b> Bilgiyi tablo, ikon ya da görselin içine koyma; metin olarak yaz.','<b>Standart başlıklar:</b> "Eğitim", "Deneyim", "Beceriler". Yaratıcı başlıklar okunmayabilir.','<b>Anahtar kelimeler:</b> İlanda "Excel", "veri analizi" yazıyorsa ve sende varsa, aynı ifadelerle yaz.','<b>Her başvuruya uyarla:</b> Özeti ve maddelerin sırasını ilana göre değiştir.','<b>Dosya:</b> PDF olarak kaydet, adını <code>Ad_Soyad_CV.pdf</code> yap.']},
+  {k:'w',h:'Özetini yaz',g:'CV\'nin en üstüne 2-3 cümlelik bir özet: kim olduğun, güçlü yanın, ne aradığın.',f:[{id:'sum',l:'Özet',ph:'Ör: Veri analizine meraklı İşletme öğrencisiyim. Excel ve SQL ile 2 kulüp projesi yürüttüm; yaz stajı arıyorum.',rows:4,max:400}],ck:[W.len('sum',80,400),W.sent('sum'),['Ne aradığını söylüyor (staj, pozisyon…)',v=>/staj|pozisyon|fırsat|rol|iş|arıyorum|hedefliyorum|istiyorum/i.test(tx(v,'sum'))],['"Çalışkan, dürüst" gibi klişe yok',v=>!/çalışkan|dürüst|azimli|sorumluluk sahibi|takım oyuncusu/i.test(tx(v,'sum'))]],ex:'Kullanıcı deneyimine odaklanan Grafik Tasarım öğrencisiyim. Figma ile 4 mobil uygulama arayüzü tasarladım, biri kampüste 800 kişi tarafından kullanılıyor. Ürün tasarımı stajı arıyorum.',pv:v=>artCV({...v},{hl:'sum'})},
+  {k:'s',q:'İlanda "veri görselleştirme" yazıyor, bu beceri sende de var. Ne yaparsın?',o:['CV\'mde aynı ifadeyi kullanırım','"Grafik yapabilirim" yazarım','Yazmam, mülakatta söylerim'],c:0,w:'ATS ve işe alımcı ilandaki kelimeleri arar. Gerçekten sahip olduğun becerileri ilandaki ifadeyle yaz.'}
+ ]}
+];
+const CVP={t:'CV taslağını oluştur',d:'Bilgilerini gir, CV\'n hazır olsun',learn:['CV\'nin bütün bölümleri hazır','Metni bir şablona yapıştırabilirsin','Her başvuruda özeti uyarla'],steps:[
+  {k:'v',h:'Taslağın canlanıyor',p:'Derslerde yazdıkların buraya taşındı. Her adımda CV\'n biraz daha doluyor.',art:()=>artCV(ycStore())},
+  {k:'w',h:'İletişim',g:'En üst satır. Profesyonel bir e-posta kullan.',f:[{id:'name',l:'Ad soyad',ph:'Ece Yılmaz',rows:1,max:60},{id:'mail',l:'E-posta',ph:'ece.yilmaz@mail.com',rows:1,max:80},{id:'city',l:'Şehir',ph:'İstanbul',rows:1,max:40},{id:'link',l:'LinkedIn (isteğe bağlı)',ph:'linkedin.com/in/eceyilmaz',rows:1,max:80}],ck:[['Ad ve soyad',v=>tx(v,'name').split(/\s+/).length>=2],['Geçerli e-posta',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(tx(v,'mail'))],['Şehir',v=>tx(v,'city').length>=2]],pv:v=>artCV(v,{hl:'top'})},
+  {k:'w',h:'Eğitim',g:'Okulun, bölümün ve (beklenen) mezuniyet yılın.',f:[{id:'school',l:'Okul',ph:'Boğaziçi Üniversitesi',rows:1,max:80},{id:'dept',l:'Bölüm',ph:'İşletme',rows:1,max:80},{id:'year',l:'Mezuniyet yılı',ph:'2027',rows:1,max:20}],ck:[['Okul',v=>tx(v,'school').length>=3],['Bölüm',v=>tx(v,'dept').length>=2],['Yıl (4 rakam)',v=>/\b(19|20)\d\d\b/.test(tx(v,'year'))]],pv:v=>artCV(v,{hl:'edu'})},
+  {k:'w',h:'Özet',g:'Derste yazdığın özet burada. Bu başvuruya göre düzeltebilirsin.',f:[{id:'sum',l:'Özet',ph:'Kim olduğun + güçlü yanın + ne aradığın',rows:4,max:400}],ck:[W.len('sum',80,400),W.sent('sum')],pv:v=>artCV(v,{hl:'sum'})},
+  {k:'w',h:'Deneyim',g:'Rolün ve en güçlü maddene.',f:[{id:'role',l:'Rol ve yer',ph:'Proje Lideri · Veri Kulübü',rows:1,max:80},{id:'bullet',l:'Madde',ph:'Ne yaptın + nasıl + sonuç',rows:3,max:300}],ck:[['Rol yazılı',v=>tx(v,'role').length>=3],...EXPCK('bullet')],pv:v=>artCV(v,{hl:'exp'})},
+  {k:'w',h:'Beceriler ve diller',g:'Virgülle ayır, dillerin seviyesini yaz.',f:[{id:'skills',l:'Beceriler',ph:'Excel, Python, Canva, İngilizce (B2)',rows:2,max:200}],ck:[['En az 3 beceri',v=>tx(v,'skills').split(/[,;·]/).filter(x=>x.trim()).length>=3],['Bir dil ve seviyesi (B2, ileri…)',v=>/(A1|A2|B1|B2|C1|C2|başlangıç|orta|ileri|anadil)/i.test(tx(v,'skills'))]],pv:v=>artCV(v,{hl:'skl'})},
+  {k:'p',h:'CV taslağın hazır',p:'Metni kopyala, sade bir şablona (Word, Google Dokümanlar) yapıştır ve PDF olarak kaydet.',pv:st=>artCV(st),txt:st=>`${st.name||''}\n${[st.mail,st.city,st.link].filter(Boolean).join(' | ')}\n\nÖZET\n${st.sum||''}\n\nEĞİTİM\n${st.school||''} — ${st.dept||''} (${st.year||''})\n\nDENEYİM\n${st.role||''}\n• ${st.bullet||''}\n\nBECERİLER\n${st.skills||''}`}
+]};
+
+/* ===== Excel ===== */
+const XLD=[
+ {t:'Hücreler ve ilk formül',d:'= ile başla, Excel hesaplasın',learn:['Her hücrenin adresi var: B3','Formül = ile başlar','Sayı yerine hücre adresi yazılır'],steps:[
+  {k:'v',h:'Excel dev bir hesap makinesi',p:'Her kutuya hücre denir ve bir adresi vardır: sütun harfi + satır numarası. B3, B sütununun 3. satırı. Formüller bu adresleri kullanır; değerler değişince sonuç kendiliğinden güncellenir.',art:()=>artSheet([['','Tutar (₺)'],['Hafta içi',450],['Hafta sonu',320]],['B3'])},
+  {k:'r',h:'İlk formülün',b:['Formül her zaman <b>=</b> ile başlar. Başında = yoksa Excel onu yazı sanar.','Sayı yerine hücre adresi yaz: <code>=B2+B3</code>. B2 değişirse sonuç da değişir.','İşlemler: <code>+</code> topla, <code>-</code> çıkar, <code>*</code> çarp, <code>/</code> böl.','Bir hücreye dokunursan adresi formüle eklenir. Telefonda en kolay yol bu.']},
+  {k:'x',h:'Sıra sende',g:'Hafta içi ve hafta sonu harcamalarını topla. <b>B4</b> hücresine formülü yaz.',grid:[['','Tutar (₺)'],['Hafta içi',450],['Hafta sonu',320],['Toplam','']],tgt:'B4',sol:'=B2+B3',keys:['=','+','-','*','/'],ok:(v,f)=>near(v.B4,770)&&/B2/i.test(f)&&/B3/i.test(f),hint:'= ile başla, sonra B2 ve B3 hücrelerine dokunup aralarına + koy: =B2+B3. Sayı değil adres yaz.'},
+  {k:'x',h:'Bir de çarpma',g:'Bir kahve 85 ₺, bu ay 12 tane içtin. <b>B4</b>\'te toplam harcamayı hesapla.',grid:[['','Değer'],['Kahve fiyatı',85],['Adet',12],['Toplam','']],tgt:'B4',sol:'=B2*B3',keys:['=','+','-','*','/'],ok:(v,f)=>near(v.B4,1020)&&/B2/i.test(f),hint:'Çarpma işareti * (yıldız): =B2*B3'},
+  {k:'s',q:'=B2+B3 yazan hücrede B2 değişirse ne olur?',o:['Sonuç aynı kalır','Sonuç kendiliğinden güncellenir','Hata verir'],c:1,w:'Formüller hücre adreslerine bağlıdır, değer değişince sonuç da değişir. Excel\'i güçlü yapan bu.'},
+  {k:'s',q:'Hangisi doğru bir formül?',o:['B2+B3','=B2+B3','B2+B3='],c:1,w:'Formül her zaman = ile başlar.'}
+ ]},
+ {t:'TOPLA ve ORTALAMA',d:'Uzun listeleri tek formülle hesapla',learn:['B2:B6 bir aralıktır','=TOPLA(aralık) toplar','ORTALAMA, MAK, MİN'],steps:[
+  {k:'v',h:'100 hücreyi tek tek mi toplayacaksın?',p:'=B2+B3+B4+… yazmak yerine fonksiyon kullanırsın. Fonksiyonlar Excel\'in hazır hesaplarıdır: adını yazarsın, parantez içine aralığı verirsin.',art:()=>artSheet([['Ders','Not'],['Matematik',78],['Fizik',64],['Kimya',85]],['B2','B3','B4'])},
+  {k:'r',h:'Aralık ve fonksiyon',b:['<b>B2:B6</b> "B2\'den B6\'ya kadar" demek. İki nokta üst üste aralık kurar.','<code>=TOPLA(B2:B6)</code> toplar, <code>=ORTALAMA(B2:B6)</code> ortalamayı alır.','<code>=MAK(…)</code> en büyüğü, <code>=MİN(…)</code> en küçüğü bulur.','İngilizce Excel\'de adlar SUM, AVERAGE, MAX, MIN. Burada ikisi de çalışır.']},
+  {k:'x',h:'Notları topla',g:'<b>B7</b>\'ye beş dersin not toplamını yazdır.',grid:[['Ders','Not'],['Matematik',78],['Fizik',64],['Kimya',85],['Biyoloji',92],['Tarih',71],['Toplam',''],['Ortalama','']],tgt:'B7',sol:'=TOPLA(B2:B6)',keys:['=','TOPLA()','ORTALAMA()',':'],ok:(v,f)=>near(v.B7,390)&&usesF(f,'TOPLA','SUM'),hint:'=TOPLA( yaz, B2\'ye dokun, : koy, B6\'ya dokun, parantezi kapat: =TOPLA(B2:B6)'},
+  {k:'x',h:'Ortalamayı bul',g:'Şimdi <b>B8</b>\'e not ortalamasını hesaplat.',grid:[['Ders','Not'],['Matematik',78],['Fizik',64],['Kimya',85],['Biyoloji',92],['Tarih',71],['Toplam','=TOPLA(B2:B6)'],['Ortalama','']],tgt:'B8',sol:'=ORTALAMA(B2:B6)',keys:['=','TOPLA()','ORTALAMA()','MAK()','MİN()',':'],ok:(v,f)=>near(v.B8,78)&&usesF(f,'ORTALAMA','AVERAGE'),hint:'=ORTALAMA(B2:B6). Toplam satırını (B7) aralığa katma.'},
+  {k:'s',q:'B2:B6 aralığında kaç hücre var?',o:['2','5','6'],c:1,w:'B2, B3, B4, B5, B6: 5 hücre.'},
+  {k:'s',q:'Listedeki en yüksek notu hangi fonksiyon bulur?',o:['=TOPLA','=MAK','=ORTALAMA'],c:1,w:'MAK en büyüğü, MİN en küçüğü verir.'}
+ ]},
+ {t:'Kopyala ve $ ile sabitle',d:'Bir kere yaz, bütün sütuna uygula',learn:['Aşağı kopyalanınca adresler kayar','$ işareti adresi sabitler','$D$2 her satırda aynı kalır'],steps:[
+  {k:'v',h:'Excel\'in sihirli kısmı',p:'D2\'ye =B2*C2 yazıp aşağı sürüklersen Excel D3\'e =B3*C3, D4\'e =B4*C4 yazar. Tek formülle bütün tabloyu doldurursun.',art:()=>artSheet([['Ürün','Fiyat','Adet','Tutar'],['Defter',45,3,'=B2*C2'],['Kalem',12,10,'=B3*C3'],['Silgi',8,4,'=B4*C4']],['D2','D3','D4'])},
+  {k:'r',h:'Göreli ve mutlak başvuru',b:['Hücrenin sağ alt köşesindeki küçük kareyi aşağı sürükle (ya da çift tıkla): formül kopyalanır.','Kopyalarken adresler satırla birlikte kayar. Buna <b>göreli başvuru</b> denir.','Bir adresin kaymasını istemiyorsan başına <b>$</b> koy: <code>$D$2</code>. Buna <b>mutlak başvuru</b> denir.','Örnek: KDV oranı D2\'de duruyorsa <code>=B2*$D$2</code> her satırda aynı D2\'ye bakar.']},
+  {k:'x',h:'Tutarları doldur',g:'<b>D2</b>\'ye tutarı (fiyat × adet) hesaplayan formülü yaz. Excel onu D5\'e kadar kopyalayacak.',grid:[['Ürün','Fiyat','Adet','Tutar'],['Defter',45,3,''],['Kalem',12,10,''],['Silgi',8,4,''],['Çanta',650,1,'']],tgt:'D2',fill:'D5',sol:'=B2*C2',keys:['=','*','$'],ok:v=>near(v.D2,135)&&near(v.D3,120)&&near(v.D4,32)&&near(v.D5,650),hint:'Sadece ilk satırı düşün: =B2*C2. Excel diğer satırlar için adresleri kendisi kaydırır.'},
+  {k:'x',h:'Oranı sabitle',g:'KDV oranı <b>D2</b>\'de. <b>C2</b>\'ye KDV tutarını yaz, C5\'e kadar kopyalanınca hepsi doğru çıkmalı.',grid:[['Ürün','Tutar','KDV','Oran'],['Defter',135,'',0.2],['Kalem',120,''],['Silgi',32,''],['Çanta',650,'']],tgt:'C2',fill:'C5',sol:'=B2*$D$2',keys:['=','*','$'],ok:v=>near(v.C2,27)&&near(v.C3,24)&&near(v.C4,6.4)&&near(v.C5,130),hint:'=B2*D2 yazarsan alt satırlarda D3, D4 olur ve boş hücreye bakar. Oranı sabitle: =B2*$D$2'},
+  {k:'s',q:'D2\'deki =B2*C2 formülü D3\'e kopyalanınca ne olur?',o:['=B2*C2','=B3*C3','=B3*C2'],c:1,w:'Göreli adresler bir satır aşağı kayar.'},
+  {k:'s',q:'=B2*$D$2 aşağı kopyalanınca hangisi değişmez?',o:['B2','$D$2','İkisi de değişir'],c:1,w:'$ işareti olan adres sabit kalır.'}
+ ]},
+ {t:'EĞER ile karar',d:'Şarta göre farklı sonuç',learn:['=EĞER(şart; doğruysa; yanlışsa)','Yazılar tırnak içinde','>, <, >=, =, <> ile karşılaştır'],steps:[
+  {k:'v',h:'Excel de karar verir',p:'Not 50 ve üstüyse "Geçti", değilse "Kaldı" yazsın. Yüzlerce öğrenciye tek tek bakmak yerine EĞER kullanırsın.',art:()=>artSheet([['Öğrenci','Not','Durum'],['Ali',72,'Geçti'],['Zeynep',45,'Kaldı']],['C2','C3'])},
+  {k:'r',h:'EĞER nasıl yazılır?',b:['<code>=EĞER(B2>=50;"Geçti";"Kaldı")</code>','Üç parça var ve <b>;</b> ile ayrılır: şart, doğruysa ne yazsın, yanlışsa ne yazsın.','Yazıları <b>tırnak</b> içine al, sayıları tırnaksız yaz.','Karşılaştırmalar: <code>&gt;</code> büyük, <code>&lt;</code> küçük, <code>&gt;=</code> büyük eşit, <code>=</code> eşit, <code>&lt;&gt;</code> eşit değil.','İngilizce Excel\'de IF, ayırıcı olarak da virgül kullanılır. Burada ikisi de çalışır.']},
+  {k:'x',h:'Geçti mi kaldı mı?',g:'<b>C2</b>\'ye not 50 ve üstüyse <b>Geçti</b>, değilse <b>Kaldı</b> yazan formülü yaz. C5\'e kadar kopyalanacak.',grid:[['Öğrenci','Not','Durum'],['Ali',72,''],['Zeynep',45,''],['Mert',50,''],['Elif',38,'']],tgt:'C2',fill:'C5',sol:'=EĞER(B2>=50;"Geçti";"Kaldı")',keys:['=','EĞER()',';','""','>=','<'],ok:v=>same(v.C2,'Geçti')&&same(v.C3,'Kaldı')&&same(v.C4,'Geçti')&&same(v.C5,'Kaldı'),hint:'Mert tam 50 aldı ve geçmeli, o yüzden >= kullan: =EĞER(B2>=50;"Geçti";"Kaldı")'},
+  {k:'x',h:'Bütçe uyarısı',g:'Harcanan bütçeyi aştıysa <b>Aşıldı</b>, aşmadıysa <b>Tamam</b> yazsın. <b>D2</b>\'ye yaz, D4\'e kadar kopyalanacak.',grid:[['Kategori','Bütçe','Harcanan','Uyarı'],['Market',2000,2350,''],['Ulaşım',800,640,''],['Eğlence',600,720,'']],tgt:'D2',fill:'D4',sol:'=EĞER(C2>B2;"Aşıldı";"Tamam")',keys:['=','EĞER()',';','""','>','<'],ok:v=>same(v.D2,'Aşıldı')&&same(v.D3,'Tamam')&&same(v.D4,'Aşıldı'),hint:'Şart: harcanan bütçeden büyük mü? C2>B2. Tamamı: =EĞER(C2>B2;"Aşıldı";"Tamam")'},
+  {k:'s',q:'=EĞER(B2>100;"Pahalı";"Uygun") formülü B2 = 100 iken ne yazar?',o:['Pahalı','Uygun','Hata'],c:1,w:'100, 100\'den büyük değil. Şart yanlış, ikinci seçenek yazılır.'}
+ ]},
+ {t:'Saymak ve aramak',d:'EĞERSAY ve DÜŞEYARA',learn:['EĞERSAY şarta uyanları sayar','DÜŞEYARA tabloda arayıp getirir','Sona 0 yaz: tam eşleşme'],steps:[
+  {k:'v',h:'Büyük tablolarda kaybolma',p:'500 satırlık listede kaç kişi Ankara\'dan? Bir ürünün fiyatı ne? Gözle aramak yerine Excel\'e sorarsın.',art:()=>artSheet([['Ürün','Fiyat','Stok'],['Kalem',12,140],['Defter',45,60],['Silgi',8,200]],['A3','B3'])},
+  {k:'r',h:'İki süper fonksiyon',b:['<code>=EĞERSAY(C2:C6;"Ankara")</code> aralıkta "Ankara" yazan hücreleri sayar. Şart <code>"&gt;50"</code> gibi de olabilir.','<code>=DÜŞEYARA(aranan; tablo; sütun_no; 0)</code> tablonun ilk sütununda arananı bulur, aynı satırdan istediğin sütunu getirir.','Son bilgi <b>0</b> tam eşleşme demek. Unutursan yanlış sonuç gelebilir.','İngilizce: COUNTIF ve VLOOKUP. Yeni Excel sürümlerinde daha esnek ÇAPRAZARA (XLOOKUP) da var.']},
+  {k:'x',h:'Kaç kişi Ankara\'dan?',g:'<b>B7</b>\'ye C sütununda kaç kişinin Ankara\'dan olduğunu saydır.',grid:[['Ad','Bölüm','Şehir'],['Ece','Tıp','İzmir'],['Can','Hukuk','Ankara'],['Deniz','Tıp','Ankara'],['Selin','Mimarlık','İstanbul'],['Ozan','Hukuk','Ankara'],['Ankara\'dan','','']],tgt:'B7',sol:'=EĞERSAY(C2:C6;"Ankara")',keys:['=','EĞERSAY()',':',';','""'],ok:(v,f)=>near(v.B7,3)&&usesF(f,'EĞERSAY','COUNTIF'),hint:'Önce aralık, sonra tırnak içinde şart: =EĞERSAY(C2:C6;"Ankara")'},
+  {k:'x',h:'Fiyatı bul',g:'<b>B7</b>\'de yazan ürünün fiyatını <b>B8</b>\'e getir.',grid:[['Ürün','Fiyat','Stok'],['Kalem',12,140],['Defter',45,60],['Silgi',8,200],['Çanta',650,15],['',''],['Aranan','Defter'],['Fiyatı','']],tgt:'B8',sol:'=DÜŞEYARA(B7;A2:C5;2;0)',keys:['=','DÜŞEYARA()',':',';','0'],ok:(v,f)=>near(v.B8,45)&&usesF(f,'DÜŞEYARA','VLOOKUP'),hint:'Aranan B7, tablo A2:C5, fiyat 2. sütun, tam eşleşme 0: =DÜŞEYARA(B7;A2:C5;2;0)'},
+  {k:'s',q:'=EĞERSAY(B2:B10;">=50") ne yapar?',o:['50 ve üstü değerleri toplar','50 ve üstü kaç değer olduğunu sayar','50\'den küçükleri sayar'],c:1,w:'EĞERSAY sayar, toplamaz. Toplamak için ETOPLA kullanılır.'}
+ ]}
+];
+const XBUD=[['Kalem','Tutar'],['Burs',3000],['Yarı zamanlı iş',4500],['Toplam gelir',''],['Kira',3500],['Market',2200],['Ulaşım',700],['Eğlence',900],['Toplam gider',''],['Kalan',''],['Durum','']];
+const xb=o=>XBUD.map((r,i)=>o[i+1]!==undefined?[r[0],o[i+1]]:r.slice());
+const XLP={t:'Aylık bütçe tablosu',d:'Gelir, gider ve kalan para',learn:['TOPLA, çıkarma ve EĞER bir arada','Bütçeni kendi rakamlarınla kurabilirsin','Excel\'de aynısı 5 dakika'],steps:[
+  {k:'v',h:'Paran nereye gidiyor?',p:'Bir öğrencinin aylık bütçesini kuracaksın: gelirleri topla, giderleri topla, kalan parayı bul ve Excel durumu söylesin.',art:()=>artSheet(XBUD.slice(0,5),['B4'])},
+  {k:'x',h:'Toplam gelir',g:'<b>B4</b>\'e burs ve iş gelirinin toplamını yaz.',grid:xb({}),tgt:'B4',sol:'=TOPLA(B2:B3)',keys:['=','TOPLA()',':','+','-'],ok:v=>near(v.B4,7500),hint:'=TOPLA(B2:B3) ya da =B2+B3'},
+  {k:'x',h:'Toplam gider',g:'<b>B9</b>\'a dört giderin toplamını yaz.',grid:xb({4:'=TOPLA(B2:B3)'}),tgt:'B9',sol:'=TOPLA(B5:B8)',keys:['=','TOPLA()',':','+','-'],ok:v=>near(v.B9,7300),hint:'Giderler B5\'ten B8\'e: =TOPLA(B5:B8)'},
+  {k:'x',h:'Kalan para',g:'<b>B10</b>\'a gelirden gideri çıkar.',grid:xb({4:'=TOPLA(B2:B3)',9:'=TOPLA(B5:B8)'}),tgt:'B10',sol:'=B4-B9',keys:['=','-','+'],ok:v=>near(v.B10,200),hint:'Toplam gelir B4, toplam gider B9: =B4-B9'},
+  {k:'x',h:'Durum',g:'Kalan 0 ve üstüyse <b>Artıdayım</b>, değilse <b>Ekside</b> yazsın. <b>B11</b>\'e yaz.',grid:xb({4:'=TOPLA(B2:B3)',9:'=TOPLA(B5:B8)',10:'=B4-B9'}),tgt:'B11',sol:'=EĞER(B10>=0;"Artıdayım";"Ekside")',keys:['=','EĞER()',';','""','>=','<'],ok:(v,f)=>same(v.B11,'Artıdayım')&&usesF(f,'EĞER','IF'),hint:'=EĞER(B10>=0;"Artıdayım";"Ekside")'}
+]};
+
 /* ---------- Yollar: adım adım dersler ---------- */
 const YICO={
   py:'<svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4" fill="#3b7bd8" stroke="#2b2438" stroke-width="2"/><path d="M7 9l3 3-3 3M12 15h5" stroke="#ffd43b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   en:'<svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h10a2 2 0 012 2v7a2 2 0 01-2 2H9l-4 4v-4a2 2 0 01-2-2z" fill="#ff5a8a" stroke="#2b2438" stroke-width="2" stroke-linejoin="round"/><path d="M8 10.5l1.6-4 1.6 4M8.6 9h2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
   xl:'<svg width="34" height="34" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#2fc48d" stroke="#2b2438" stroke-width="2"/><path d="M3 9h18M3 15h18M9 3v18" stroke="#2b2438" stroke-width="1.6"/></svg>',
   mt:'<svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ffc93c" stroke="#2b2438" stroke-width="2"/><path d="M8 9h3M9.5 7.5v3M13 9h3M8 15h3M13.5 13.5l2 2M15.5 13.5l-2 2" stroke="#2b2438" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  li:'<svg width="34" height="34" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3.5" fill="#0fa3b1" stroke="#2b2438" stroke-width="2"/><circle cx="8.5" cy="10.5" r="2.4" fill="#fff"/><path d="M5 17c.6-2.2 2-3.3 3.5-3.3S11.4 14.8 12 17" fill="#fff"/><path d="M14 9.5h4.5M14 12.5h4.5M14 15.5h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  cv:'<svg width="34" height="34" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19 7v13a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 20V4a1.5 1.5 0 011-1.5z" fill="#ff7a45" stroke="#2b2438" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 2.5V7H19" fill="#ffd2bf" stroke="#2b2438" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14h7M8.5 17h4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  copy:'<svg width="18" height="18" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M16 8V5.5A1.5 1.5 0 0014.5 4h-9A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16H8" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>',
   lock:'<svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>',
   ok:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   cup:'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0z" fill="#ffc93c" stroke="#2b2438" stroke-width="2"/><path d="M7 6H4v1.5A3 3 0 007 10.5M17 6h3v1.5a3 3 0 01-3 3M12 14v3M8.5 20h7l-1-3h-5z" stroke="#2b2438" stroke-width="2" fill="#ffc93c" stroke-linejoin="round"/></svg>',
@@ -1980,8 +2333,10 @@ const YICO={
 };
 const YOLLAR=[
  {id:'py',t:'Python',s:'Kod yazmaya sıfırdan başla',c:'#3b7bd8',on:true},
+ {id:'li',t:'LinkedIn',s:'Profilini kur, ağını büyüt',c:'#0fa3b1',on:true},
+ {id:'cv',t:'CV hazırlama',s:'Görüşmeye çağrılan CV yaz',c:'#ff7a45',on:true},
+ {id:'xl',t:'Excel',s:'Formüller, telefonda gerçek tablo',c:'#21a366',on:true},
  {id:'en',t:'İngilizce',s:'Günlük konuşma kalıpları',c:'#ff5a8a'},
- {id:'xl',t:'Excel',s:'Tablolar, formüller, grafikler',c:'#2fc48d'},
  {id:'mt',t:'Matematik',s:'TYT temelleri, adım adım',c:'#f0a500'}
 ];
 const HEDEF=[['oyun','Oyun yapmak','Basit oyunlar ve etkileşimli şeyler'],['oto','Sıkıcı işleri otomatikleştirmek','Listeler, metinler, tekrar eden işler'],['veri','Veriyle uğraşmak','Sayılar, ortalamalar, sonuçlar'],['merak','Sadece merak ediyorum','Temelden, acele etmeden']];
@@ -2054,67 +2409,135 @@ const PROJ={
  ]}
 };
 PROJ.merak=PROJ.oyun;
-const NL=PYD.length;
-function yp(){if(!S.yp||typeof S.yp!=='object')S.yp={goal:null,done:[]};if(!Array.isArray(S.yp.done))S.yp.done=[];return S.yp}
-const yLes=i=>i<NL?PYD[i]:PROJ[yp().goal||'merak'];
+PROJ.merak=PROJ.oyun;
+const COURSES={
+ py:{id:'py',t:'Python',ch:'Bölüm 1 · Temeller',c:'#3b7bd8',cd:'#275aa6',L:PYD,P:()=>PROJ[yp().goal||'merak'],goal:1,fin:'Bölüm 2 (dosyalar, sözlükler, ilk büyük proje) yakında.',end:'Artık gerçek programlar yazabiliyorsun.'},
+ li:{id:'li',t:'LinkedIn',ch:'Profilini parlat',c:'#0fa3b1',cd:'#0a7882',L:LID,P:()=>LIP,fin:'Sıradaki yol: mülakat hazırlığı, yakında.',end:'Profilin işverenlere hazır.'},
+ cv:{id:'cv',t:'CV',ch:'Görüşmeye çağrılan CV',c:'#ff7a45',cd:'#d4561f',L:CVD,P:()=>CVP,fin:'Sıradaki yol: ön yazı ve mülakat, yakında.',end:'CV taslağın hazır.'},
+ xl:{id:'xl',t:'Excel',ch:'Bölüm 1 · Temel formüller',c:'#21a366',cd:'#157a4a',L:XLD,P:()=>XLP,fin:'Bölüm 2 (pivot tablo, grafikler) yakında.',end:'Excel\'de kendi tablolarını kurabilirsin.'}
+};
+function yp(){if(!S.yp||typeof S.yp!=='object')S.yp={goal:null,done:[]};const P=S.yp;if(!Array.isArray(P.done))P.done=[];if(!P.c||typeof P.c!=='object')P.c={};return P}
+const yC=()=>COURSES[yp().cur]||COURSES.py;
+function ycSt(id){const P=yp();if(!P.c[id])P.c[id]={done:[],st:{}};const o=P.c[id];if(!Array.isArray(o.done))o.done=[];if(!o.st)o.st={};return o}
+const ycDone=id=>id==='py'?yp().done:ycSt(id).done;
+const ycStore=()=>ycSt(yC().id).st;
+const yNL=()=>yC().L.length;
+const yLes=i=>i<yNL()?yC().L[i]:yC().P();
+const cvars=()=>`--c:${yC().c};--cd:${yC().cd}`;
 /* ---- ekranlar ---- */
-function vYollar(){const P=yp(),n=P.done.length,T=NL+1;
-  return `<div class="yl"><h2 class="ylh">Ne öğrenmek istersin?</h2><p class="yls">Kısa anlatım, telefonda kod, mini sorular. Günde 5 dakika.</p>
-  ${YOLLAR.map(y=>`<button class="ylc ${y.on?'':'off'}" data-a="${y.on?'yopen':'ysoon'}" data-v="${y.id}" style="--c:${y.c}"><span class="yli">${YICO[y.id]}</span><span class="ylt"><b>${y.t}</b><small>${y.on?(n?`${n}/${T} adım bitti`:y.s):y.s}</small>${y.on?`<i class="ylp"><i style="width:${n/T*100}%"></i></i>`:''}</span>${y.on?'<span class="go">›</span>':`<span class="ylk">${YICO.lock}<em>Yakında</em></span>`}</button>`).join('')}
+function vYollar(){
+  return `<div class="yl"><h2 class="ylh">Ne öğrenmek istersin?</h2><p class="yls">Kısa anlatım, telefonda alıştırma, mini sorular. Günde 5 dakika.</p>
+  ${YOLLAR.map(y=>{const C=COURSES[y.id],n=y.on?ycDone(y.id).length:0,T=y.on?C.L.length+1:1;
+    return `<button class="ylc ${y.on?'':'off'}" data-a="${y.on?'yopen':'ysoon'}" data-v="${y.id}" style="--c:${y.c}"><span class="yli">${YICO[y.id]}</span><span class="ylt"><b>${y.t}</b><small>${y.on&&n?(n>=T?'Bölüm tamam!':`${n}/${T} adım bitti`):y.s}</small>${y.on?`<i class="ylp"><i style="width:${n/T*100}%"></i></i>`:''}</span>${y.on?'<span class="go">›</span>':`<span class="ylk">${YICO.lock}<em>Yakında</em></span>`}</button>`}).join('')}
   <div style="height:24px"></div></div>`}
-function vYgoal(){return `<div class="scr night2"><div class="ctop"><button class="x lt" data-a="yback" aria-label="Kapat">✕</button><div class="clinks"><small>PYTHON YOLU</small></div><span></span></div><div class="body yg">
+function vYgoal(){return `<div class="scr night2" style="${cvars()}"><div class="ctop"><button class="x lt" data-a="yback" aria-label="Kapat">✕</button><div class="clinks"><small>PYTHON YOLU</small></div><span></span></div><div class="body yg">
   <div class="ygo">${orbi('happy',96)}</div><h2 class="rt lt">Python'la ne yapmak istiyorsun?</h2><p class="rs lt">Bölüm sonundaki projen buna göre seçilir. Sonra değiştirebilirsin.</p>
   ${HEDEF.map(([k,t,s])=>`<button class="ygb ${yp().goal===k?'on':''}" data-a="ygoal" data-v="${k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div></div>`}
-function vYmap(){const P=yp(),done=P.done,next=[...Array(NL+1).keys()].find(i=>!done.includes(i)),pj=PROJ[P.goal||'merak'];
+function vYmap(){const C=yC(),P=yp(),done=ycDone(C.id),NL=C.L.length,next=[...Array(NL+1).keys()].find(i=>!done.includes(i)),pj=C.P();
   const xs=[0,-64,-90,-48,22,70,30];
   const node=(i,d,proj)=>{const ok=done.includes(i),cur=i===next,open=ok||cur;
-    return `<div class="ymn" style="--x:${proj?0:xs[i%xs.length]}px">${cur?'<span class="ybub">BAŞLA</span>':''}<button class="ymb ${proj?'proj ':''}${ok?'ok':cur?'cur':'lock'}" data-a="${open?'ydo':'ylock'}" data-v="${i}" aria-label="${esc(d.t)}">${ok?YICO.ok:proj?YICO.cup:!open?YICO.lock:`<b>${i+1}</b>`}</button><p><b>${proj?'Mini proje: ':''}${esc(d.t)}</b><small>${esc(d.d)}</small></p></div>`};
-  return `<div class="scr night2"><div class="ctop"><button class="x lt" data-a="yback" aria-label="Geri">✕</button><div class="clinks"><small>PYTHON · ${esc((HEDEF.find(h=>h[0]===P.goal)||HEDEF[3])[1]).toLocaleUpperCase('tr')}</small></div><button class="ygch" data-a="ygoalch">Hedef</button></div>
-  <div class="body ym"><div class="ymh"><span>${YICO.py}</span><div><b>Bölüm 1 · Temeller</b><small>${done.length}/${NL+1} adım</small></div></div>
-  ${PYD.map((d,i)=>node(i,d)).join('')}${node(NL,pj,true)}
-  ${done.length>NL?'<div class="yfin"><b>Bölüm 1 tamam!</b><span>Bölüm 2 (dosyalar, sözlükler, ilk büyük proje) yakında.</span></div>':''}
+    return `<div class="ymn" style="--x:${proj?0:xs[i%xs.length]}px">${cur?'<span class="ybub">BAŞLA</span>':''}<button class="ymb ${proj?'proj ':''}${ok?'ok':cur?'cur':'lock'}" data-a="${open?'ydo':'ylock'}" data-v="${i}" aria-label="${esc(d.t)}">${ok?YICO.ok:proj?YICO.cup:!open?YICO.lock:`<b>${i+1}</b>`}</button><p><b>${proj?'Proje: ':''}${esc(d.t)}</b><small>${esc(d.d)}</small></p></div>`};
+  const lab=C.goal?`PYTHON · ${(HEDEF.find(h=>h[0]===P.goal)||HEDEF[3])[1].toLocaleUpperCase('tr')}`:C.t.toLocaleUpperCase('tr')+' YOLU';
+  return `<div class="scr night2" style="${cvars()}"><div class="ctop"><button class="x lt" data-a="yback" aria-label="Geri">✕</button><div class="clinks"><small>${esc(lab)}</small></div>${C.goal?'<button class="ygch" data-a="ygoalch">Hedef</button>':'<span></span>'}</div>
+  <div class="body ym"><div class="ymh"><span>${YICO[C.id]}</span><div><b>${esc(C.ch)}</b><small>${done.length}/${NL+1} adım</small></div></div>
+  ${C.L.map((d,i)=>node(i,d)).join('')}${node(NL,pj,true)}
+  ${done.length>NL?`<div class="yfin"><b>Bölüm tamam!</b><span>${esc(C.fin)}</span></div>`:''}
   <div style="height:40px"></div></div></div>`}
 var YD=null,YT=null;
-function ylStart(i){YD={i,st:0,pick:null,res:null,passed:false,code:null,ok:0,tries:0,hint:false,t0:Date.now(),running:false};S.scr='yders';render()}
-const esc2=s=>esc(s).replace(/\n/g,'<br>');
+const yFresh=()=>({pick:null,res:null,passed:false,code:null,tries:0,hint:false,wv:{},wtry:false,ex:false,oa:[],osh:null,ochk:false,xr:null});
+function ylStart(i){YD={i,st:0,ok:0,t0:Date.now(),running:false,...yFresh()};S.scr='yders';render()}
 const PYKW=/\b(if|elif|else|for|while|in|def|return|import|from|and|or|not|break|continue|pass|True|False|None|is)\b/;
-function hl(code){return code.split('\n').map(l=>{let o='',m;const re=/(#.*$)|(f?"[^"]*"?|f?'[^']*'?)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_\u00c0-\u024f][\w\u00c0-\u024f]*\b)|(___)|([^\w\s"'#]+|\s+)/g;
+function hl(code){return code.split('\n').map(l=>{let o='',m;const re=/(#.*$)|(f?"[^"]*"?|f?'[^']*'?)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_À-ɏ][\wÀ-ɏ]*\b)|(___)|([^\w\s"'#]+|\s+)/g;
   while((m=re.exec(l))){const t=m[0];if(!t){re.lastIndex++;continue}
     if(m[1])o+=`<i class="yhc">${esc(t)}</i>`;else if(m[2])o+=`<i class="yhs">${esc(t)}</i>`;else if(m[3])o+=`<i class="yhn">${t}</i>`;
     else if(m[5])o+=`<i class="yhb">${t}</i>`;
-    else if(m[4])o+=PYKW.test(t)&&new RegExp('^'+PYKW.source+'$').test(t)?`<i class="yhk">${t}</i>`:/^(print|input|len|range|int|str|float|max|min|sum|round|sorted|abs|list)$/.test(t)?`<i class="yhf">${t}</i>`:esc(t);
+    else if(m[4])o+=new RegExp('^'+PYKW.source+'$').test(t)?`<i class="yhk">${t}</i>`:/^(print|input|len|range|int|str|float|max|min|sum|round|sorted|abs|list)$/.test(t)?`<i class="yhf">${t}</i>`:esc(t);
     else o+=esc(t)}return o}).join('\n')}
-function vYv(s){return `<div class="yv"><div class="yvf"><div class="yvbar"><i></i><i></i><i></i><span>main.py</span></div><pre class="yvc" id="yvc"></pre><pre class="yvo" id="yvo"></pre><em>Ders videosu burada olacak</em></div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div>`}
-function vYders(){const L=yLes(YD.i),s=L.steps[YD.st],pr=(YD.st+((s.k==='k'&&YD.passed)||(s.k==='s'&&YD.pick!=null)||s.k==='v'||s.k==='r'?1:0))/L.steps.length*100;let c='',foot='';
-  if(s.k==='v'){c=vYv(s);foot=`<button class="b3" data-a="ynext">Devam et</button>`}
-  else if(s.k==='r'){c=`<div class="yr"><h3>${esc(s.h)}</h3><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="ycode"><small>ÖRNEK</small><pre>${hl(s.code)}</pre><div class="yout"><small>EKRANDA</small><pre>${esc(s.out)}</pre></div></div></div>`;foot=`<button class="b3" data-a="ynext">Anladım</button>`}
-  else if(s.k==='k'){const code=YD.code??s.start,R=YD.res;
-    c=`<div class="yk"><h3>${esc(s.h)}</h3><p>${s.g}</p>
+const YKEYS=[['⇥','    '],['( )','()'],['" "','""'],[':',':'],['=','='],['==','=='],['+','+'],['-','-'],['*','*'],['<','<'],['>','>'],['[ ]','[]'],['_','_'],[',',','],['.','.']];
+const keysHtml=ks=>`<div class="ykeys">${ks.map(k=>{const [l,v]=Array.isArray(k)?k:[k.replace('()','( )'),k];return `<button type="button" class="yky" data-k="${esc(v)}" tabindex="-1">${esc(l)}</button>`}).join('')}</div>`;
+const yMsg=R=>R&&R.msg!=null?`<div class="ymsg ${R.cls}">${R.head?`<b>${esc(R.head)}</b>`:''}${R.msg?`<span>${esc(R.msg)}</span>`:''}</div>`:'';
+const yHelp=s=>!YD.passed&&YD.tries?`<div class="yhelp">${YD.hint?`<div class="yhint">${YICO.bulb}<span>${esc(s.hint)}</span></div>`:`<button class="ylink" data-a="yhint">${YICO.bulb} İpucu</button>`}${YD.tries>=2?`<button class="ylink" data-a="ysol">Çözümü göster</button>`:''}</div>`:'';
+function vYv(s){if(s.demo!==undefined)return `<div class="yv"><div class="yvf"><div class="yvbar"><i></i><i></i><i></i><span>main.py</span></div><pre class="yvc" id="yvc"></pre><pre class="yvo" id="yvo"></pre><em>Ders videosu burada olacak</em></div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div>`;
+  return `<div class="yv"><div class="yart">${s.art?s.art():''}</div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div>`}
+function vYr(s){return `<div class="yr"><h3>${esc(s.h)}</h3>${s.art?`<div class="yart">${s.art()}</div>`:''}<ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul>${s.cmp?artCmp(s.cmp):''}${s.code?`<div class="ycode"><small>ÖRNEK</small><pre>${hl(s.code)}</pre><div class="yout"><small>EKRANDA</small><pre>${esc(s.out)}</pre></div></div>`:''}</div>`}
+function vYk(s){const code=YD.code??s.start,R=YD.res;
+  return `<div class="yk"><h3>${esc(s.h)}</h3><p>${s.g}</p>
     <div class="yed ${s.big?'big':''}"><div class="yedh"><span>main.py</span><span class="yedb"><button class="yico" data-a="yreset" aria-label="Baştan al">${YICO.undo}</button><button data-a="yrun" class="yrun" ${YD.running?'disabled':''}>${YICO.play}<b>${YD.running?'Çalışıyor':'Çalıştır'}</b></button></span></div>
       <div class="yew"><pre class="ygut" id="ygut" aria-hidden="true"></pre><div class="yarea"><pre class="yhl" id="yhl" aria-hidden="true"></pre><textarea id="ycode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Kod">${esc(code)}</textarea></div></div>
-      <div class="ykeys">${YKEYS.map(([l,v])=>`<button type="button" class="yky" data-k="${esc(v)}" tabindex="-1">${esc(l)}</button>`).join('')}</div></div>
+      ${keysHtml(YKEYS)}</div>
     <div class="yterm ${R?R.cls:''}" id="yterm"><small>ÇIKTI</small><pre id="yout">${R?esc(R.text):'<span class="ydim">Kodunu yaz, sonra Çalıştır\'a bas.</span>'}</pre></div>
-    ${R&&R.msg?`<div class="ymsg ${R.cls}">${R.head?`<b>${esc(R.head)}</b>`:''}<span>${esc(R.msg)}</span></div>`:''}
-    ${!YD.passed&&YD.tries?`<div class="yhelp">${YD.hint?`<div class="yhint">${YICO.bulb}<span>${esc(s.hint)}</span></div>`:`<button class="ylink" data-a="yhint">${YICO.bulb} İpucu</button>`}${YD.tries>=2?`<button class="ylink" data-a="ysol">Çözümü göster</button>`:''}</div>`:''}</div>`;
-    foot=YD.passed?`<button class="b3" data-a="ynext">Devam et</button>`:`<button class="b3" data-a="yrun" ${YD.running?'disabled':''}>Çalıştır</button><button class="skip" data-a="yskip">Şimdilik atla</button>`}
-  else{const done=YD.pick!=null,ok=YD.pick===s.c,qp=s.q.split('\n');c=`<div class="ys"><small>SORU</small><h3>${esc(qp[0])}</h3>${qp.length>1?`<div class="ycode"><pre>${hl(qp.slice(1).join('\n'))}</pre></div>`:''}<div class="opts">${s.o.map((o,j)=>`<button class="opt ${done?(j===s.c?'ok':j===YD.pick?'no':''):''}" data-a="ypick" data-v="${j}" ${done?'disabled':''}><span class="k">${j+1}</span>${esc(o)}</button>`).join('')}</div>${done?`<div class="ysw ${ok?'ok':'no'}"><b>${ok?'Doğru! +2 puan':'Bu sefer olmadı'}</b><p>${esc(s.w)}</p></div>`:''}</div>`;
-    foot=done?`<button class="b3" data-a="ynext">Devam et</button>`:`<button class="b3" disabled>Bir cevap seç</button>`}
-  return `<div class="scr yds"><div class="top"><button class="x" data-a="yquit" aria-label="Kapat">✕</button><div class="bar"><i style="width:${pr}%"></i></div><span class="ydn">${YD.i<NL?(YD.i+1)+'. ders':'Proje'}</span></div><div class="body">${c}</div><div class="foot">${foot}</div></div>`}
-const YKEYS=[['⇥','    '],['( )','()'],['" "','""'],[':',':'],['=','='],['==','=='],['+','+'],['-','-'],['*','*'],['<','<'],['>','>'],['[ ]','[]'],['_','_'],[',',','],['.','.']];
-function vYend(){const L=yLes(YD.i),sec=Math.round((Date.now()-YD.t0)/1000),proj=YD.i>=NL,nx=YD.i+1<NL?PYD[YD.i+1]:YD.i+1===NL?PROJ[yp().goal||'merak']:null;
-  return `<div class="scr"><div class="center yend">${orbi('cheer',150)}<h2>${proj?'Proje tamam!':'Ders tamam!'}</h2><p class="ysub">${esc(L.t)}</p>
+    ${yMsg(R)}${yHelp(s)}</div>`}
+/* yazma */
+function yWvals(s){const st=ycStore(),v={...st};(s.f||[]).forEach(f=>{v[f.id]=YD.wv[f.id]??st[f.id]??''});return v}
+function vYw(s){const v=yWvals(s);
+  return `<div class="yw"><h3>${esc(s.h)}</h3><p>${s.g}</p>
+  ${s.f.map(f=>`<label class="ywf"><span>${esc(f.l)}<em id="ywc-${f.id}">${(v[f.id]||'').length}/${f.max}</em></span>${(f.rows||2)===1?`<input data-w="${f.id}" maxlength="${f.max}" placeholder="${esc(f.ph||'')}" value="${esc(v[f.id]||'')}" autocomplete="off" ${f.id==='mail'?'type="email" autocapitalize="off"':'type="text"'}>`:`<textarea data-w="${f.id}" rows="${f.rows||2}" maxlength="${f.max}" placeholder="${esc(f.ph||'')}">${esc(v[f.id]||'')}</textarea>`}</label>`).join('')}
+  <ul class="ywk" id="ywk">${s.ck.map(([l,fn],i)=>`<li data-i="${i}" class="${fn(v)?'on':YD.wtry?'bad':''}"><i>${YICO.ok}</i>${esc(l)}</li>`).join('')}</ul>
+  ${YD.passed?'<div class="ymsg ok"><b>Harika, hepsi tamam!</b><span>Bunu kaydettim, projede tekrar karşına çıkacak.</span></div>':''}
+  ${s.ex?(YD.ex?`<div class="ywex"><small>ÖRNEK</small><p>${esc(s.ex)}</p></div>`:'<button class="ylink" data-a="yex">Örnek göster</button>'):''}
+  ${s.pv?`<div class="ypv"><small>ÖNİZLEME</small><div id="ypv">${s.pv(v)}</div></div>`:''}</div>`}
+function yWupd(){const s=yLes(YD.i).steps[YD.st];if(s.k!=='w')return;const v=yWvals(s);
+  document.querySelectorAll('#ywk li').forEach(li=>{const ok=s.ck[+li.dataset.i][1](v);li.classList.toggle('on',ok);if(ok)li.classList.remove('bad')});
+  s.f.forEach(f=>{const c=document.getElementById('ywc-'+f.id);if(c)c.textContent=(v[f.id]||'').length+'/'+f.max});
+  const p=document.getElementById('ypv');if(p&&s.pv)p.innerHTML=s.pv(v)}
+function yWchk(){const s=yLes(YD.i).steps[YD.st],v=yWvals(s);if(s.ck.every(([,fn])=>fn(v))){const st=ycStore();s.f.forEach(f=>st[f.id]=String(v[f.id]||'').trim());scheduleSave();if(!YD.passed){YD.passed=true;addXp(3);YD.ok++;beep(true)}render()}else{YD.wtry=true;YD.tries++;beep(false);render();toast('Kırmızı maddeleri tamamla')}}
+/* sıralama */
+function yShuf(n){let a;do{a=[...Array(n).keys()].sort(()=>Math.random()-.5)}while(n>1&&a.every((x,i)=>x===i));return a}
+function vYo(s){if(!YD.osh)YD.osh=yShuf(s.items.length);const oa=YD.oa,pool=YD.osh.filter(i=>!oa.includes(i));
+  return `<div class="yo"><h3>${esc(s.h)}</h3><p>${esc(s.g)}</p>
+  <ol class="yoa">${s.items.map((_,i)=>oa[i]!=null?`<li><button class="yoi ${YD.ochk?(oa[i]===i?'ok':'no'):''}" data-a="yorm" data-v="${i}" ${YD.passed?'disabled':''}><span>${i+1}</span>${esc(s.items[oa[i]])}</button></li>`:`<li class="emp"><span>${i+1}</span></li>`).join('')}</ol>
+  ${pool.length?`<div class="yop">${pool.map(i=>`<button class="yoc" data-a="yoadd" data-v="${i}">${esc(s.items[i])}</button>`).join('')}</div>`:''}
+  ${YD.passed?`<div class="ysw ok"><b>Doğru sıra!</b><p>${esc(s.w)}</p></div>`:YD.ochk?`<div class="ymsg warn"><b>Bazıları yanlış yerde</b><span>Kırmızı olanlara dokunup çıkar, yeniden yerleştir.</span></div>${YD.tries>=2?'<button class="ylink" data-a="ysol">Doğru sırayı göster</button>':''}`:''}</div>`}
+/* excel */
+function xTargets(s){const [c,r0]=[s.tgt[0],+s.tgt.slice(1)],r1=s.fill?+s.fill.slice(1):r0,o=[];for(let r=r0;r<=r1;r++)o.push(c+r);return o}
+function vYx(s){const R=YD.res,xr=YD.xr,Sh=XL.calc(s.grid,xr&&xr.over),tg=xTargets(s),f=YD.code??'=';
+  const cols=Math.max(...s.grid.map(r=>r.length));
+  const td=(r,c)=>{const ref=XL.COLS[c]+(r+1),raw=(s.grid[r]||[])[c],v=Sh.cell(ref),isT=tg.includes(ref),filled=xr&&xr.over&&ref in xr.over,isF=typeof raw==='string'&&raw[0]==='=';
+    const txt=isT&&!filled?'?':XL.fmt(v);return `<td data-ref="${ref}" class="${typeof v==='number'?'n ':''}${isT?'tg ':''}${filled?(XL.isE(v)?'er':YD.passed?'ok':'dn'):''}${isF&&!isT?' fm':''}">${esc(txt)}</td>`};
+  return `<div class="yx"><h3>${esc(s.h)}</h3><p>${s.g}</p>
+  <div class="xfb"><b>${s.tgt}${s.fill?'→'+s.fill:''}</b><i>fx</i><input id="xin" type="text" value="${esc(f)}" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Formül"><button class="yico" data-a="yreset" aria-label="Temizle">${YICO.undo}</button></div>
+  ${keysHtml(s.keys||['='])}
+  <div class="xg"><table><tr><th></th>${[...Array(cols).keys()].map(c=>`<th>${XL.COLS[c]}</th>`).join('')}</tr>${s.grid.map((row,r)=>`<tr><th>${r+1}</th>${[...Array(cols).keys()].map(c=>td(r,c)).join('')}</tr>`).join('')}</table></div>
+  <p class="xtip">Hücreye dokununca adresi formüle eklenir.${s.fill?` Formül ${s.tgt}'den ${s.fill}'e kadar kopyalanacak.`:''}</p>
+  ${yMsg(R)}${yHelp(s)}</div>`}
+function yXrun(){const s=yLes(YD.i).steps[YD.st],inp=document.getElementById('xin');if(!inp)return;const f=inp.value.trim();YD.code=f;YD.tries++;
+  try{const r=XL.run(s.grid,s.tgt,s.fill,f);YD.xr=r;const shown=xTargets(s).map(k=>XL.fmt(r.vals[k])).join(', ');
+    if(r.err){YD.res={cls:'err',head:`Formül ${r.err} hatası verdi`,msg:XL.EMSG[r.err]||'Formülü kontrol et.'};beep(false)}
+    else if(s.ok(r.vals,f)){YD.res={cls:'ok',head:'Doğru! Sonuç: '+shown,msg:YD.passed?'':'+3 puan'};if(!YD.passed){YD.passed=true;addXp(3);YD.ok++;beep(true)}}
+    else{YD.res={cls:'warn',head:'Formül çalıştı ama sonuç beklenen değil',msg:'Çıkan sonuç: '+shown+'. '+s.hint};beep(false)}}
+  catch(e){YD.xr=null;YD.res={cls:'err',head:'Formülde yazım hatası',msg:e.tr||'Formülü kontrol et.'};beep(false)}
+  render()}
+/* proje sonu */
+function vYp(s){const st=ycStore();return `<div class="ypj"><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p><div class="ypv big">${s.pv(st)}</div>
+  <button class="ycopyb" data-a="ycopy">${YICO.copy}<b>Metni kopyala</b></button><details class="yraw"><summary>Düz metin olarak gör</summary><pre>${esc(s.txt(st))}</pre></details></div>`}
+async function yCopy(t){try{await navigator.clipboard.writeText(t);toast('Kopyalandı')}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?'Kopyalandı':'Kopyalanamadı, düz metni açıp seç')}}
+function vYders(){const L=yLes(YD.i),s=L.steps[YD.st],done=(['k','w','o','x'].includes(s.k)&&YD.passed)||(s.k==='s'&&YD.pick!=null)||['v','r','p'].includes(s.k),pr=(YD.st+(done?1:0))/L.steps.length*100;let c='',foot='';
+  const nextB=`<button class="b3" data-a="ynext">${s.k==='r'?'Anladım':'Devam et'}</button>`,skip='<button class="skip" data-a="yskip">Şimdilik atla</button>';
+  if(s.k==='v'){c=vYv(s);foot=nextB}
+  else if(s.k==='r'){c=vYr(s);foot=nextB}
+  else if(s.k==='k'){c=vYk(s);foot=YD.passed?nextB:`<button class="b3" data-a="yrun" ${YD.running?'disabled':''}>Çalıştır</button>${skip}`}
+  else if(s.k==='w'){c=vYw(s);foot=YD.passed?nextB:`<button class="b3" data-a="ywchk">Kontrol et</button>${skip}`}
+  else if(s.k==='o'){c=vYo(s);foot=YD.passed?nextB:`<button class="b3" data-a="yochk" ${YD.oa.length<s.items.length?'disabled':''}>Kontrol et</button>${skip}`}
+  else if(s.k==='x'){c=vYx(s);foot=YD.passed?nextB:`<button class="b3" data-a="yxrun">Hesapla</button>${skip}`}
+  else if(s.k==='p'){c=vYp(s);foot=`<button class="b3" data-a="ynext">Bitir</button>`}
+  else{const dn=YD.pick!=null,ok=YD.pick===s.c,qp=s.q.split('\n');c=`<div class="ys"><small>SORU</small><h3>${esc(qp[0])}</h3>${qp.length>1?`<div class="ycode"><pre>${hl(qp.slice(1).join('\n'))}</pre></div>`:''}<div class="opts">${s.o.map((o,j)=>`<button class="opt ${dn?(j===s.c?'ok':j===YD.pick?'no':''):''}" data-a="ypick" data-v="${j}" ${dn?'disabled':''}><span class="k">${j+1}</span>${esc(o)}</button>`).join('')}</div>${dn?`<div class="ysw ${ok?'ok':'no'}"><b>${ok?'Doğru! +2 puan':'Bu sefer olmadı'}</b><p>${esc(s.w)}</p></div>`:''}</div>`;
+    foot=dn?nextB:`<button class="b3" disabled>Bir cevap seç</button>`}
+  return `<div class="scr yds" style="${cvars()}"><div class="top"><button class="x" data-a="yquit" aria-label="Kapat">✕</button><div class="bar"><i style="width:${pr}%"></i></div><span class="ydn">${YD.i<yNL()?(YD.i+1)+'. ders':'Proje'}</span></div><div class="body">${c}</div><div class="foot">${foot}</div></div>`}
+function vYend(){const C=yC(),NL=yNL(),L=yLes(YD.i),sec=Math.round((Date.now()-YD.t0)/1000),proj=YD.i>=NL,nx=YD.i+1<NL?C.L[YD.i+1]:YD.i+1===NL?C.P():null;
+  return `<div class="scr" style="${cvars()}"><div class="center yend">${orbi('cheer',150)}<h2>${proj?'Proje tamam!':'Ders tamam!'}</h2><p class="ysub">${esc(L.t)}</p>
   <div class="ylearn"><small>ÖĞRENDİKLERİN</small>${L.learn.map(x=>`<span>${YICO.ok}${esc(x)}</span>`).join('')}</div>
   <div class="stats"><div class="stat" style="--c:#2fc48d"><small>DOĞRU</small><b>${YD.ok}</b></div><div class="stat" style="--c:#4fc8ff"><small>SÜRE</small><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b></div></div>
-  ${nx?`<p class="ynx">Sıradaki: <b>${esc(nx.t)}</b></p>`:'<p class="ynx"><b>Bölüm 1 bitti.</b> Artık gerçek programlar yazabiliyorsun.</p>'}</div><div class="foot"><button class="b3" data-a="ymap">Yola dön</button></div></div>`}
+  ${nx?`<p class="ynx">Sıradaki: <b>${esc(nx.t)}</b></p>`:`<p class="ynx"><b>Bölüm bitti.</b> ${esc(C.end)}</p>`}</div><div class="foot"><button class="b3" data-a="ymap">Yola dön</button></div></div>`}
 OV.ygoal=vYgoal;OV.ymap=vYmap;OV.yders=vYders;OV.yend=vYend;
 /* ---- ekran kurulumları (render sonrası) ---- */
 function ySetup(){clearInterval(YT);if(S.scr!=='yders'||!YD)return;const s=yLes(YD.i).steps[YD.st];
-  if(s.k==='v'){const c=document.getElementById('yvc'),o=document.getElementById('yvo');if(!c)return;const full=s.demo;let k=0;
+  if(s.k==='v'&&s.demo!==undefined){const c=document.getElementById('yvc'),o=document.getElementById('yvo');if(!c)return;const full=s.demo;let k=0;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.innerHTML=hl(full);o.textContent=s.dout;return}
     YT=setInterval(()=>{k+=1;c.innerHTML=hl(full.slice(0,k))+'<b class="ycar"></b>';if(k>=full.length){clearInterval(YT);c.innerHTML=hl(full);setTimeout(()=>{if(o)o.textContent=s.dout},350)}},45);return}
-  if(s.k==='k'){const ta=document.getElementById('ycode');if(ta)ySync(ta);if(YD.res){const m=app.querySelector('.ymsg')||document.getElementById('yterm');m&&m.scrollIntoView({block:'center',behavior:'smooth'})}}}
+  if(s.k==='k'){const ta=document.getElementById('ycode');if(ta)ySync(ta)}
+  if((s.k==='k'||s.k==='x')&&YD.res){const m=app.querySelector('.ymsg')||document.getElementById('yterm');m&&m.scrollIntoView({block:'center',behavior:'smooth'})}}
 function ySync(ta){const h=document.getElementById('yhl'),g=document.getElementById('ygut');if(!h)return;h.innerHTML=hl(ta.value)+'\n';const n=ta.value.split('\n').length;g.textContent=Array.from({length:n},(_,i)=>i+1).join('\n');h.scrollTop=ta.scrollTop;h.scrollLeft=ta.scrollLeft;g.scrollTop=ta.scrollTop}
-/* ---- çalıştır ---- */
+/* ---- python çalıştır ---- */
 function yRun(){if(!YD||YD.running)return;const s=yLes(YD.i).steps[YD.st],ta=document.getElementById('ycode');if(!ta)return;const code=ta.value;YD.code=code;YD.running=true;
   const out=document.getElementById('yout'),term=document.getElementById('yterm');out.innerHTML='';term.className='yterm run';app.querySelectorAll('[data-a=yrun]').forEach(b=>b.disabled=true);
   let text='';const put=t=>{text+=t;out.appendChild(document.createTextNode(t));term.scrollIntoView({block:'nearest',behavior:'smooth'})};
@@ -2125,33 +2548,47 @@ function yRun(){if(!YD||YD.running)return;const s=yLes(YD.i).steps[YD.st],ta=doc
       if(pass&&!YD.passed){YD.passed=true;beep(true);addXp(3);YD.ok++}},
     e=>{YD.tries++;if(e instanceof MPY.PyErr){YD.res={cls:'err',text:(text?text.replace(/\n?$/,'\n'):'')+`${e.line?`${e.line}. satır → `:''}${e.type}: ${e.pmsg}`,head:e.line?`${e.line}. satırda hata`:'Hata',msg:e.tr}}else{YD.res={cls:'err',text:String(e),head:'Beklenmeyen hata',msg:'Kodu kontrol edip tekrar dene.'};console.error(e)}beep(false)})
   .finally(()=>{YD.running=false;if(S.scr==='yders')render()})}
-function yNext(){const L=yLes(YD.i);if(YD.st<L.steps.length-1){Object.assign(YD,{st:YD.st+1,pick:null,res:null,passed:false,code:null,tries:0,hint:false});render();const b=app.querySelector('.yds .body');b&&(b.scrollTop=0);return}
-  const P=yp();if(!P.done.includes(YD.i)){P.done.push(YD.i);S.lessons=(S.lessons||0)+1;addXp(5)}scheduleSave();clearInterval(YT);S.scr='yend';render()}
+function yNext(){const L=yLes(YD.i);if(YD.st<L.steps.length-1){Object.assign(YD,{st:YD.st+1},yFresh());render();const b=app.querySelector('.yds .body');b&&(b.scrollTop=0);return}
+  const d=ycDone(yC().id);if(!d.includes(YD.i)){d.push(YD.i);S.lessons=(S.lessons||0)+1;addXp(5)}scheduleSave();clearInterval(YT);S.scr='yend';render()}
 function yolAct(a,v,b){
-  if(a==='yopen'){S.scr=yp().goal?'ymap':'ygoal';render();return true}
+  if(a==='yopen'){yp().cur=v;S.scr=v==='py'&&!yp().goal?'ygoal':'ymap';render();return true}
   if(a==='ysoon'){toast('Bu yol yakında geliyor');return true}
   if(a==='ygoal'){yp().goal=v;scheduleSave();S.scr='ymap';render();return true}
   if(a==='ygoalch'){S.scr='ygoal';render();return true}
   if(a==='yback'){S.scr=S.scr==='ygoal'&&yp().goal?'ymap':'home';S.tab='yollar';render();return true}
   if(a==='ymap'){S.scr='ymap';render();return true}
   if(a==='ydo'){ylStart(+v);return true}
-  if(a==='ylock'){toast(+v===NL?'Önce bölümdeki dersleri bitir':'Önce önceki dersi bitir');return true}
+  if(a==='ylock'){toast(+v===yNL()?'Önce bölümdeki dersleri bitir':'Önce önceki dersi bitir');return true}
+  if(!YD&&/^y(quit|next|skip|run|reset|hint|sol|pick|wchk|ex|oadd|orm|ochk|xrun|copy)$/.test(a))return true;
   if(a==='yquit'){clearInterval(YT);S.scr='ymap';YD=null;render();return true}
   if(a==='ynext'||a==='yskip'){if(YD.running)return true;yNext();return true}
   if(a==='yrun'){yRun();return true}
-  if(a==='yreset'){if(YD.running)return true;YD.code=null;YD.res=null;render();return true}
+  if(a==='yxrun'){yXrun();return true}
+  if(a==='ywchk'){yWchk();return true}
+  if(a==='yex'){YD.ex=true;render();return true}
+  if(a==='ycopy'){const s=yLes(YD.i).steps[YD.st];yCopy(s.txt(ycStore()));return true}
+  if(a==='yoadd'){if(YD.passed)return true;YD.oa.push(+v);YD.ochk=false;render();return true}
+  if(a==='yorm'){if(YD.passed)return true;YD.oa.splice(+v,1);YD.ochk=false;render();return true}
+  if(a==='yochk'){const s=yLes(YD.i).steps[YD.st];YD.ochk=true;YD.tries++;if(YD.oa.every((x,i)=>x===i)){YD.passed=true;addXp(3);YD.ok++;beep(true)}else beep(false);render();return true}
+  if(a==='yreset'){if(YD.running)return true;YD.code=null;YD.res=null;YD.xr=null;render();return true}
   if(a==='yhint'){YD.hint=true;render();return true}
-  if(a==='ysol'){YD.code=yLes(YD.i).steps[YD.st].sol;YD.res=null;render();toast('Çözüm yazıldı, şimdi çalıştır');return true}
+  if(a==='ysol'){const s=yLes(YD.i).steps[YD.st];if(s.k==='o'){YD.oa=s.items.map((_,i)=>i);YD.ochk=false;render();return true}YD.code=s.sol;YD.res=null;YD.xr=null;render();toast(s.k==='x'?'Çözüm yazıldı, şimdi Hesapla\'ya bas':'Çözüm yazıldı, şimdi çalıştır');return true}
   if(a==='ypick'){const s=yLes(YD.i).steps[YD.st];if(YD.pick!=null)return true;YD.pick=+v;const ok=YD.pick===s.c;beep(ok);if(ok){addXp(2);YD.ok++}render();return true}
   return false}
-/* ---- kod kutusu: renk, satır no, girinti, hızlı tuşlar ---- */
-function yIns(ta,txt){ta.focus();const a=ta.selectionStart,e=ta.selectionEnd,pair=txt.length===2&&'()""[]'.includes(txt)&&txt!=='==';ta.setRangeText(txt,a,e,'end');if(pair)ta.selectionStart=ta.selectionEnd=a+1;YD.code=ta.value;ySync(ta)}
-document.addEventListener('keydown',e=>{const t=e.target;if(!t||t.id!=='ycode')return;
+/* ---- girişler: kod kutusu, formül çubuğu, yazma alanları ---- */
+function yIns(ta,txt){if(txt==='='&&ta.id==='xin'&&/^=/.test(ta.value)&&(ta.value==='='||ta.selectionStart<=1))return;const fresh=document.activeElement!==ta&&!ta.dataset.sel;let a=fresh?ta.value.length:ta.selectionStart,e=fresh?a:ta.selectionEnd;
+  ta.setRangeText(txt,a,e,'end');let cur=a+txt.length;if(/\(\)$/.test(txt))cur--;else if(txt==='""'||txt==='[]')cur=a+1;ta.selectionStart=ta.selectionEnd=cur;ta.dataset.sel='1';
+  if(YD)YD.code=ta.value;if(ta.id==='ycode'){ta.focus();ySync(ta)}}
+document.addEventListener('keydown',e=>{const t=e.target;if(!t)return;
+  if(t.id==='xin'&&e.key==='Enter'){e.preventDefault();yXrun();return}
+  if(t.id!=='ycode')return;
   if(e.key==='Tab'){e.preventDefault();yIns(t,'    ');return}
   if(e.key==='Enter'){e.preventDefault();const a=t.selectionStart,ls=t.value.lastIndexOf('\n',a-1)+1,line=t.value.slice(ls,a);let ind=(line.match(/^ */)||[''])[0];if(/:\s*$/.test(line))ind+='    ';yIns(t,'\n'+ind);return}
   if(e.key==='Backspace'&&t.selectionStart===t.selectionEnd){const a=t.selectionStart,ls=t.value.lastIndexOf('\n',a-1)+1,pre=t.value.slice(ls,a);if(pre.length&&/^ +$/.test(pre)&&pre.length%4===0){e.preventDefault();t.setRangeText('',a-4,a,'end');YD.code=t.value;ySync(t)}}});
-document.addEventListener('input',e=>{if(e.target&&e.target.id==='ycode'&&YD){YD.code=e.target.value;ySync(e.target)}});
+document.addEventListener('input',e=>{const t=e.target;if(!t||!YD)return;if(t.id==='ycode'){YD.code=t.value;ySync(t)}else if(t.id==='xin'){YD.code=t.value;t.dataset.sel='1'}else if(t.dataset&&t.dataset.w){YD.wv[t.dataset.w]=t.value;yWupd()}});
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='xin')e.target.dataset.sel='1'});
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='ycode')ySync(e.target)},true);
-['mousedown','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{const k=e.target.closest&&e.target.closest('.yky');if(!k)return;e.preventDefault();const ta=document.getElementById('ycode');if(ta)yIns(ta,k.dataset.k)},{passive:false}));
+['mousedown','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{const k=e.target.closest&&e.target.closest('.yky');if(!k)return;e.preventDefault();const ta=document.getElementById('ycode')||document.getElementById('xin');if(ta)yIns(ta,k.dataset.k)},{passive:false}));
+document.addEventListener('click',e=>{const td=e.target.closest&&e.target.closest('.yx td[data-ref]');if(!td)return;const inp=document.getElementById('xin');if(!inp)return;yIns(inp,td.dataset.ref);td.classList.add('tap');setTimeout(()=>td.classList.remove('tap'),250)});
 
 }</script></body></html>
