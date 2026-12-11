@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merak'a bağlayan sistemler</title>
+<meta name="claude:search" content="Öğrenme, bulmaca, oyun, fitness ve sosyal uygulamaların kullanıcıyı geri getiren sistemlerinin sökümü ve bunların bir merak/bilgi uygulamasına uyarlanmış 35 önerisi, yedi katmanlı tek bir döngüde birleştirilmiş hâli. Gece gökyüzü temalı rapor: döngü şeması, efor ve etki matrisi, filtrelenebilir sistem kartları, haftalık takvim, yol haritası ve kaçınılacak karanlık kalıplar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ekip içi strateji raporu; net, önerili, Türkçe, abartısız
+   IDEA: gök atlası. Sistemler yedi yörüngede Orbi'nin çevresinde dönen tek bir döngü
+   PICTURE: Orbi merkezli yedi katmanlı döngü şeması; altında efor × etki matrisi
+   COLOUR and TYPE: gece laciverti, Merak moru #7c5cf0, altın yıldız #ffc94a, katman başına bir renk; Nunito
+   LAYOUT: bulgu başlığı + döngü, rakamlar, birleştirme kuralları, matris, katman katman kartlar, takvim, söküm tablosu, yol haritası, yapmayalım */
+:root{color-scheme:dark;--bg:#0b0a1f;--bg2:#141233;--bg3:#0e0c26;--ln:#2a2752;--ink:#eeeaff;--mut:#a8a2d6;--pur:#7c5cf0;--pur2:#a48cff;--gold:#ffc94a;--red:#ff7a8a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.alt{background:var(--bg3)}
+.w{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.8vw,50px);line-height:1.05;font-weight:900;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:900;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18.5px;line-height:1.25;margin:0;font-weight:900}
+p{margin:0 0 12px;max-width:70ch}
+.mut{color:var(--mut)}.small{font-size:13.5px}
+a{color:var(--pur2)}
+code{background:#1d1a46;border-radius:6px;padding:1px 6px;font-size:.92em}
+.sky{background:radial-gradient(1100px 520px at 72% 0%,#2a1f6b 0%,transparent 62%),var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:center}
+.lede{font-size:18px;color:#d8d2ff}
+.fig{position:relative;min-height:500px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.top3{display:grid;gap:10px;margin-top:18px}
+.t3{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit}
+.t3:hover{border-color:var(--pur)}
+.no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:var(--gold);color:#2b2000}
+.t3 b{display:block;line-height:1.25}.t3 span{font-size:14.5px;color:var(--mut)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:#1d1a46;border:1px solid var(--ln);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.k{background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
+.k b{display:block;font-size:clamp(24px,3vw,30px);font-weight:900;color:var(--gold);line-height:1.1;white-space:nowrap}
+.k span{font-size:14.5px;color:var(--mut)}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
+.rule{background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
+.rule b{display:block;margin-bottom:3px}.rule span{font-size:15px;color:var(--mut)}
+.mx{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.mx .h{font-size:13.5px;font-weight:800;color:var(--mut);align-self:end;padding:0 4px 2px}
+.mx .rh{font-size:13.5px;font-weight:800;color:var(--mut);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:4px 0}
+.cell{background:var(--bg2);border:1px solid var(--ln);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;min-height:92px}
+.cell.hot{background:#1f1a4d;border-color:#4b3fa8}
+.chip{font-size:13.5px;font-weight:800;text-decoration:none;color:#14102e;border-radius:8px;padding:4px 9px;line-height:1.3}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.filt button{font:800 14px Nunito,sans-serif;color:var(--ink);background:#1d1a46;border:1px solid var(--ln);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--pur);border-color:var(--pur)}
+.count{font-size:14px;color:var(--mut);margin:6px 0 16px}
+.layer{margin-top:28px}
+.lh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.lh i{flex:none;width:14px;height:14px;border-radius:50%}
+.lh p{margin:0;color:var(--mut);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--ln);border-top:3px solid var(--c);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:9px;scroll-margin-top:20px}
+.card:target{box-shadow:0 0 0 3px var(--gold)}
+.ch{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.id{flex:none;font-size:13px;font-weight:900;color:#14102e;background:var(--c);border-radius:8px;padding:2px 8px}
+.src{font-size:13.5px;color:var(--pur2);font-weight:800;margin-top:2px}
+.card p{margin:0;font-size:15.5px}
+.lbl{font-weight:900;color:var(--ink)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.tg{font-size:13px;font-weight:800;border-radius:8px;padding:3px 9px;background:#221f50;color:#cfc8ff;white-space:nowrap}
+.tg.be{background:#3a1d33;color:#ffb3c0}.tg.ok{background:#173a30;color:#9ff0cc}.tg.ex{background:#3a3214;color:#ffe08a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 10px;border-bottom:1px solid var(--ln)}
+th{font-size:13.5px;color:var(--mut);font-weight:800}
+td:first-child{font-weight:900}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
+.day{background:var(--bg2);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.day b{display:block;font-size:15px}
+.day span{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+.day em{display:block;font-style:normal;font-size:12.5px;font-weight:800;color:var(--gold);margin-top:6px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.ph{background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:16px 18px}
+.ph ul{margin:10px 0 0;padding-left:18px}.ph li{margin:4px 0;font-size:15.5px}
+.dont{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.dn{border-left:4px solid var(--red);background:#1a1030;border-radius:0 16px 16px 0;padding:14px 16px}
+.dn b{display:block;margin-bottom:4px}.dn span{font-size:15px;color:var(--mut)}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--ln)}
+footer a{margin-right:4px}
+@media(max-width:980px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.road{grid-template-columns:repeat(2,minmax(0,1fr))}.num{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:440px}}
+@media(max-width:600px){.road,.num{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:380px}.mx{grid-template-columns:auto repeat(3,minmax(0,1fr));gap:5px}.cell{padding:6px;min-height:70px}.chip{font-size:12.5px;padding:3px 6px}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.2em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.8em;margin-inline-start:-7.2em;color:var(--mut);font-weight:800;font-size:12.5px}}
+@media(prefers-reduced-motion:no-preference){#orbit{animation:spin 90s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes spin{to{transform:rotate(360deg)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band sky">
+  <div class="w hero">
+    <div>
+      <p class="mut small" style="margin-bottom:8px">Merak · ürün araştırması · 11 Aralık 2026 · 2. sürüm</p>
+      <h1>35 sistem, tek döngü: Merak'ı her gün açtıracak yedi katman</h1>
+      <p class="lede">35 uygulamadan, tek tek sistemler yerine birbirini besleyen bir düzen çıkardım. Günlük ritüel her gün getiriyor, oyunlar oturumu uzatıyor, koleksiyon öğrenileni tekrar ettiriyor. Arkadaşlar ve topluluk büyütüyor; sezonlar ve dönüş kanalları da uygulama kapalıyken bile hatırlatıyor. Hepsinin ortak ölçüsü tek: yıldız.</p>
+      <div class="top3" id="top3"></div>
+    </div>
+    <div>
+      <div class="fig" id="fig" role="img" aria-label="Orbi merkezde, çevresinde yedi katmanlı döngü: Ritüel, Oyun, Koleksiyon, Arkadaş, Topluluk, Sezon, Dönüş"><svg id="loop"></svg></div>
+      <p class="mut small" style="margin-top:4px;text-align:center">Her katman bir sonrakini besliyor; katmana dokununca o katmanın sistemleri açılıyor.</p>
+    </div>
+  </div>
+  <div class="w"><nav class="nav scroll" aria-label="Bölümler">
+    <a href="#kurallar">Birleştirme kuralları</a><a href="#matris">Efor ve etki</a><a href="#sistemler">35 sistem</a><a href="#hafta">Bir hafta</a><a href="#kaynak">Söküm tablosu</a><a href="#yol">Yol haritası</a><a href="#yapma">Yapmayalım</a>
+  </nav></div>
+</section>
+
+<section class="band">
+  <div class="w">
+    <h2>Piyasadan altı rakam</h2>
+    <p class="mut">Şirket açıklamaları ve sektör analizleri; bağımsız denetim değil. Yön gösteriyorlar.</p>
+    <div class="num">
+      <div class="k"><b>+%22</b><span>Duolingo'da en az bir arkadaş serisi olanların o günkü dersi bitirme olasılığı. Seri ikiye bölününce güçleniyor.</span></div>
+      <div class="k"><b>1 mn+</b><span>Chess.com'da her gün aynı bulmacayı çözen üye. Herkese aynı günlük içerik, kendi saat diliminde gece yarısı yenileniyor.</span></div>
+      <div class="k"><b>4,2 mr</b><span>Wordle oynanma sayısı; Connections, Strands ve Mini de 1 milyarı geçti. Günlük kısa bulmaca türü büyüyor.</span></div>
+      <div class="k"><b>500 mn</b><span>Spotify Wrapped 2025'in ilk günündeki paylaşım. İnsanlar kendileri hakkındaki veriyi paylaşıyor.</span></div>
+      <div class="k"><b>10 kat</b><span>Instagram'a göre gençler Notes'u diğer yaş gruplarından bu kadar fazla kullanıyor. Kısa, geçici, sadece karşılıklı arkadaşlara.</span></div>
+      <div class="k"><b>%54 / %37</b><span>Finch'in tahminî 1. ve 7. gün dönüşü; bakılan karakter ve zamanlı macera. Duolingo'nun tahmini %51 / %35.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="kurallar">
+  <div class="w">
+    <h2>Birleştirme kuralları: 35 sistem tek uygulama gibi hissettirsin diye</h2>
+    <p class="mut">Mekanik eklemek kolay; asıl risk, uygulamanın bir kontrol paneline dönmesi. Her sistem bu altı kurala uymalı.</p>
+    <div class="rules">
+      <div class="rule"><b>Tek ölçü: yıldız</b><span>Elmas, jeton, can yok. Her doğru merak bir yıldız; sezon yolu, albüm ve takımyıldızlar hep yıldızla ilerler.</span></div>
+      <div class="rule"><b>Her şey gökyüzünde</b><span>Yeni ekran yerine gökyüzüne katman: solan yıldız, çift yıldız, sezon takımyıldızı, Orbi'nin rotası.</span></div>
+      <div class="rule"><b>Günde 5 dakika yeter</b><span>Günlük ritüel tek bir merak + tek soru ile kapanabilmeli; gerisi isteğe bağlı.</span></div>
+      <div class="rule"><b>Ceza yok, telafi var</b><span>Seri, çift yıldız, albüm: kaybedilen her şey birkaç merakla geri kazanılabilir.</span></div>
+      <div class="rule"><b>Bilgi oyunun kendisi</b><span>Nadirlik "kaç kişi bildi"den, puan doğru cevaptan gelir; şans ve para hiçbir şeyi açmaz.</span></div>
+      <div class="rule"><b>Haftada bir yeni şey</b><span>Hafta takvimi ve sezonlar sayesinde içerik ekibi her hafta küçük, ayda bir büyük bir sürpriz verir.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="matris">
+  <div class="w">
+    <h2>Efor ve etki: sol üst köşe bu ay yapılmalı</h2>
+    <p class="mut">Etki, kullanıcıyı geri getirme gücünün ekip içi tahmini. Etikete dokununca kartı açılır.</p>
+    <div class="mx" id="mx"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<section class="band alt" id="sistemler">
+  <div class="w">
+    <h2>35 sistem, yedi katmanda</h2>
+    <p class="mut">Her kart: nereden aldık, Merak'ta nasıl görünür, neden bağlar. "Var olanı büyütür" etiketi, Merak'ta yarım hâli zaten olanlar.</p>
+    <div class="filt" role="group" aria-label="Filtre">
+      <button data-f="all" aria-pressed="true">Hepsi</button>
+      <button data-f="hemen" aria-pressed="false">Sunucusuz, hemen</button>
+      <button data-f="supa" aria-pressed="false">Supabase gerekir</button>
+      <button data-f="magaza" aria-pressed="false">Mağaza uygulaması</button>
+      <button data-f="sosyal" aria-pressed="false">Arkadaş getirir</button>
+      <button data-f="var" aria-pressed="false">Var olanı büyütür</button>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div id="layers"></div>
+  </div>
+</section>
+
+<section class="band" id="hafta">
+  <div class="w">
+    <h2>Bir hafta Merak'ta: her gün küçük bir sebep</h2>
+    <p class="mut">Royal Match'in hafta içi / hafta sonu etkinlik düzeni ve randevulu etkinlikler örnek alındı. Günün Merakı ve seri her gün sabit; üstüne günün temalı olayı biniyor.</p>
+    <div class="week" id="week"></div>
+  </div>
+</section>
+
+<section class="band alt" id="kaynak">
+  <div class="w">
+    <h2>Söküm tablosu: kim ne yapıyor, Merak'ta neye dönüşüyor</h2>
+    <p class="mut">Mekanikler herkese açık özelliklerden, şirket bloglarından ve sektör analizlerinden; bu tur uygulamaları tek tek kurup ekran ekran incelemedim (Duolingo'yu 4 Aralık'ta incelemiştik).</p>
+    <table class="stack">
+      <thead><tr><th>Uygulama</th><th>Mekanik</th><th>Neden işliyor</th><th>Merak'ta</th></tr></thead>
+      <tbody id="src"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="yol">
+  <div class="w">
+    <h2>Yol haritası: önce sunucusuz ritüel, sonra arkadaşlar</h2>
+    <p class="mut">Sıralama, Supabase'in henüz açılmamış olmasına ve ilk 7 günün en kırılgan dönem olmasına göre.</p>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="w">
+    <h2>Nasıl ölçeriz</h2>
+    <p>Uygulama bugün hiçbir olay kaydetmiyor. Supabase'e küçük bir <code>events</code> tablosu (kullanıcı, olay, zaman) eklenmeden hangi sistemin işe yaradığı bilinemez; her sistem tek tek açılıp önce/sonra karşılaştırılmalı.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Ölçü</th><th>Ne demek</th><th>İlk hedef</th></tr></thead>
+      <tbody>
+        <tr><td>1. gün dönüşü</td><td>İlk gün gelenlerin ertesi gün açma oranı; ilk 7 gün yolu burayı hedefler</td><td>%40+</td></tr>
+        <tr><td>7. gün dönüşü</td><td>İlk haftayı atlatanlar; seri, Günün Merakı ve solan yıldızlar</td><td>%20+</td></tr>
+        <tr><td>DAU/MAU</td><td>Ayda bir gelenlerin kaçı her gün geliyor</td><td>%20+</td></tr>
+        <tr><td>Paylaşım oranı</td><td>Günlük oyunu bitirip ızgarayı paylaşanlar</td><td>%8+</td></tr>
+        <tr><td>Davet döngüsü</td><td>Çift yıldız, düello ve ortak görevden gelen yeni kullanıcı</td><td>kişi başı 0,3</td></tr>
+        <tr><td>Tekrar oranı</td><td>Solan yıldızı tekrar parlatanlar; öğrenmenin kalıcılığı</td><td>%50+</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mut small" style="margin-top:10px">Hedefler başlangıç tahmini; ilk iki haftanın verisiyle güncellenmeli.</p>
+  </div>
+</section>
+
+<section class="band" id="yapma">
+  <div class="w">
+    <h2>Yapmayalım: kısa vadede tutar, uzun vadede uygulamayı yakar</h2>
+    <p class="mut">Kitle 13 yaş ve üstü, App Store incelemesi de var. Bunlar hem etik hem ret riski.</p>
+    <div class="dont">
+      <div class="dn"><b>Suçluluk bildirimleri</b><span>"Orbi üzgün, seni bekliyor" tarzı mesajlar. Günde en fazla 1 bildirim, 22:00–08:00 sessiz.</span></div>
+      <div class="dn"><b>Parayla rastgele ödül</b><span>Sandık, şans çarkı, ücretli kart paketi, ücretli sezon kartı. Sezon yolu tamamen ücretsiz.</span></div>
+      <div class="dn"><b>İsimsiz soru / oy</b><span>Gas, NGL, Tellonym tarzı. Gençlerde zorbalığa döndü; Meydan'da kimlik ve şikayet sistemi bu yüzden var.</span></div>
+      <div class="dn"><b>Bireysel genel sıralama</b><span>Herkesin herkesle yarıştığı tablo baskı yaratır. Arkadaş, okul ve kişisel rekor düzeyinde kalsın.</span></div>
+      <div class="dn"><b>Hıza göre puan</b><span>Kahoot'un hız puanı doğruluğu düşürüyor. Merak Rush'ta bile puan doğru sayısından gelsin, süre sadece sınır olsun.</span></div>
+      <div class="dn"><b>Ölen ağaç tarzı ceza</b><span>Forest'ın ölen ağacı suçluluk yaratıyor. Solan yıldız ölmez, sadece soluklaşır ve tek soruyla geri parlar.</span></div>
+      <div class="dn"><b>Duolingo kopyası</b><span>Çınar'ın uyarısı: lig, elmas, can sistemi yok. Mantığı al, kılığı Merak'ın gökyüzü olsun.</span></div>
+      <div class="dn"><b>Her şeyi aynı anda açmak</b><span>35 sistem bir ekranda karmaşa olur. Yeni kullanıcıya ilk hafta sadece ritüel; diğer katmanlar gün gün açılır.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="w small mut">
+    <p><b class="lbl">Kaynaklar.</b>
+      <a href="https://blog.duolingo.com/product-lessons-friend-streak/">Duolingo: arkadaş serisi</a>
+      <a href="https://blog.duolingo.com/friends-quests/">Duolingo: arkadaş görevleri</a>
+      <a href="https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth">Lenny's: Duolingo büyümesi</a>
+      <a href="https://www.lennysnewsletter.com/p/behind-the-product-duolingo-streaks">Lenny's: seriler</a>
+      <a href="https://www.fool.com/earnings/call-transcripts/2025/08/06/duolingo-duol-q2-2025-earnings-call-transcript">Duolingo 2025 2. çeyrek</a>
+      <a href="https://support.chess.com/en/articles/9714718-what-are-streaks">Chess.com: seriler</a>
+      <a href="https://www.chess.com/news/view/announcing-daily-puzzle-lives-system">Chess.com: günlük bulmaca</a>
+      <a href="https://www.creativereview.co.uk/new-york-times-games-wordle-crossplay-design-jonathan-knight/">Creative Review: NYT Games</a>
+      <a href="https://www.smithsonianmag.com/smart-news/heres-why-the-word-game-wordle-went-viral-180979439/">Smithsonian: Wordle</a>
+      <a href="https://techcrunch.com/2025/12/03/spotifys-2025-wrapped-becomes-a-multiplayer-experience">TechCrunch: Wrapped 2025</a>
+      <a href="https://www.aol.com/articles/spotify-wrapped-2025-already-blowing-151509609.html">BI: Wrapped rakamları</a>
+      <a href="https://techcrunch.com/2025/11/03/lockets-social-app-is-picking-up-steam-with-gen-alpha">TechCrunch: Locket</a>
+      <a href="https://www.deconstructoroffun.com/blog/x0hd2ssr80y5n7gv0w967pg7hwd7tl">DoF: Finch</a>
+      <a href="https://thisweekinliveops.substack.com/p/how-royal-match-uses-almost-wins">Royal Match: neredeyse kazanma</a>
+      <a href="https://www.pocketgamer.biz/decoding-the-live-ops-strategy-of-monopoly-go">Monopoly GO canlı etkinlikleri</a>
+      <a href="https://www.engadget.com/instagram-add-yours-sticker-rollout-195412390.html">Engadget: Add Yours</a>
+      <a href="https://www.aol.com/instagram-rolling-changes-notes-heres-160119938.html">Instagram Notes</a>
+      <a href="https://support.apple.com/en-in/guide/watch/share-activity-apd68a69f5c7/8.0">Apple: aktivite yarışması</a>
+      <a href="https://forestapp.cc/">Forest</a>
+      <a href="https://www.busuu.com/en/how-to/corrections">Busuu: topluluk düzeltmeleri</a>
+      <a href="https://newsroom.tiktok.com/footnotes">TikTok Footnotes</a>
+      <a href="https://techcrunch.com/?p=2903399">TikTok STEM akışı</a>
+      <a href="https://www.tubefilter.com/2025/02/11/wikitok-tiktok-wikipedia-scrolling-learning-project-isaac-gemal/">WikiTok</a>
+      <a href="https://www.axios.com/2021/10/27/nintendo-niantic-pikmin-bloom-launch">Pikmin Bloom</a>
+      <a href="https://bookriot.com/future-of-goodreads/">Goodreads okuma hedefi</a>
+      <a href="https://blog.twitch.tv/en/2019/12/16/channel-points-an-easy-way-to-engage-with-your-audience/">Twitch kanal puanları</a>
+      <a href="https://deconstructoroffun.com/blog/2022/6/4/battle-passes-analysis">DoF: sezon kartları</a>
+      <a href="https://growthloopteardown.substack.com/p/how-headway-took-over-the-microlearning">Headway sökümü</a>
+      <a href="https://www.jotform.com/blog/gamification-apps-for-education/">Quizlet / Kahoot</a>
+      <a href="https://developer.apple.com/app-store/review/guidelines/">App Store kuralları</a>
+    </p>
+    <p>Etki ve efor puanları ekip içi tahmindir, ölçüm değildir.</p>
+  </div>
+</footer>
+
+<script>
+{
+const L={
+ A:{ad:"Günlük ritüel",c:"#ffc94a",d:"Her gün gelmek için tek, küçük, net sebep."},
+ B:{ad:"Oyun modları",c:"#ff9f6b",d:"Oturumu uzatan, paylaşılan kısa bulmacalar."},
+ C:{ad:"Koleksiyon ve kimlik",c:"#7ee0c3",d:"Öğrenileni görünür kılan, tekrar ettiren birikim."},
+ D:{ad:"Arkadaşlar",c:"#ff8fc2",d:"Sorumluluğu ikiye bölen, yeni kullanıcı getiren bağlar."},
+ E:{ad:"Topluluk ve katkı",c:"#a48cff",d:"Kullanıcıyı izleyiciden ortağa çeviren katkılar."},
+ F:{ad:"Sezon ve etkinlik",c:"#6fc3ff",d:"Takvime giren, hikâyesi olan dönemler."},
+ G:{ad:"Dönüş kanalları",c:"#c9c3ef",d:"Uygulama kapalıyken bile hatırlatan yollar."}
+};
+const S=[
+["A1","A","Günün Merakı","Wordle, NYT Games, Chess.com günlük bulmaca",1,3,"hemen",1,0,
+ "Her gün herkese aynı tek gizem, 3 ipucuyla. Bitince spoilersız yıldız ızgarası çıkar, WhatsApp'a tek dokunuşla gider. Kendi saatinde gece yarısı yenilenir.",
+ "Herkesin aynı soruyu çözmesi konuşma yaratır; günde bir tane olması yarına iştah bırakır. Tarihten tohumlanır, sunucu gerekmez."],
+["A2","A","Affeden seri","Duolingo seri kalkanı, Chess.com 48 saat ve 3 gün duraklatma",1,3,"hemen",0,1,
+ "Kuyruklu yıldız serisine kalkan: bir takımyıldızı bitiren 1 kalkan kazanır. Atlanan gün seri hemen sıfırlanmaz, 48 saat duraklar; 3 merakla geri yakılır.",
+ "Serinin en çok terk ettirdiği an koptuğu an. Telafi edilebilir kopuş, \"zaten bitti\" diye bırakmayı önler."],
+["A3","A","Yarının merakı","Dizi bölüm sonları, Merak'ın IG \"cevabı 20:00'de\" kalıbı",1,2,"hemen",0,0,
+ "Günün son merakından sonra yarınki merakın sadece sorusu ve bulanık görseli görünür: \"Cevabı yarın burada.\"",
+ "Kapanmamış soru akılda kalır. IG'de zaten işe yarayan kalıbın uygulama içi hâli."],
+["A4","A","Kaldığın yer","Netflix \"izlemeye devam et\"",1,2,"hemen",0,0,
+ "Gökyüzü'nün en üstünde yarım işler: \"Roket takımyıldızı 5/8\", \"SQL yolu 3. ders\". Tek dokunuşla devam.",
+ "Yarım işi bitirme isteği; açılıştaki karar yükünü sıfırlar."],
+["A5","A","Üç ışık","Apple Fitness halkaları",1,2,"hemen",0,0,
+ "Günün üç küçük ışığı: 1 video izle, 1 soruyu bil, 1 kez Tartış'a ya da Meydan'a katıl. Üçü yanınca o günün yıldızı gökyüzüne çakılır.",
+ "Halkayı kapatma isteği güçlü ve görsel; uygulamanın üç ayağını (izle, bil, konuş) her gün dolaştırır."],
+["A6","A","Bugünlük bu kadar","Sağlıklı akış sonu, günlük bulmacaların kıtlığı",1,2,"hemen",0,1,
+ "Keşfet sonsuz değil: günün yeni meraklarının sonunda \"Bugünlük bu kadar, yarın 5 yeni merak\" ve yarının merakına geçiş.",
+ "Kıtlık değer katar; ebeveyn ve App Store gözünde de sorumlu bir tasarım."],
+["B1","B","Merak Rush","Chess.com Puzzle Rush ve Survival",1,2,"hemen",0,0,
+ "3 yanlışa kadar art arda sorular, her takımyıldızdan karışık. Puan doğru sayısı; kişisel rekor ve arkadaş rekoru görünür.",
+ "Kısa, tekrar oynatan, \"bir tur daha\" modu; mevcut soru havuzunu kullanır."],
+["B2","B","Gök Bağlantıları","NYT Connections",2,3,"hemen",1,0,
+ "Her gün 16 kavram: 4'erli gruplara ayır (\"Hepsi bir gezegenin uydusu\"). 4 hata hakkı, renkli sonuç ızgarası paylaşılır.",
+ "Connections, NYT'nin en çok oynanan günlük oyunlarından biri oldu; bilgi + çıkarım karışımı Merak'a birebir uyar."],
+["B3","B","Zaman çizgisi","Kronoloji oyunları, GeoGuessr",2,2,"hemen",0,0,
+ "Kartları doğru sıraya diz (Matbaa mı önce, pusula mı?) ya da olayı haritada işaretle; ne kadar yakınsan o kadar yıldız.",
+ "\"Tam bilmesem de yaklaşabilirim\" hissi, bilgi soruları gibi korkutmaz; tarih ve gizem kategorilerini canlandırır."],
+["B4","B","Zor mod","Wordle ve Chess.com zor modu",1,1,"hemen",0,0,
+ "İpucusuz oynayan Günün Merakı'nda ızgarasına küçük bir halka alır.",
+ "İleri kullanıcıya meydan okuma; kimseyi dışlamadan statü."],
+["B5","B","Az kaldı anı","Royal Match \"neredeyse kazanma\"",1,2,"hemen",0,0,
+ "Rush ya da takımyıldız bitince \"rekoruna 2 doğru kaldı\", \"Roket'in son yıldızı\" gibi tek cümlelik yakın hedef gösterilir.",
+ "Yakın hedef bir tur daha oynatır; zorluk ayarı da kolaydan zora akmalı."],
+["C1","C","Merak albümü","Pokédex, Panini çıkartma albümü",2,3,"hemen",0,0,
+ "Öğrenilen her merak bir kart, her takımyıldız bir sayfa. Nadirlik o merakı kaç kişinin bildiğine göre: az bilinen bilgi altın kart.",
+ "Tamamlama isteği; nadirlik bilgiden geldiği için oyunlaştırma öğrenmeyi bastırmaz."],
+["C2","C","Solan yıldızlar","Anki, Imprint, Quizlet aralıklı tekrar",2,3,"hemen",0,1,
+ "Öğrenilen yıldızlar günler geçtikçe soluklaşır. Gökyüzüne bakınca sönükleri görürsün; 10 saniyelik tek soruyla yeniden parlar. Aralık her doğru cevapta uzar.",
+ "Hem gerçek öğrenme (unutma eğrisi) hem her gün dönme sebebi; gökyüzü teması zaten buna hazır."],
+["C3","C","Merak kişiliği","Spotify Wrapped kişilikleri, kişilik testleri",1,2,"hemen",1,0,
+ "Neyi merak ettiğine göre değişen kimlik: Kâşif, Dedektif, Mucit, Tarihçi… Profilde rozet, değişince küçük kutlama.",
+ "Kimlik paylaşılır ve geri dönüp \"şimdi ne oldum\" diye bakılır."],
+["C4","C","Haftalık karne ve yıl özeti","Spotify Wrapped, Strava yıllık özet",2,2,"hemen",1,0,
+ "Her pazar dikey hikâye kartları: en çok merak ettiğin takımyıldız, seni en çok şaşırtan bilgi, kişiliğin. Aralık sonunda yıllık hâli.",
+ "Kendine dair veri paylaşılır; her paylaşım ücretsiz reklam."],
+["C5","C","Merak panoları","Pinterest panoları",1,2,"hemen",0,0,
+ "Meraklar kaydedilip panolara ayrılır (\"Sınavda işe yarar\", \"Arkadaşlara anlatacağım\"); pano linkle paylaşılabilir.",
+ "Kaydedilen şeye geri dönülür; kişisel kütüphane uygulamayı terk etmeyi zorlaştırır."],
+["C6","C","Gök günlüğü ve yıllık hedef","Goodreads okuma hedefi, Letterboxd günlüğü",1,2,"hemen",0,0,
+ "\"2027'de 365 merak\" gibi kendi hedefini koy; takvim görünümünde her gün bir nokta.",
+ "Goodreads'in en sevilen özelliği yıllık hedef; kişinin kendi koyduğu hedef baskı değil sahiplik yaratır."],
+["D1","D","Çift yıldız","Snapchat serileri, Duolingo arkadaş serisi",2,3,"supa",1,0,
+ "İki arkadaş gökyüzünde ortak bir çift yıldız yakar; ikisi de o gün en az 1 merak yaparsa parlar. En fazla 5 arkadaşla. Davet WhatsApp'tan.",
+ "Duolingo'da arkadaş serisi olanlar dersi %22 daha olası bitiriyor. Arkadaşı yarı yolda bırakmamak güçlü itki."],
+["D2","D","Haftalık ortak görev","Duolingo arkadaş görevleri",2,2,"supa",1,0,
+ "Her pazartesi karşılıklı takipleşen iki kişi otomatik eşleşir: \"Bu hafta birlikte 30 merak\". Bitince ikisine de özel kart.",
+ "Rekabet değil iş birliği; utangaç kullanıcılar için de güvenli."],
+["D3","D","Sen de ekle zinciri","Instagram \"Add Yours\"",2,2,"supa",1,0,
+ "Meydan'da zincir başlıkları: \"Beni en çok şaşırtan bilgi\". Herkes kendi merakını ekler, arkadaşına \"sıra sende\" diye pas verir.",
+ "Katılım eşiği çok düşük, zincir kendiliğinden yayılır."],
+["D4","D","7 günlük düello","Apple aktivite yarışması",2,2,"supa",1,1,
+ "Arkadaşa 7 günlük meydan okuma: her gün en fazla 100 puan (üç ışık), hafta sonunda kazanana rozet. Mevcut düelloyu haftaya yayar.",
+ "Günlük üst sınır, bir günde kasıp bırakmayı engeller; 7 gün boyunca her gün açtırır."],
+["E1","E","Merak sor, video olsun","Reddit, YouTube topluluk",2,3,"supa",1,1,
+ "Meydan'da \"Merak ediyorum\" etiketli sorular oylanır; haftanın birincisi ekipçe videoya dönüşür, sonunda \"@nick sordu\" yazar.",
+ "Kullanıcı içeriğin ortağı olur; video hattına hazır konu akar."],
+["E2","E","Topluluk cevapları","Busuu topluluk düzeltmeleri, Brainly",1,2,"supa",0,1,
+ "Tartış'taki Soru etiketli yorumlara kullanıcılar cevap yazar, soran \"en iyi cevap\"ı seçer, cevaplayan yıldız kazanır.",
+ "Busuu'ya göre düzeltme yapanlar daha çok arkadaş ve özgüven bildiriyor; yardım etmek bağlar."],
+["E3","E","Kaynak notu","TikTok Footnotes",2,1,"supa",0,0,
+ "Videolara \"Aslında…\" ve kaynak notu; güvenilir katkıcılar yazar, ekip onaylar.",
+ "Bilgi uygulamasında güven her şey; katkıcıya da rol verir."],
+["E4","E","Gerçek \"herkesin %X'i\"","Kahoot, HQ Trivia",2,2,"supa",0,1,
+ "Bugün örnek veriyle gösterilen oran gerçek cevaplardan gelsin; video sorusunda tahminden sonra şıkların canlı dağılımı açılsın.",
+ "\"Çoğunluk yanıldı, ben bildim\" anı; 30 cevaptan önce gösterilmez."],
+["E5","E","Topluluk hedefi","Twitch topluluk görevleri, r/place",2,2,"supa",1,0,
+ "Haftalık ortak sayaç: \"Bu hafta hep birlikte 100.000 yıldız: Pazar günü gizli video açılır.\"",
+ "Herkesin katkısı görünür; tek başına da ortak bir şeyin parçası olma hissi."],
+["F1","F","Gökyüzü sezonları","Sezon kartları (yalnız ücretsiz yol)",3,3,"hemen",0,0,
+ "6 haftalık temalı sezonlar (Uzay sezonu, Gizem sezonu): ücretsiz 30 basamaklı yol, yıldızla ilerler; sonunda Orbi kıyafeti ve sezon takımyıldızı.",
+ "Hikâyesi ve bitiş tarihi olan dönem, uzun vadeli hedef verir. Ücretli yol yok."],
+["F2","F","Haftalık takvim","Royal Match hafta içi / hafta sonu etkinlikleri",2,2,"hemen",0,0,
+ "Her günün temalı küçük olayı: Rush Çarşamba, Bağlantılar Cumartesi, Pazar karnesi. Takvim aşağıda.",
+ "\"Bugün ne var?\" sorusu her gün yeni bir cevap bulur; içerik ekibine de ritim verir."],
+["F3","F","Gökyüzü gecesi","HQ Trivia, Pokémon GO Topluluk Günü",3,3,"supa",1,1,
+ "Perşembe 21:00'de herkes aynı canlı yarışmada; her doğru cevap ortak dev takımyıldıza yıldız ekler. Online düello odası altyapısıyla.",
+ "Randevulu etkinlik takvime girer; kalabalıkla oynamak heyecanı katlar."],
+["F4","F","Gerçek gök olayları","Pikmin Bloom (gerçek dünya bağı)",2,2,"hemen",0,0,
+ "Meteor yağmuru, ay tutulması, uzay istasyonunun görünür geçişi geceleri: \"Bu gece gökyüzüne bak\" + o konuda özel merak ve rozet.",
+ "Merak'ın gökyüzü teması gerçek göğe bağlanır; tamamen özgün, kimse yapmıyor. Takvim önceden bilinir."],
+["F5","F","Okul gökyüzü","Strava kulüpleri, Kahoot sınıf yarışmaları",3,2,"supa",1,0,
+ "Meydan'daki okul etiketleri haftalık okul göğüne dönüşür: kişi başı ortalama yıldız. Bireysel sıra yok.",
+ "Aidiyet; \"bizim okul\" için meraklanmak. Okul içinde yayılmayı hızlandırır."],
+["G1","G","Orbi seferi","Finch, Neko Atsume",3,2,"hemen",0,0,
+ "Üç ışık yanınca Orbi birkaç saatlik sefere çıkar; dönünce gittiği gezegenden kartpostal getirir: yeni bir merak ya da çıkartma.",
+ "Bekleme penceresi dırdır etmeden dönüş sebebi; maskota bağ kurdurur."],
+["G2","G","Ana ekran widget'ı","Locket, Finch",3,2,"magaza",0,0,
+ "Telefon ana ekranında Günün Merakı'nın sorusu, seri ve Orbi'nin seferi.",
+ "Bildirimsiz görünürlük; Locket'ın büyümesinin merkezinde bu var."],
+["G3","G","Tek akıllı bildirim","Duolingo bildirim deneyleri",2,2,"magaza",0,0,
+ "Günde en fazla 1, kullanıcının genelde açtığı saatte, içinde gerçek bir merak sorusu. 22:00–08:00 sessiz.",
+ "Duolingo büyümesinin vektörlerinden biri bildirim; ama soruyla çağırmak suçluluktan iyi çalışır."],
+["G4","G","İlk 7 gün yolu","Duolingo ilk hafta bulgusu, Headway ve Blinkist karşılama",2,3,"hemen",0,1,
+ "İlk açılışta 3 ilgi seç; ilk hafta her gün yeni bir katman açılır: 1. gün ritüel, 3. gün albüm, 5. gün Rush, 7. gün Orbi seferi ve hafta karnesi.",
+ "Dönüş en çok ilk 7 günde kayboluyor; katmanları gün gün açmak hem merak bırakır hem 35 sistemi karmaşadan kurtarır."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const O=S.map(a=>({id:a[0],k:a[1],ad:a[2],src:a[3],ef:a[4],et:a[5],need:a[6],sos:a[7],ex:a[8],ne:a[9],neden:a[10]}));
+const byId=Object.fromEntries(O.map(o=>[o.id,o]));
+const EF=['','Az','Orta','Çok'],ET=['','Orta','Yüksek','Çok yüksek'];
+const NEED={hemen:'<span class="tg ok">Sunucusuz</span>',supa:'<span class="tg be">Supabase gerekir</span>',magaza:'<span class="tg be">Mağaza uygulaması</span>'};
+const card=o=>`<article class="card" id="${o.id}" style="--c:${L[o.k].c}" data-f="${[o.need,o.sos?'sosyal':'',o.ex?'var':''].join(' ')}">
+ <div class="ch"><div><h3>${esc(o.ad)}</h3><div class="src">${esc(o.src)}</div></div><span class="id">${o.id}</span></div>
+ <p><span class="lbl">Merak'ta: </span>${esc(o.ne)}</p>
+ <p><span class="lbl">Neden bağlar: </span>${esc(o.neden)}</p>
+ <div class="tags"><span class="tg">Efor: ${EF[o.ef]}</span><span class="tg">Etki: ${ET[o.et]}</span>${NEED[o.need]}${o.sos?'<span class="tg">Arkadaş getirir</span>':''}${o.ex?'<span class="tg ex">Var olanı büyütür</span>':''}</div>
+</article>`;
+document.getElementById('layers').innerHTML=Object.entries(L).map(([k,l])=>`<div class="layer" id="k${k}"><div class="lh"><i style="background:${l.c}"></i><div><h3>${esc(l.ad)}</h3><p>${esc(l.d)}</p></div></div><div class="cards">${O.filter(o=>o.k===k).map(card).join('')}</div></div>`).join('');
+const cnt=document.getElementById('count');
+const apply=f=>{let n=0;for(const c of document.querySelectorAll('.card')){const v=f==='all'||c.dataset.f.split(' ').includes(f);c.hidden=!v;if(v)n++}
+  for(const ly of document.querySelectorAll('.layer'))ly.hidden=!ly.querySelector('.card:not([hidden])');cnt.textContent=n+' sistem gösteriliyor';};
+for(const b of document.querySelectorAll('.filt button'))b.addEventListener('click',()=>{for(const o of document.querySelectorAll('.filt button'))o.setAttribute('aria-pressed',o===b);apply(b.dataset.f)});
+apply('all');
+const T3=[['A1','Bu hafta yapılabilir, sunucu gerekmez; paylaşılan ızgara ücretsiz büyüme kanalı.'],['G4','35 sistemi karmaşaya çevirmeden sunmanın yolu; en kırılgan ilk haftayı hedefler.'],['C2','Hem gerçek öğrenme hem her gün dönme sebebi; gökyüzü teması buna zaten hazır.']];
+document.getElementById('top3').innerHTML=T3.map(([id,t],i)=>`<a class="t3" href="#${id}"><div class="no">${i+1}</div><div><b>${esc(byId[id].ad)}</b><span>${esc(t)}</span></div></a>`).join('');
+let mx='<div></div>'+[1,2,3].map(e=>`<div class="h">${EF[e]} efor</div>`).join('');
+for(const t of [3,2,1]){mx+=`<div class="rh">${ET[t]}</div>`;for(const e of [1,2,3])mx+=`<div class="cell${t===3&&e===1?' hot':''}">${O.filter(o=>o.ef===e&&o.et===t).map(o=>`<a class="chip" href="#${o.id}" style="background:${L[o.k].c}">${esc(o.ad)}</a>`).join('')}</div>`}
+document.getElementById('mx').innerHTML=mx;
+document.getElementById('legend').innerHTML=Object.values(L).map(l=>`<span><i style="background:${l.c}"></i>${esc(l.ad)}</span>`).join('');
+const W7=[['Pazartesi','Haftalık ortak görev eşleşir, topluluk hedefi başlar','D2 · E5'],['Salı','Yeni video günü: geçen haftanın en çok oylanan sorusu','E1'],['Çarşamba','Merak Rush günü, arkadaş rekorları','B1'],['Perşembe','21:00 Gökyüzü gecesi, canlı','F3'],['Cuma','Okul gökyüzü sonuçları','F5'],['Cumartesi','Gök Bağlantıları özel büyük bulmaca','B2'],['Pazar','Haftalık karne, topluluk hedefi açılır','C4 · E5']];
+document.getElementById('week').innerHTML=W7.map(([d,t,i])=>`<div class="day"><b>${d}</b><span>${esc(t)}</span><em>${i}</em></div>`).join('');
+const R=[
+['Duolingo','Seri, seri kalkanı, arkadaş serisi, arkadaş görevleri, bildirim deneyleri','Kaybetme korkusu, ilk 7 gün, sorumluluk paylaşımı','A2, D1, D2, G3, G4'],
+['Wordle / NYT Games','Herkese aynı günlük bulmaca, Connections, zor mod, spoilersız ızgara','Ortak deneyim, kıtlık, övünme','A1, B2, B4'],
+['Chess.com','Günlük bulmaca, Puzzle Rush, 48 saat esneme, 3 gün duraklatma','Bir milyon kişi aynı bulmacada; affeden seri','A1, A2, B1'],
+['Snapchat','Arkadaşla karşılıklı seri','Sorumluluk ikiye bölünür','D1'],
+['Instagram','Add Yours zinciri, Notes','Düşük eşikli katılım, gençlerde 10 kat Notes kullanımı','D3'],
+['Spotify Wrapped','Kişisel hikâye kartları, kişilikler, ortak Wrapped Party','Kimlik ve paylaşım','C3, C4'],
+['Apple Fitness','Halkalar, 7 günlük arkadaş yarışması, günlük puan sınırı','Kapatma isteği, kasıp bırakmayı önleyen sınır','A5, D4'],
+['Finch','Bakılan karakter, zamanlı macera, widget','Bekleme penceresi, bağ kurma','G1, G2'],
+['Locket','Bildirim yerine ana ekran widget\'ı','Her telefon açılışında görünürlük','G2'],
+['Royal Match / Monopoly GO','Haftalık etkinlik düzeni, neredeyse kazanma, ödül akışı','Ritim ve yakın hedef','B5, F2'],
+['Pokémon GO / Pikmin Bloom','Koleksiyon, topluluk günü, gerçek dünyaya bağlı oyun','Tamamlama, randevu, gerçek hayat','C1, F3, F4'],
+['Anki / Imprint / Quizlet','Aralıklı tekrar, görsel kartlar, oyun modları','Unutma eğrisi, aktif hatırlama','C2'],
+['Goodreads / Letterboxd','Yıllık hedef, günlük','Sahiplik ve birikim','C6'],
+['Pinterest','Kaydet, panolar','Kişisel kütüphane','C5'],
+['Busuu / Brainly','Topluluk düzeltmeleri ve cevapları','Yardım etmek bağlar','E2'],
+['TikTok','STEM akışı, Footnotes','Güven ve bağlam','E3'],
+['Twitch / Reddit','Topluluk görevleri, oylanan sorular','Ortak hedef, katkının görünmesi','E1, E5'],
+['Kahoot / HQ Trivia','Canlı yarışma, cevap dağılımı','Kalabalıkla aynı anda','E4, F3'],
+['Strava','Kulüpler, yıllık özet','Aidiyet','C4, F5'],
+['Fortnite / Clash (sezon kartı)','Sezonlu ilerleme yolu','Bitiş tarihi olan hedef; Merak\'ta yalnız ücretsiz','F1'],
+['Headway / Blinkist','İlgi sorulan karşılama, kişiye göre ilk içerik','İlk deneyimi kişiselleştirmek','G4'],
+['Netflix','İzlemeye devam et, bölüm sonu merakı','Yarım iş, kapanmamış soru','A3, A4'],
+['WikiTok','Algoritmasız rastgele bilgi akışı','Merak tavşan deliği; Merak\'ta zaten rastgele merak var','A6']
+];
+document.getElementById('src').innerHTML=R.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+const RD=[['1. Bu ay','sunucu gerekmez',['A1','A2','G4','C2','A3','A4']],['2. Sonraki ay','yerel veriyle',['A5','B1','B2','C1','C4','F4']],['3. Supabase açılınca','ortak veri',['D1','E1','E4','D2','E2','D4']],['4. Mağaza ve büyüme','iOS / Android, kalabalık',['G2','G3','F1','F3','F5','E5']]];
+document.getElementById('road').innerHTML=RD.map(([h,s,ids])=>`<div class="ph"><h3>${h}</h3><span class="mut small">${s}</span><ul>${ids.map(i=>`<li><a href="#${i}">${esc(byId[i].ad)}</a></li>`).join('')}</ul></div>`).join('');
+const svg=document.getElementById('loop'),fig=document.getElementById('fig');
+const BG=Array.from({length:60},(_,i)=>[(i*73.13)%1,(i*41.77+.3)%1,(i%5)/5]);
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,sm=W<480,cx=W/2,cy=H/2,R0=Math.min(W,H)*(sm?.33:.36),nr=sm?24:30;
+  const ks=Object.keys(L);
+  let o=BG.map(([a,b,c])=>`<circle cx="${(a*W).toFixed(1)}" cy="${(b*H).toFixed(1)}" r="${.6+c}" fill="#fff" opacity="${.12+c*.3}"/>`).join('');
+  o+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9z" fill="#6d62c9"/></marker><radialGradient id="pl" cx=".35" cy=".3"><stop offset="0" stop-color="#b9a6ff"/><stop offset="1" stop-color="#5a3fd8"/></radialGradient></defs>`;
+  o+=`<g id="orbit"><circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="#2f2b66" stroke-width="1.5" stroke-dasharray="2 7"/></g>`;
+  const P=ks.map((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/ks.length;return[cx+R0*Math.cos(a),cy+R0*Math.sin(a),a]});
+  P.forEach((p,i)=>{const q=P[(i+1)%P.length],a1=p[2]+nr/R0*1.25,a2=q[2]-nr/R0*1.25+(i===P.length-1?2*Math.PI:0);
+    const x1=cx+R0*Math.cos(a1),y1=cy+R0*Math.sin(a1),x2=cx+R0*Math.cos(a2),y2=cy+R0*Math.sin(a2);
+    o+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R0} ${R0} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#6d62c9" stroke-width="2" marker-end="url(#ar)"/>`});
+  const s=sm?.75:1;
+  o+=`<g transform="translate(${cx} ${cy}) scale(${s})"><ellipse cx="0" cy="58" rx="46" ry="8" fill="#000" opacity=".35"/><ellipse cx="0" cy="4" rx="78" ry="20" fill="none" stroke="#ffc94a" stroke-width="6" transform="rotate(-14)" opacity=".9"/><circle r="48" fill="url(#pl)" stroke="#2b2438" stroke-width="5"/><rect x="-30" y="-14" width="60" height="26" rx="13" fill="#1a1530" stroke="#2b2438" stroke-width="3"/><circle cx="-12" cy="-1" r="5.5" fill="#5ef0ff"/><circle cx="12" cy="-1" r="5.5" fill="#5ef0ff"/><line x1="0" y1="-48" x2="0" y2="-66" stroke="#2b2438" stroke-width="4"/><path d="M0 -80 L4 -70 L14 -69 L6 -63 L9 -53 L0 -59 L-9 -53 L-6 -63 L-14 -69 L-4 -70 Z" fill="#ffc94a" stroke="#2b2438" stroke-width="2"/><path d="M-78 4 A78 20 0 0 0 78 4" transform="rotate(-14)" fill="none" stroke="#ffc94a" stroke-width="6"/></g>`;
+  o+=`<text x="${cx}" y="${cy+(sm?62:80)}" text-anchor="middle" fill="#eeeaff" font-size="${sm?13:15}" font-weight="900">yıldız</text>`;
+  P.forEach((p,i)=>{const k=ks[i],l=L[k],n=O.filter(x=>x.k===k).length,lab=l.ad.split(' ')[0];
+    const top=Math.sin(p[2])<-.9,lx=p[0],ly=top?p[1]-nr-10:p[1]+nr+(sm?17:21),anc='middle',dy=0;
+    o+=`<a href="#k${k}" aria-label="${esc(l.ad)}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${nr*1.5}" fill="${l.c}" opacity=".13"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${nr}" fill="${l.c}" stroke="#0b0a1f" stroke-width="2"/><text x="${p[0].toFixed(1)}" y="${(p[1]+6).toFixed(1)}" text-anchor="middle" font-size="${sm?15:18}" font-weight="900" fill="#14102e">${n}</text><text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anc}" font-size="${sm?13:15.5}" font-weight="900" fill="#eeeaff" stroke="#0b0a1f" stroke-width="5" paint-order="stroke">${esc(sm?lab:l.ad)}</text></a>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
+</body>
+</html>
