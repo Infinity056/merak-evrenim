@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>merak. · 27 yeni sistem sunumu</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 30% 20%,#2a1f66,#0b0818 70%);color:#ece8ff;font-family:Nunito,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:48px;padding:20px;overflow:hidden}
+.ph{position:relative;width:390px;height:844px;flex:none;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1b1638,0 0 0 12px #3a3170,0 40px 90px rgba(0,0,0,.6);transform-origin:center}
+.ph iframe{width:390px;height:844px;border:0;display:block;background:#0b0818}
+.cur{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.5);pointer-events:none;z-index:9;transition:transform .65s cubic-bezier(.3,.9,.3,1),opacity .3s;opacity:0}
+.cur.tap::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:3px solid #ffc93c;animation:rip .5s ease-out forwards}
+@keyframes rip{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.4)}}
+.pan{width:min(440px,40vw);display:flex;flex-direction:column;gap:16px}
+.pan h1{margin:0;font-size:15px;font-weight:900;color:#a48bff;letter-spacing:.02em}
+.cap{min-height:200px;padding:22px 24px;border-radius:24px;background:rgba(30,25,64,.8);border:1.5px solid rgba(255,255,255,.12)}
+.cap .code{display:inline-block;margin-bottom:10px;padding:3px 9px;border-radius:9px;background:rgba(255,201,60,.16);color:#ffc93c;font-size:12.5px;font-weight:900;letter-spacing:.04em}
+.cap b{display:block;font-size:27px;line-height:1.12;font-weight:900;color:#fff;margin-bottom:10px;text-wrap:balance}
+.cap p{margin:0;font-size:16.5px;line-height:1.5;font-weight:700;color:#c9c2ee;text-wrap:pretty}
+.cap.flash{animation:fl .4s ease-out}
+@keyframes fl{from{opacity:.2;transform:translateY(8px)}}
+.steps{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:#7d769f}
+.steps li i{width:21px;height:21px;border-radius:50%;border:2px solid #4a4280;flex:none;display:grid;place-items:center;font-style:normal;font-size:11px}
+.steps li.on{color:#fff}.steps li.on i{border-color:#ffc93c;background:#ffc93c33}
+.steps li.ok{color:#b9b1e0}.steps li.ok i{border-color:#4ee08c;background:#4ee08c;color:#0b0818}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c5cf0,#ff5a8a);transition:width .6s}
+.again{display:none;align-self:flex-start;border:0;border-radius:16px;background:#7c5cf0;color:#fff;font:900 16px Nunito;padding:14px 22px;cursor:pointer;box-shadow:0 5px 0 #5a3fc4}
+@media (max-width:900px){body{flex-direction:column;justify-content:flex-start;gap:10px;padding:10px 12px;height:100vh;height:100dvh}.ph{border-radius:44px}.pan{width:100%;gap:8px}.pan h1,.steps{display:none}.cap{min-height:0;padding:14px 16px;border-radius:18px}.cap .code{margin-bottom:6px;font-size:11.5px}.cap b{font-size:19px;margin-bottom:5px}.cap p{font-size:13.5px;line-height:1.42}.again{align-self:center;padding:11px 18px;font-size:14px}}
+.start{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,6,20,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .4s}
+.start.off{opacity:0;pointer-events:none}
+.sbox{width:min(420px,90vw);text-align:center;padding:30px 28px;border-radius:30px;background:linear-gradient(160deg,#2a1f66,#151033);border:1.5px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.sbox svg{animation:fly 3s ease-in-out infinite}@keyframes fly{50%{transform:translateY(-8px)}}
+.sbox small{display:block;margin-top:8px;font-weight:900;font-size:13px;letter-spacing:.08em;color:#a48bff;text-transform:uppercase}
+.sbox h2{margin:8px 0;font-size:30px;line-height:1.1;font-weight:900;color:#fff}
+.sbox p{margin:0 0 22px;font-size:16px;line-height:1.5;font-weight:700;color:#c9c2ee}
+.sbox button{width:100%;border:0;border-radius:18px;background:#7c5cf0;color:#fff;font:900 19px Nunito;padding:18px;cursor:pointer;box-shadow:0 6px 0 #5a3fc4,0 14px 34px rgba(124,92,240,.5);transition:transform .1s}
+.sbox button:active{transform:translateY(3px);box-shadow:0 3px 0 #5a3fc4}
+.sbox span{display:block;margin-top:16px;font-size:12.5px;font-weight:700;color:#7d769f}
+</style></head><body>
+<div class="start" id="start"><div class="sbox"><svg viewBox="0 0 120 120" width="110" height="110"><circle cx="60" cy="60" r="34" fill="#7c5cf0" stroke="#2b2438" stroke-width="5"/><ellipse cx="60" cy="66" rx="54" ry="14" fill="none" stroke="#c9bff0" stroke-width="6" transform="rotate(-12 60 66)"/><rect x="38" y="44" width="44" height="24" rx="12" fill="#2b2438"/><circle cx="50" cy="56" r="4.5" fill="#5ef0ff"/><circle cx="70" cy="56" r="4.5" fill="#5ef0ff"/><path d="M60 26V14" stroke="#2b2438" stroke-width="4"/><path d="M60 4l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L51 11l6-1z" fill="#ffc93c"/></svg>
+<small>merak. · yeni sistemler</small><h2>27 yeni sistemin sunumu</h2><p>Uygulama kendi kendine gezilecek, yaklaşık 4 dakika. Hiçbir şeye dokunmana gerek yok.</p><button id="go">Sunumu başlat</button><span>Her şey bu tarayıcıda çalışır, sunucu yok.</span></div></div>
+<div class="ph" id="ph"><iframe id="f" title="merak. uygulama"></iframe><div class="cur" id="cur"></div></div>
+<div class="pan"><h1>merak. · np grubunun seçtiği 27 sistem</h1>
+  <div class="cap" id="cap"><b>Tur hazırlanıyor…</b><p>Hiçbir şeye dokunmana gerek yok, uygulama kendi kendine gezilecek. Her şey bu cihazda çalışıyor, sunucu yok.</p></div>
+  <div class="bar"><i id="bar"></i></div>
+  <ul class="steps" id="steps"></ul>
+  <button class="again" id="again">Turu baştan oynat</button></div>
+<script>{
+const f=document.getElementById('f'),cur=document.getElementById('cur'),capEl=document.getElementById('cap'),ph=document.getElementById('ph');
+const STEPS=['Gökyüzü: tek giriş, Bugün çipi','Bugün ekranı ve ilk 7 gün','Günün Merakı','Solan yıldızlar','Orbi seferi ve kartpostal','Gök olayı ve Orbi\'nin hikâyesi','Haftalık takvim ve tarihten konuk','Sesli merak','Zincir: seviye, ipucu, pano','Keşfet: bugünlük bu kadar','Profil: kişilik ve koleksiyon','Albüm, yıldız yolu, karne','Panolar, günlük, nişanlar','Düello: çift yıldız, 7 gün','Meydan ve Tartış: topluluk'];
+document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<li id="st${i}"><i>${i+1}</i>${s}</li>`).join('');
+const fit=()=>{const m=innerWidth<900;const k=m?Math.min((innerWidth-24)/390,(innerHeight-236)/844):Math.min(1,(innerHeight-40)/844);ph.style.transform=`scale(${k})`;ph.style.margin=`${-(844*(1-k))/2}px ${-(390*(1-k))/2}px`};addEventListener('resize',fit);fit();
+const W=()=>f.contentWindow,D=()=>f.contentDocument,$=s=>D().querySelector(s),$$=s=>[...D().querySelectorAll(s)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let stepN=-1;
+function step(i){if(stepN>=0)document.getElementById('st'+stepN).className='ok';stepN=i;document.getElementById('st'+i).className='on';document.getElementById('bar').style.width=((i+1)/STEPS.length*100)+'%'}
+function cap(code,t,p){capEl.innerHTML=`${code?`<span class="code">${code}</span>`:''}<b>${t}</b><p>${p}</p>`;capEl.classList.remove('flash');void capEl.offsetWidth;capEl.classList.add('flash')}
+async function waitFor(sel,t=8000){const t0=Date.now();while(Date.now()-t0<t){const e=typeof sel==='function'?sel():$(sel);if(e)return e;await wait(100)}throw new Error('bulunamadı: '+sel)}
+const el=x=>typeof x==='string'?$(x):typeof x==='function'?x():x;
+async function point(x,ms=700){const e=await waitFor(()=>el(x));e.scrollIntoView({block:'center',behavior:'smooth'});await wait(380);const r=e.getBoundingClientRect();cur.style.opacity=1;cur.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px)`;await wait(ms);return e}
+async function tap(x,after=900){const e=await point(x);cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');await wait(180);e.click();await wait(after);return e}
+async function type(x,text,cps=26){const e=await point(x,400);e.focus({preventScroll:true});for(const ch of text){e.value+=ch;e.dispatchEvent(new Event('input',{bubbles:true}));await wait(1000/cps)}await wait(350);return e}
+const back=(ms=900)=>tap('[data-a=bgback]',ms);
+const rowWith=t=>()=>$$('.bgrow').find(b=>b.textContent.includes(t));
+const item=txt=>$$('#slist .si').find(a=>a.querySelector(':scope > .sib > .sit')&&a.querySelector(':scope > .sib > .sit').textContent.includes(txt));
+const own=(a,s)=>a.querySelector(':scope > .sib > .sia '+s);
+
+function seedState(){const QS=W().__m.QS,DY=864e5,now=Date.now(),ids=Object.keys(QS).sort(),by={};ids.forEach(id=>{(by[QS[id].cat]=by[QS[id].cat]||[]).push(id)});
+  const pick=[...by.Uzay.slice(0,9),...by.Biyoloji.slice(0,5),...by.Tarih.slice(0,4),...by.Fizik.slice(0,3),...by.Zihin.slice(0,2)];
+  const seen=pick.map(i=>'q:'+i).concat(['r:biyoloji-agac-havadan']),right=seen.filter((x,i)=>i%4!==3),learn={};
+  seen.forEach((x,i)=>{if(x.startsWith('q:'))learn[x]={t:now-(i<4?3*DY:i<12?(i%3)*DY:.2*DY),iv:1}});
+  const t=new Date().toISOString().slice(0,10),days=[...Array(11)].map((_,i)=>new Date(now-i*DY).toISOString().slice(0,10)).filter((_,i)=>i!==4&&i!==8);
+  Object.keys(localStorage).filter(k=>k.startsWith('merakdemo:')).forEach(k=>localStorage.removeItem(k));
+  localStorage.setItem('merakdemo:guest',JSON.stringify({state:{xp:80,seen,right,streak:7,lastDay:t,days,dayQ:{d:t,n:4},chainMax:6,nick:'Deniz',
+    bg:{learn,myNis:{'Harika açıklama':2,'Kaynaklı cevap':1},boards:{'Sınavda işe yarar':[seen[1],seen[10]],'Arkadaşlara anlatacağım':[seen[5]]},ilk:{start:new Date(now-2*DY).toISOString().slice(0,10),picks:['Uzay','Biyoloji','Tarih']},story:1}},updated:now}))}
+
+async function tour(){
+  document.getElementById('again').style.display='none';stepN=-1;document.querySelectorAll('.steps li').forEach(l=>l.className='');
+  f.src='app.html?tur='+Date.now();await new Promise(r=>f.onload=r);await waitFor(()=>W().__m&&W().__bg);
+  seedState();f.contentWindow.location.reload();await new Promise(r=>f.onload=r);await waitFor(()=>W().__bg);await wait(800);
+  const S=()=>W().__bg.S;S().bgMute=true;S().bgKms=3600;S().asked1=true;
+  if(!$('.bgday')){S().scr='home';S().tab='gok';W().__bg.render()}
+  await waitFor('.bgday');await wait(1500);
+
+  step(0);cap('A7 · tek giriş','Yeni sekme, yeni buton yok','Gökyüzündeki “Bugün” çipine dokununca günlük her şey tek ekranda açılıyor. Kırmızı sayı bekleyen işleri gösteriyor. Gökyüzünün tonu da günün saatine göre değişiyor: sabah turuncu, öğlen mavi, akşam mor.');
+  await point('.bgday',3800);await tap('.bgday',1400);
+
+  step(1);cap('G4 · İlk 7 gün yolu','Yeni kullanıcı her şeyi bir anda görmez','İlk açılışta 3 ilgi seçiliyor. Sonra her gün bir sistem öne çıkıyor: 1. gün Günün Merakı, 3. gün albüm, 7. gün Orbi seferi ve ilk karne.');
+  await point('.bgilkb',2200);await tap('.bgilkb',1600);await point('.bgil.now',2600);
+  cap('G4 · İlk 7 gün yolu','Ertesi gün','Taslakta günü elle ilerletiyoruz: 4. gün Çift yıldız öne çıkıyor.');await tap('[data-a=bgilkplus]',2200);await back(1200);
+  cap('A4 · Kaldığın yer','Yarım kalan işler en üstte','Takımyıldızı ya da yol yarımsa tek dokunuşla devam ediliyor.');await point(()=>$('.bgrow'),2800);
+  cap('A7 · Günün üç anı','Sabah, öğle, akşam','Sabah tek soruluk kısa merak, öğlen Günün Merakı, akşam uyumadan önce sesli merak. Şu anki an altın çerçeveli.');await point('.bgtl',3600);
+
+  step(2);cap('A1 · Günün Merakı','Herkese aynı gizem, 2 hak','Wordle gibi: her gün herkes aynı soruyu görüyor. Konu baştan açık; ipucu ve eleme isteğe bağlı, her biri sonuç ızgarasına sarı kare ekliyor.');
+  await tap('.bgm[data-v=gunun]',1800);await tap('[data-a=bgclue]',2600);
+  const q=W().__bg.bgDQ().q,wr=q.options.map((_,i)=>i).find(i=>i!==q.correct);
+  cap('A1 · Günün Merakı','Yanlış tahmin','Bir hak gitti, kırmızı kare eklendi. Bir hak kaldı.');await tap(`[data-a=bgdq][data-v="${wr}"]`,2200);
+  await tap(`[data-a=bgdq][data-v="${q.correct}"]`,1500);
+  cap('A1 · Günün Merakı','Cevabı vermeyen paylaşım','Sonuç kareli bir ızgara olarak WhatsApp’a gidiyor. Arkadaşın cevabı görmüyor, sadece kaç denemede bildiğini görüyor. Gece yarısı yeni gizem.');await point('.bgshare pre',4200);await back(1200);
+
+  step(3);cap('C2 · Solan yıldızlar','Aralıklı tekrar','Öğrenilen her merak zamanla soluyor. 10 saniyelik tek soruyla yeniden parlıyor; doğru bildikçe sonraki tekrar daha geç geliyor: 1, 2, 4, 8 gün.');
+  await tap(rowWith('soluyor'),1800);await point('.bgfstars',2400);await tap('[data-a=bgrstart]',1500);
+  cap('C2 · Solan yıldızlar','10 saniye','Süre çubuğu bitmeden cevap verilirse yıldız parlıyor.');await wait(1200);
+  {const R=S().bgR,x=R.list[R.i],qq=W().__m.QS[x.slice(2)];await tap(`[data-a=bgrpick][data-v="${qq.correct}"]`,2600)}
+  await back(1100);
+
+  step(4);cap('G1 · Orbi seferi','Günlük hedef bitince Orbi yola çıkar','Günün Merakı ile bugünkü 5. merak tamamlandı, Orbi bir gezegene uçtu. Birkaç saat sonra elinde kartpostal ve yeni bir merakla dönecek.');
+  await point(rowWith('Orbi'),3400);await tap('[data-a=bgseferhiz]',1600);
+  cap('G1 · Orbi seferi','Orbi döndü','Taslakta beklemeyi atladık. Gerçekte bildirim ya da widget “Orbi döndü” der.');await tap(rowWith('döndü'),1600);
+  await point('.bgpc',3600);await back(1100);
+
+  step(5);cap('F4 · Gerçek gök olayları','Bu gece gökyüzüne bak','Geminid meteor yağmuru 13–14 Aralık gecesi zirvede. Uygulama gerçek olayı haber veriyor, nasıl bakılacağını anlatıyor, bakana rozet veriyor.');
+  await tap(rowWith('meteor'),1800);await point('.bgfacts',2800);await tap('[data-a=bgrozet]',1800);await back(1000);
+  cap('F7 · Orbi\'nin hikâyesi','Her gün 3 merak, yeni bölüm','Sezon boyu süren hikâye: Orbi’nin kayıp gemisinin parçaları yedi gökyüzüne dağıldı. Bugün 3 merak yapıldığı için yeni bölüm açılabiliyor.');
+  await tap(rowWith('hikâyesi'),1800);await tap('[data-a=bgstnext]',2000);await point('.bgstx',3200);await back(1100);
+
+  step(6);cap('F2 · Haftalık takvim','Her günün küçük bir olayı','Pazartesi çift yıldız görevi, salı video günü, perşembe tarihten konuk, pazar karne. Gelmek için her gün ayrı bir sebep.');
+  await point('.bgweek',2600);await tap('[data-a=bgwd][data-v="3"]',1600);await tap('.bgwev',1600);
+  cap('H2 · Tarihten konuk','Bu hafta Galileo','5 hazır soru var. Cevapları ekip tarihî kaynaklara göre yazıyor; ekranda açıkça “canlandırma” yazıyor, uydurma riski yok.');
+  await tap('[data-a=bggal][data-v="0"]',2800);await tap('[data-a=bggal][data-v="3"]',3200);await back(1100);
+
+  step(7);cap('G5 · Sesli merak','Ekransız, akşam için','Orbi bir merakı cümle cümle anlatıyor. Taslakta tarayıcının sesi var (turda sessiz); gerçekte videolardaki Charon seslendirmesi kullanılacak.');
+  await tap('.bgm[data-v=sesli]',1600);await tap('[data-a=bgsplay]',6500);await tap('[data-a=bgsplay]',900);await back(1000);await back(1300);
+
+  step(8);cap('H4 · Uyarlanan zorluk','Hedef: %70–80 doğru','Merak zincirinin üstünde seviye yazıyor. Üst üste doğrularda sorular zorlaşıyor, iki yanlışta yumuşuyor.');
+  await tap('[data-a=chain][data-v=all]',1400);await point('.bglv',2600);
+  {const x=S().ch.cur,qq=W().__m.QS[x.slice(2)],w2=qq.options.map((_,i)=>i).find(i=>i!==qq.correct);
+    cap('H1 · Neden? düğmesi','Yanlışta cevap hemen söylenmez','Orbi önce bir ipucu veriyor ve bir seçeneği eliyor. Öğrenci ikinci kez düşünüyor, ancak ondan sonra açıklama geliyor.');
+    await tap(`[data-a=cpick][data-v="${w2}"]`,3600);await tap(`[data-a=cpick][data-v="${qq.correct}"]`,2400)}
+  cap('C5 · Merak panoları','Kartı panoya kaydet','Kartın arkasında “Panoya kaydet” var: “Sınavda işe yarar”, “Arkadaşlara anlatacağım” gibi panolar.');
+  await tap('.bgsave',1400);await tap('[data-a=bgsave2]',1800);await tap('[data-a=cexit]',1500);
+
+  step(9);cap('A6 · Bugünlük bu kadar','Keşfet sonsuz değil','Günün 12 yeni merakı bitince akış duruyor ve Günün Merakı’na yönlendiriyor. İsteyen eski meraklarla devam edebilir. Sonsuz akış yerine yarın için bir sebep.');
+  await tap('[data-a=tab][data-v=kesfet]',1400);{const fd=$('#kfeed');for(let i=1;i<=12;i++){fd.scrollTo({top:i*fd.clientHeight,behavior:'smooth'});await wait(420)}}await waitFor('.bgend');await wait(800);await point('.bgend .b3',3200);
+
+  step(10);cap('C3 · Merak kişiliği','Neyi merak ettiğine göre kimlik','En çok Uzay merak edildiği için kişilik “Kâşif”. Başka konulara kaydıkça değişiyor ve küçük bir kutlama çıkıyor.');
+  await tap('[data-a=tab][data-v=profil]',1800);await point('.bgkis',2800);
+  cap('Koleksiyonum','Profilde tek bölüm','Albüm, yıldız yolu, karne, panolar, günlük ve nişanlar burada toplanıyor. Ana ekrana hiçbiri eklenmedi.');await point('.bgcol',3000);
+
+  step(11);cap('C1 + C7 · Albüm ve nadirlik','Her merak bir kart','Her takımyıldız bir sayfa. Nadirlik o merakı bilen oyuncu yüzdesine göre: az bilinen altın kart. Solan kartlar soluk görünüyor.');
+  await tap('[data-a=bgopen][data-v=album]',1600);await point('.bgshelf',3000);await tap('.bgshelf .bgcard',2600);await tap('.ssh .sopt.ghost',900);await back(1000);
+  cap('C8 · Yıldız yolu','Hiç sıfırlanmayan tek yol','İlk ödüller sık geliyor (Orbi seferi, albüm, Orbi kıyafeti), sonra seyrekleşiyor.');
+  await tap('[data-a=bgopen][data-v=yolum]',1600);await point('.bgyn.now',3000);await back(1000);
+  cap('C4 · Haftalık karne','Pazar günü hikâye kartları','Haftanın merak sayısı, en çok merak edilen konu, en şaşırtan bilgi ve kişilik. Son kart paylaşılabiliyor.');
+  await tap('[data-a=bgopen][data-v=karne]',15500);await back(1000);
+
+  step(12);cap('C5 · Panolar','Kaydedilenler','Zincirde kaydettiğimiz kart burada. Pano linkle paylaşılabiliyor.');
+  await tap('[data-a=bgopen][data-v=panolar]',2800);await back(900);
+  cap('C6 · Gök günlüğü','Kendi yıllık hedefin','Goodreads’teki okuma hedefi gibi: “365 merak” hedefi ve takvimde her gün bir nokta.');
+  await tap('[data-a=bgopen][data-v=gunluk]',3000);await back(900);
+  cap('E6 · Yıldız nişanı','Emeğe takdir','Tartış ve Meydan’da başkalarının verdiği nişanlar profilde vitrin olarak görünüyor.');
+  await tap('[data-a=bgnisv]',2600);await tap('.ssh .sopt.ghost',900);
+
+  step(13);cap('D1 · Çift yıldız','Arkadaşla ortak yıldız','İkisi de o gün en az 1 merak yaparsa yıldızları parlıyor. En fazla 5 arkadaş, davet WhatsApp’tan.');
+  await tap('[data-a=tab][data-v=duello]',1400);await point('.bgpairs',3000);await tap('[data-a=bgdurt]',1600);
+  cap('D4 · 7 günlük düello','Her gün en fazla 100 puan','Bir gün çok oynamak yetmiyor, her gün gelmek gerekiyor. Hafta sonunda kazanana rozet.');await tap('.bgd7',3400);await back(1000);
+
+  step(14);cap('E1 · Merak sor, video olsun','Haftanın sorusu videoya dönüşüyor','Meydan’ın üstünde yeni giriş. Sorular oylanıyor, en çok oy alanı ekip videoya çeviriyor, sonunda soranın adı yazıyor.');
+  await tap('[data-a=tab][data-v=gok]',1400);await tap('.ubot .mgo',1600);await point('.bgmban',2200);await tap('.bgmban',1600);
+  await tap('[data-a=bgvote][data-v=q3]',1200);await type('#bgaq','Merak ediyorum, ahtapotlar rüya görür mü?');await tap('[data-a=bgask]',2200);await back(1200);
+  cap('E3 · Kaynak notu','Videonun altında “Aslında…”','Güvenilir katkıcılar kaynaklı not yazıyor, ekip onaylıyor.');
+  {const vid=W().__soc.SOC._ldb().posts.find(p=>/Peki üç kalpten/.test(p.body)).video_id;W().__soc.openT(vid)}await waitFor('#slist .si');await wait(900);await point('.bgnote2',3200);
+  cap('E2 · Topluluk cevapları','Soran “en iyi cevap”ı seçiyor','Soru etiketli yorumda soran kişi en iyi cevabı işaretliyor, cevaplayan 5 yıldız kazanıyor.');
+  await tap(own(item('Peki üç kalpten'),'[data-x=rtog]')||item('Peki üç kalpten').querySelector('[data-x=rtog]'),1400);await point('.bgbest',3000);
+  cap('E6 · Yıldız nişanı ver','⋯ menüsünde','Beğeniden fazlası: “Harika açıklama”, “Kaynaklı cevap”, “Güzel soru”.');
+  await tap(own(item('Biyoloji öğretmenime'),'[data-x=more]'),1300);await tap('[data-a=bgnis]',1300);await tap('[data-a=bgnis2][data-k="Harika açıklama"]',1600);await point(()=>item('Biyoloji öğretmenime').querySelector('.bgnis'),2400);
+
+  cap('','27 sistemin hepsi bu kadar','Hepsi bu cihazda çalışıyor. Ortak veri isteyenler (Günün Merakı istatistikleri, nadirlik yüzdeleri, çift yıldız, düello, oylar, nişanlar) Supabase bağlanınca herkes arasında çalışacak.');
+  document.getElementById('st'+stepN).className='ok';cur.style.opacity=0;document.getElementById('again').style.display='block'}
+document.getElementById('again').onclick=()=>tour().catch(err);
+const err=e=>{cap('','Tur takıldı',String(e&&e.message||e));document.getElementById('again').style.display='block';console.error(e)};
+const go=document.getElementById('go');go.onclick=()=>{document.getElementById('start').classList.add('off');setTimeout(()=>document.getElementById('start').remove(),400);tour().catch(err)}}
+</script></body></html>
