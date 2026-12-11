@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d1b3f">
-<title>merak. · Yılbaşı sezonu</title><meta name="robots" content="noindex"><script>window.__SEZON="kis"</script>
+<title>merak. · Yılbaşı sezonu</title><meta name="robots" content="noindex"><script>window.__SEZON="kis";window.__SEZON_DEMO=1</script>
 <meta name="claude:search" content="Telefon boyutunda bir merak ve bilgi uygulaması taslağı: gökyüzü haritası, dikey video akışı, dersler, düello ve öğrenme yolları. Videoların altında soru sorup tartışılan Tartış ekranı ve okul, şehir, ilgi alanına göre filtrelenen Meydan duvarı var. Koyu galaksi temalı, mor vurgulu, Duolingo benzeri bir öğrenme uygulaması.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -5086,6 +5086,11 @@ window.__bg={BG,bgFaded,bgDQ,BG_KF,open:v=>bgOpen(v),render:()=>render(),get S()
 PK.push('sezon','szSeen');
 const SZQ=(q=>q==='kis'||q==='gok'?q:null)(new URLSearchParams(location.search).get('sezon'))||window.__SEZON||null;let SZO=null;
 const SZ=()=>(SZO||SZQ||S.sezon||'gok')==='kis';
+/* sezon denemesi linki: ilk girişte örnek ilerleme (ağaçlar boş görünmesin) */
+if(window.__SEZON_DEMO&&!localStorage.getItem('meraksezon:guest')){try{const DY=864e5,now=Date.now(),by={};Object.keys(QS).sort().forEach(id=>{(by[QS[id].cat]=by[QS[id].cat]||[]).push(id)});
+  const n={Uzay:99,Biyoloji:9,Tarih:6,Fizik:8,Zihin:5,'Doğa':4,Teknoloji:3};const seen=[];Object.keys(by).forEach(c=>by[c].slice(0,n[c]||0).forEach(i=>seen.push('q:'+i)));
+  const right=seen.filter((x,i)=>i%3!==2),d=new Date().toISOString().slice(0,10),days=[...Array(9)].map((_,i)=>new Date(now-i*DY).toISOString().slice(0,10));
+  localStorage.setItem('meraksezon:guest',JSON.stringify({state:{xp:120,seen,right,streak:9,lastDay:d,days,dayQ:{d,n:3},chainMax:7,nick:'Deniz'},updated:now}))}catch(e){}}
 const SZ_FLAKE=(s=22,c='#dff1ff')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2M3.6 10.4l3.3-.9-.9-3.3M20.4 13.6l-3.3.9.9 3.3M3.6 13.6l3.3.9-.9 3.3M20.4 10.4l-3.3-.9.9-3.3"/></svg>`;
 const SZ_GIFT=(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2.5" fill="#fff" fill-opacity=".95"/><rect x="2" y="6.5" width="20" height="4.5" rx="2" fill="#fff"/><path d="M12 6.5V21" stroke="#e5484d" stroke-width="3"/><path d="M12 6.5C9 2 5.5 4.5 8 6.5M12 6.5c3-4.5 6.5-2 4 0" stroke="#e5484d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const SZ_TREE=(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h4l-3 4h12l-3-4h4l-4-6h3z" fill="#2f9e6e"/><path d="M12 2 9.6 5.2c1.5.7 3.3.7 4.8 0z M8 9.6c2.4 1 5.6 1 8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="10.6" y="20" width="2.8" height="3" rx="1" fill="#8a5a3c"/></svg>`;
@@ -5119,11 +5124,11 @@ function uniKis(cv){const ctx=cv.getContext('2d');const dpr=Math.min(2,window.de
   const glow=(col,a=1)=>{const s=document.createElement('canvas');s.width=s.height=96;const g=s.getContext('2d'),gr=g.createRadialGradient(48,48,0,48,48,48);gr.addColorStop(0,col);gr.addColorStop(.25,col+'99');gr.addColorStop(1,col+'00');g.globalAlpha=a;g.fillStyle=gr;g.fillRect(0,0,96,96);return s};
   const WARM=glow('#ffd68a'),GL={};ORN.concat(CATS.map(c=>CATC[c])).forEach(c=>{if(!GL[c])GL[c]=glow(c)});
   const PMIN=.08,PMAX=.5,DMIN=380,DMAX=1250;
-  const cam={yaw:-.35,pitch:.18,dist:1200,tyaw:null,tpitch:.18,tdist:900,cy:.5,tcy:.5,vy:0,T:[0,0,0],TT:[0,0,0]};let focus=null,raf=0,last=performance.now(),idle=9,t=0,POS=[],oa=1;
+  const cam={yaw:-.35,pitch:.18,dist:1200,tyaw:null,tpitch:.18,tdist:900,cy:.46,tcy:.46,vy:0,T:[0,0,0],TT:[0,0,0]};let focus=null,raf=0,last=performance.now(),idle=9,t=0,POS=[],oa=1;
   const norm=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
   function proj(p0){const p=[p0[0]-cam.T[0],p0[1]-cam.T[1],p0[2]-cam.T[2]];const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
     const x=p[0]*cy+p[2]*sy,z0=-p[0]*sy+p[2]*cy,y=p[1]*cp+z0*sp,z=-p[1]*sp+z0*cp+cam.dist;if(z<60)return null;const f=Math.min(W,H)*1.15/z;return [W/2+x*f,H*cam.cy-y*f,f,z]}
-  function setFocus(c,instant){focus=c;if(c){const k=CL.find(x=>x.c===c);cam.tyaw=k.th+Math.PI/2;cam.tpitch=.12;cam.tdist=400;cam.tcy=.56;cam.vy=0;cam.TT=k.C.slice();S.uFocus=c}else{cam.tyaw=null;cam.tpitch=.18;cam.tdist=900;cam.tcy=.5;cam.TT=[0,0,0];S.uFocus=null}
+  function setFocus(c,instant){focus=c;if(c){const k=CL.find(x=>x.c===c);cam.tyaw=k.th+Math.PI/2;cam.tpitch=.12;cam.tdist=400;cam.tcy=.56;cam.vy=0;cam.TT=k.C.slice();S.uFocus=c}else{cam.tyaw=null;cam.tpitch=.18;cam.tdist=900;cam.tcy=.46;cam.TT=[0,0,0];S.uFocus=null}
     if(instant&&c){cam.yaw=cam.tyaw;cam.pitch=cam.tpitch;cam.dist=cam.tdist;cam.cy=cam.tcy;cam.T=cam.TT.slice()}uPanel(c)}
   const P=new Map();let down=null,pinch0=0,dist0=0;
   const pd=e=>{cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);idle=0;cam.vy=0;if(P.size===1)down={x:e.clientX,y:e.clientY,t:performance.now(),m:0};if(P.size===2){const [a,b]=[...P.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);dist0=cam.tdist}};
@@ -5247,7 +5252,7 @@ orbi=function(m,w){return SZ()?orbiKis(m,w):ORBI0(m,w)};
   return h.replace('<small>Evrenin</small>','<small>Kış köyün</small>').replace(/(\d+\/\d+) yıldız<\/span>/,'$1 süs</span>').replace('3 boyutlu gökyüzü. Bir takımyıldıza ya da yıldıza dokun.','Karlı kış köyü. Bir ağaca ya da süse dokun.')
     .replace('✦ Beni şaşırt',`${SZ_GIFT(20)} Hediye merak`).replace('sürükle · yakınlaş · dokun','sürükle · yakınlaş · bir süse dokun')}}
 
-function szIntro(){if(!SZ()||S.szSeen||document.getElementById('szi'))return;const m=document.createElement('div');m.id='szi';m.className='szi';
+function szIntro(){if(!SZ()||S.szSeen||document.getElementById('szi')||!app.querySelector('.uni'))return;const m=document.createElement('div');m.id='szi';m.className='szi';
   m.innerHTML=`<div class="szb"><div class="szhero">${orbiKis('happy',120)}</div><small>Yeni sezon · 15 Aralık – 6 Ocak</small><h2>Yılbaşı sezonu başladı</h2>
   <ul><li>${SZ_TREE(26)}<span><b>Gökyüzü kış köyüne döndü.</b> Her konu artık karlı bir çam ağacı.</span></li>
   <li>${SZ_GIFT(26)}<span><b>Her merak bir süs.</b> Doğru bildiğin soru ağaca süs olarak asılır, ışıklar yanar.</span></li>
