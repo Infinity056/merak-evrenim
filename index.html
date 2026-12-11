@@ -1160,6 +1160,17 @@ html,body{-webkit-tap-highlight-color:transparent}
 .ubot .mgo{align-self:center}
 .plink{display:block;width:100%;border:0;background:none;color:#b9b1e0;font:800 14px Nunito;padding:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.si,.si.new,.sia .sl.pop svg{animation:none}.sshp,.sshb{transition:none}}
+/* ===== video: sarma çubuğu + hız ===== */
+.vbar{cursor:pointer;touch-action:none;transition:height .15s}
+.vbar::before{content:'';position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+.vbar i{position:relative}
+.vbar b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);left:var(--p,0);opacity:0;transition:opacity .15s;pointer-events:none}
+.vbar.drag{height:8px}
+.vbar.drag b{opacity:1}
+.vtime{position:absolute;top:18px;transform:translateX(-50%);padding:4px 9px;border-radius:10px;background:rgba(14,11,32,.85);color:#fff;font:900 13px Nunito;white-space:nowrap;opacity:0;pointer-events:none;font-variant-numeric:tabular-nums}
+.vbar.drag .vtime{opacity:1}
+.rside .vspd{font:900 14px Nunito!important;color:#fff;letter-spacing:-.02em}
+.rside .vspd.on{background:#7c5cf0!important}
 </style></head><body>
 <div class="stage"><div class="side"><span class="k">Taslak C · Evrenim</span><h1>Konunu seç ya da rastgele keşfet</h1><p>Evrenim kişisel evren haritan: 7 gezegen (kategori), 22 alt konu, her alt konu bir ders. Yanında "Beni şaşırt" çarkı rastgele yeni bir merak getiriyor. İçerik: merak.'ın 109 soru kartı ve Çınar'ın 160 videosu.</p><div class="anno"><b>Bu ekranda</b><span id="anno"></span></div><a class="alt" href="#" id="reset">↺ Baştan başlat</a></div>
 <div class="phone"><div id="app"></div></div></div>
@@ -1241,9 +1252,9 @@ let S;
 function fresh(){S={scr:'splash',tab:'evren',prog:{},cur:null,active:[],seen:[],xp:0,streak:0,dust:500,maxc:0,combo:0,liked:{},step:0,pick:null,st:'idle',ok:0,asked:0,t0:0,ctx:null,steps:[],scope:'all',cat:null,lessons:0}}
 fresh();
 /* ---------- kayıt (backup) + hesaplar ---------- */
-const PK=['prog','cur','active','seen','xp','streak','dust','liked','lessons','scope','lastDay','days','dayQ','friends','nick','right','chainMax','blocked','yp'];
+const PK=['prog','cur','active','seen','xp','streak','dust','liked','lessons','scope','lastDay','days','dayQ','friends','nick','right','chainMax','blocked','yp','vspeed'];
 const snap=()=>Object.fromEntries(PK.map(k=>[k,S[k]]));
-function applyState(st){try{st=st?JSON.parse(JSON.stringify(st)):st}catch(e){}const d={prog:{},cur:null,active:[],seen:[],xp:0,streak:0,dust:500,liked:{},lessons:0,scope:'all',lastDay:null,days:[],dayQ:{d:null,n:0},friends:{},nick:'',right:[],chainMax:0,blocked:[],yp:{goal:null,done:[]}};PK.forEach(k=>S[k]=st&&st[k]!==undefined?st[k]:d[k]);if(S.cur&&!SUBS[S.cur])S.cur=null;S.active=S.active.filter(id=>SUBS[id])}
+function applyState(st){try{st=st?JSON.parse(JSON.stringify(st)):st}catch(e){}const d={prog:{},cur:null,active:[],seen:[],xp:0,streak:0,dust:500,liked:{},lessons:0,scope:'all',lastDay:null,days:[],dayQ:{d:null,n:0},friends:{},nick:'',right:[],chainMax:0,blocked:[],yp:{goal:null,done:[]},vspeed:1};PK.forEach(k=>S[k]=st&&st[k]!==undefined?st[k]:d[k]);if(S.cur&&!SUBS[S.cur])S.cur=null;S.active=S.active.filter(id=>SUBS[id])}
 const Store={mode:'local',db:null,uid:null,q:{},
   ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem('merak:'+k));if(v===null)localStorage.removeItem('merak:'+k);else localStorage.setItem('merak:'+k,JSON.stringify(v))}catch(e){return null}},
   ref(k){return this.db.doc('data/users/'+this.uid+'/'+k)},
@@ -1349,7 +1360,7 @@ mountReel=function(el,r,o={}){if(!r.video)return _mountReel(el,r,o);
   function showQ(){C.stopped=true;el.classList.add('asking');const q=r.vq;sq.hidden=false;sq.innerHTML=`<small>DUR, TAHMİN ET</small><h5>${esc(q.q)}</h5><div class="opts">${q.o.map((x,i)=>`<button class="opt" data-sa="${i}"><span class="n">${i+1}</span>${esc(x)}</button>`).join('')}</div><p></p>`}
   function answerQ(k){const q=r.vq,ok=k===q.c;sq.querySelectorAll('[data-sa]').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('ok');else if(j===k)b.classList.add('no')});
     sq.querySelector('p').textContent=ok?'Doğru tahmin! +2 puan':'Çoğu kişi böyle düşünüyor. Şimdi izle…';beep(ok);if(ok)addXp(2);
-    setTimeout(()=>{if(C.dead)return;sq.hidden=true;el.classList.remove('asking');C.stopped=false;C.qDone=true;try{v.currentTime=q.resume}catch(e){}C.play_()},1300)}
+    setTimeout(()=>{if(C.dead)return;sq.hidden=true;el.classList.remove('asking');C.stopped=false;C.qDone=true;try{if(v.currentTime<q.resume)v.currentTime=q.resume}catch(e){}C.play_()},1300)}
   on('timeupdate',()=>{bar.style.width=(v.currentTime/(v.duration||1)*100)+'%'});
   on('ended',()=>{if(C.ended)return;C.ended=true;if(o.onEnd)o.onEnd(C)});
   C.play_=()=>{if(C.ended||C.stopped||C.dead)return;pz.hidden=true;v.muted=!SOUND_ON;
@@ -4093,5 +4104,36 @@ Object.assign(ANNO,{tartis:'Tartış: videonun sağındaki balon. Soru ya da Yor
   meydan:'Meydan: herkese açık duvar. Okul, şehir ve ilgi alanı etiketi eklenebilir, üstteki çiplerle filtrelenir. Özel mesaj yok (13+ kitle için bilinçli karar).',
   sadmin:'Denetim: şikâyet edilen içerikler. 3 farklı kişi şikâyet edince içerik kendiliğinden gizlenir; buradan silinir, geri alınır ya da kullanıcı yasaklanır.'});
 window.__soc={SOC,SF,T,M,openT:socOpenT,openM:socOpenM};
+
+/* ===== Video kontrolleri: sürükleyerek sarma + 2x hız (Çınar'ın isteği, 11 Ara) ===== */
+const VSPEEDS=[1,1.5,2];
+function vSpeed(){const s=+S.vspeed;return VSPEEDS.includes(s)?s:1}
+function vFmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+{const m0=mountReel;mountReel=function(el,r,o={}){const C=m0(el,r,o);if(!r.video||!C)return C;
+  const v=el.querySelector('.vslot video');if(!v)return C;
+  /* hız */
+  const sp=vSpeed();v.defaultPlaybackRate=sp;v.playbackRate=sp;
+  const side=el.querySelector('.rside');
+  if(side&&!side.querySelector('[data-spd]')){const b=document.createElement('button');b.setAttribute('data-spd','');b.setAttribute('aria-label','Oynatma hızı');b.className='vspd'+(sp>1?' on':'');b.textContent=sp+'x';side.appendChild(b);
+    b.addEventListener('click',e=>{e.stopPropagation();const n=VSPEEDS[(VSPEEDS.indexOf(vSpeed())+1)%VSPEEDS.length];S.vspeed=n;scheduleSave();
+      const vv=el.querySelector('.vslot video');if(vv){vv.defaultPlaybackRate=n;vv.playbackRate=n}b.textContent=n+'x';b.classList.toggle('on',n>1);toast(n===1?'Normal hız':n+'x hız')})}
+  /* sarma */
+  const bar=el.querySelector('.vbar');if(!bar||bar.__seek)return C;bar.__seek=true;bar.setAttribute('role','slider');bar.setAttribute('aria-label','Videoda ilerle');bar.tabIndex=0;
+  if(!bar.querySelector('b'))bar.insertAdjacentHTML('beforeend','<b></b><span class="vtime"></span>');
+  const fill=bar.querySelector('i'),tip=bar.querySelector('.vtime');
+  const frac=x=>{const b=bar.getBoundingClientRect();return Math.min(1,Math.max(0,(x-b.left)/b.width))};
+  let drag=false,pend=null;
+  const show=f=>{const d=v.duration||0;fill.style.width=f*100+'%';bar.style.setProperty('--p',f*100+'%');tip.textContent=vFmt(f*d)+' / '+vFmt(d);tip.style.left=f*100+'%';bar.setAttribute('aria-valuenow',Math.round(f*d))};
+  const seek=f=>{const d=v.duration;if(!d)return;pend=f*d;try{if(v.fastSeek)v.fastSeek(pend);else v.currentTime=pend}catch(e){}};
+  bar.addEventListener('pointerdown',e=>{if(C.stopped||!v.duration)return;e.preventDefault();e.stopPropagation();drag=true;v.pause();bar.classList.add('drag');try{bar.setPointerCapture(e.pointerId)}catch(_){}const f=frac(e.clientX);show(f);seek(f)});
+  bar.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();const f=frac(e.clientX);show(f);seek(f)});
+  const end=e=>{if(!drag)return;drag=false;bar.classList.remove('drag');const f=frac(e.clientX);if(v.duration){try{v.currentTime=f*v.duration}catch(_){}}
+    if(C.ended&&f<.98){C.ended=false;const ec=el.querySelector('.endc');ec&&ec.remove()}
+    if(!C.ended)C.play_()};
+  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+  bar.addEventListener('click',e=>e.stopPropagation());
+  bar.addEventListener('keydown',e=>{if(!v.duration)return;const k={ArrowRight:5,ArrowLeft:-5}[e.key];if(!k)return;e.preventDefault();e.stopPropagation();v.currentTime=Math.min(v.duration-.1,Math.max(0,v.currentTime+k));show(v.currentTime/v.duration)});
+  v.addEventListener('loadedmetadata',()=>bar.setAttribute('aria-valuemax',Math.round(v.duration)),{once:true});
+  return C}}
 
 }</script></body></html>
