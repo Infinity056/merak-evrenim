@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>merak. 3.3 sunumu: Üç boyutlu Yıldız Adası ve doğan gökyüzü</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#120e2c;--s1:#241e55;--s2:#2c2566;--s3:#372f7c;--edge:#0b0820;--t2:#e3defa;--t3:#b3abde;--t4:#958dc4;--p:#7c5cf0;--pd:#5a3dd1;--gold:#ffc93c;--ink:#2b2438;--paper:#fffaf1}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(60% 50% at 78% 8%,rgba(124,92,240,.3),transparent 70%),radial-gradient(45% 40% at 8% 95%,rgba(255,111,174,.12),transparent 70%),var(--bg);color:#fff;font-family:Nunito,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:36px;padding:20px;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22390%22%20height%3D%22560%22%3E%3Ccircle%20cx%3D%22139.0%22%20cy%3D%22271.7%22%20r%3D%220.81%22%20fill%3D%22%23fff%22%20opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%22207.9%22%20cy%3D%22516.4%22%20r%3D%221.03%22%20fill%3D%22%23fff%22%20opacity%3D%220.66%22/%3E%3Ccircle%20cx%3D%22214.1%22%20cy%3D%2252.0%22%20r%3D%220.60%22%20fill%3D%22%23fff%22%20opacity%3D%220.34%22/%3E%3Ccircle%20cx%3D%22215.1%22%20cy%3D%2261.1%22%20r%3D%220.83%22%20fill%3D%22%23fff%22%20opacity%3D%220.64%22/%3E%3Ccircle%20cx%3D%22160.6%22%20cy%3D%22269.7%22%20r%3D%221.25%22%20fill%3D%22%23fff%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22294.9%22%20cy%3D%2235.5%22%20r%3D%220.40%22%20fill%3D%22%23fff%22%20opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%2274.8%22%20cy%3D%22397.0%22%20r%3D%220.70%22%20fill%3D%22%23fff%22%20opacity%3D%220.28%22/%3E%3Ccircle%20cx%3D%22357.5%22%20cy%3D%22203.6%22%20r%3D%220.43%22%20fill%3D%22%23fff%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22216.7%22%20cy%3D%22132.2%22%20r%3D%220.55%22%20fill%3D%22%23fff%22%20opacity%3D%220.33%22/%3E%3Ccircle%20cx%3D%22121.9%22%20cy%3D%22243.8%22%20r%3D%220.79%22%20fill%3D%22%23fff%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22266.3%22%20cy%3D%22545.3%22%20r%3D%220.49%22%20fill%3D%22%23fff%22%20opacity%3D%220.39%22/%3E%3Ccircle%20cx%3D%22105.7%22%20cy%3D%2232.5%22%20r%3D%220.59%22%20fill%3D%22%23fff%22%20opacity%3D%220.47%22/%3E%3Ccircle%20cx%3D%22116.2%22%20cy%3D%22557.3%22%20r%3D%220.38%22%20fill%3D%22%23fff%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22338.1%22%20cy%3D%22452.6%22%20r%3D%220.89%22%20fill%3D%22%23fff%22%20opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22108.4%22%20cy%3D%22246.6%22%20r%3D%220.67%22%20fill%3D%22%23fff%22%20opacity%3D%220.37%22/%3E%3Ccircle%20cx%3D%22241.2%22%20cy%3D%22255.2%22%20r%3D%220.39%22%20fill%3D%22%23fff%22%20opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%22112.6%22%20cy%3D%22377.2%22%20r%3D%221.11%22%20fill%3D%22%23fff%22%20opacity%3D%220.44%22/%3E%3Ccircle%20cx%3D%22141.0%22%20cy%3D%22297.8%22%20r%3D%221.24%22%20fill%3D%22%23fff%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%222.5%22%20cy%3D%22552.9%22%20r%3D%220.94%22%20fill%3D%22%23fff%22%20opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%2284.4%22%20cy%3D%22394.8%22%20r%3D%221.14%22%20fill%3D%22%23fff%22%20opacity%3D%220.34%22/%3E%3Ccircle%20cx%3D%22222.6%22%20cy%3D%22217.6%22%20r%3D%221.07%22%20fill%3D%22%23fff%22%20opacity%3D%220.65%22/%3E%3Ccircle%20cx%3D%22271.6%22%20cy%3D%2255.4%22%20r%3D%220.43%22%20fill%3D%22%23fff%22%20opacity%3D%220.69%22/%3E%3Ccircle%20cx%3D%22332.2%22%20cy%3D%22192.9%22%20r%3D%220.58%22%20fill%3D%22%23fff%22%20opacity%3D%220.29%22/%3E%3Ccircle%20cx%3D%22150.3%22%20cy%3D%22427.8%22%20r%3D%221.14%22%20fill%3D%22%23fff%22%20opacity%3D%220.60%22/%3E%3Ccircle%20cx%3D%22187.2%22%20cy%3D%22193.9%22%20r%3D%220.67%22%20fill%3D%22%23fff%22%20opacity%3D%220.21%22/%3E%3Ccircle%20cx%3D%22204.5%22%20cy%3D%22370.4%22%20r%3D%220.98%22%20fill%3D%22%23fff%22%20opacity%3D%220.21%22/%3E%3Ccircle%20cx%3D%2216.4%22%20cy%3D%22484.2%22%20r%3D%220.76%22%20fill%3D%22%23fff%22%20opacity%3D%220.46%22/%3E%3Ccircle%20cx%3D%22153.0%22%20cy%3D%22252.4%22%20r%3D%220.95%22%20fill%3D%22%23fff%22%20opacity%3D%220.39%22/%3E%3Ccircle%20cx%3D%22329.6%22%20cy%3D%2235.3%22%20r%3D%221.06%22%20fill%3D%22%23fff%22%20opacity%3D%220.34%22/%3E%3Ccircle%20cx%3D%22200.6%22%20cy%3D%22184.6%22%20r%3D%220.42%22%20fill%3D%22%23fff%22%20opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%22254.1%22%20cy%3D%22316.6%22%20r%3D%220.51%22%20fill%3D%22%23fff%22%20opacity%3D%220.26%22/%3E%3Ccircle%20cx%3D%22242.2%22%20cy%3D%22470.8%22%20r%3D%221.09%22%20fill%3D%22%23fff%22%20opacity%3D%220.40%22/%3E%3Ccircle%20cx%3D%22119.0%22%20cy%3D%22481.8%22%20r%3D%220.70%22%20fill%3D%22%23fff%22%20opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22388.4%22%20cy%3D%22248.9%22%20r%3D%221.11%22%20fill%3D%22%23fff%22%20opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%2275.3%22%20cy%3D%22293.9%22%20r%3D%221.06%22%20fill%3D%22%23fff%22%20opacity%3D%220.21%22/%3E%3Ccircle%20cx%3D%22214.2%22%20cy%3D%22291.1%22%20r%3D%220.87%22%20fill%3D%22%23fff%22%20opacity%3D%220.29%22/%3E%3Ccircle%20cx%3D%2232.1%22%20cy%3D%22187.9%22%20r%3D%220.75%22%20fill%3D%22%23fff%22%20opacity%3D%220.33%22/%3E%3Ccircle%20cx%3D%22377.6%22%20cy%3D%22371.1%22%20r%3D%220.61%22%20fill%3D%22%23fff%22%20opacity%3D%220.40%22/%3E%3Ccircle%20cx%3D%2239.9%22%20cy%3D%22295.6%22%20r%3D%220.50%22%20fill%3D%22%23fff%22%20opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22267.9%22%20cy%3D%22178.1%22%20r%3D%221.21%22%20fill%3D%22%23fff%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22179.4%22%20cy%3D%22124.8%22%20r%3D%220.39%22%20fill%3D%22%23fff%22%20opacity%3D%220.70%22/%3E%3Ccircle%20cx%3D%22229.3%22%20cy%3D%22221.6%22%20r%3D%220.69%22%20fill%3D%22%23fff%22%20opacity%3D%220.58%22/%3E%3Ccircle%20cx%3D%22248.8%22%20cy%3D%2287.2%22%20r%3D%220.39%22%20fill%3D%22%23fff%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2238.8%22%20cy%3D%22162.9%22%20r%3D%220.71%22%20fill%3D%22%23fff%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%22284.8%22%20cy%3D%22252.9%22%20r%3D%221.23%22%20fill%3D%22%23fff%22%20opacity%3D%220.39%22/%3E%3Ccircle%20cx%3D%22147.5%22%20cy%3D%22520.0%22%20r%3D%220.68%22%20fill%3D%22%23fff%22%20opacity%3D%220.73%22/%3E%3Cpath%20transform%3D%22translate%28230.6%20399.6%29%20scale%280.86%29%22%20d%3D%22M0%20-6C.5%20-1.6%201.6%20-.5%206%200C1.6%20.5%20.5%201.6%200%206C-.5%201.6%20-1.6%20.5%20-6%200C-1.6%20-.5%20-.5%20-1.6%200%20-6Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3Cpath%20transform%3D%22translate%28228.8%20436.6%29%20scale%280.82%29%22%20d%3D%22M0%20-6C.5%20-1.6%201.6%20-.5%206%200C1.6%20.5%20.5%201.6%200%206C-.5%201.6%20-1.6%20.5%20-6%200C-1.6%20-.5%20-.5%20-1.6%200%20-6Z%22%20fill%3D%22%23ffd34d%22%20opacity%3D%22.8%22/%3E%3Cpath%20transform%3D%22translate%28168.1%20358.1%29%20scale%280.69%29%22%20d%3D%22M0%20-6C.5%20-1.6%201.6%20-.5%206%200C1.6%20.5%20.5%201.6%200%206C-.5%201.6%20-1.6%20.5%20-6%200C-1.6%20-.5%20-.5%20-1.6%200%20-6Z%22%20fill%3D%22%23c9bff0%22%20opacity%3D%22.8%22/%3E%3Cpath%20transform%3D%22translate%28224.3%20504.0%29%20scale%280.94%29%22%20d%3D%22M0%20-6C.5%20-1.6%201.6%20-.5%206%200C1.6%20.5%20.5%201.6%200%206C-.5%201.6%20-1.6%20.5%20-6%200C-1.6%20-.5%20-.5%20-1.6%200%20-6Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3Cpath%20transform%3D%22translate%28249.2%20400.3%29%20scale%281.02%29%22%20d%3D%22M0%20-6C.5%20-1.6%201.6%20-.5%206%200C1.6%20.5%20.5%201.6%200%206C-.5%201.6%20-1.6%20.5%20-6%200C-1.6%20-.5%20-.5%20-1.6%200%20-6Z%22%20fill%3D%22%23ffd34d%22%20opacity%3D%22.8%22/%3E%3Cpath%20transform%3D%22translate%28205.5%2034.3%29%20scale%280.63%29%22%20d%3D%22M0%20-6C.5%20-1.6%201.6%20-.5%206%200C1.6%20.5%20.5%201.6%200%206C-.5%201.6%20-1.6%20.5%20-6%200C-1.6%20-.5%20-.5%20-1.6%200%20-6Z%22%20fill%3D%22%23c9bff0%22%20opacity%3D%22.8%22/%3E%3Cpath%20transform%3D%22translate%2875.5%2063.5%29%20scale%280.93%29%22%20d%3D%22M0%20-6C.5%20-1.6%201.6%20-.5%206%200C1.6%20.5%20.5%201.6%200%206C-.5%201.6%20-1.6%20.5%20-6%200C-1.6%20-.5%20-.5%20-1.6%200%20-6Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3C/svg%3E");background-size:390px 560px;opacity:.75;pointer-events:none}
+.col{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;flex:none}
+.lbl{font:900 13.5px Nunito;padding:5px 14px;border-radius:999px;background:var(--s1);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);color:var(--t2)}
+.lbl.now{background:var(--gold);color:var(--ink)}
+.ph{position:relative;width:390px;height:844px;flex:none;border-radius:46px;overflow:hidden;box-shadow:0 0 0 10px #1d1840,0 0 0 13px var(--edge),0 40px 90px rgba(0,0,0,.6);transform-origin:center;background:#0b0818}
+.ph iframe{width:390px;height:844px;border:0;display:block;background:#0b0818}
+.ph img{width:390px;height:844px;display:block;transition:opacity .3s}
+.ph img.off{opacity:0}
+.old{display:none}
+body.wide .old{display:flex}
+.cur{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.5);pointer-events:none;z-index:9;transition:transform .6s cubic-bezier(.2,0,0,1),opacity .3s;opacity:0}
+.cur.hold{background:rgba(255,201,60,.4);border-color:var(--gold);scale:.86;transition:transform .6s cubic-bezier(.2,0,0,1),opacity .3s,scale .2s}
+.cur.tap::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:3px solid var(--gold);animation:rip .5s ease-out forwards}
+@keyframes rip{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.4)}}
+.pan{width:min(430px,34vw);display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font:900 30px/1 Nunito;letter-spacing:-.02em;-webkit-text-stroke:6px var(--edge);paint-order:stroke fill}
+.brand b i{font-style:normal;color:#b9a4ff}
+.brand span{font:800 15px Nunito;color:var(--t3)}
+.cap{position:relative;min-height:236px;padding:20px 22px;border-radius:24px;background:var(--s1);border:2px solid var(--edge);box-shadow:0 5px 0 var(--edge),inset 0 1.5px 0 rgba(255,255,255,.07)}
+.cap .code{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:4px 11px 4px 8px;border-radius:999px;background:var(--gold);color:var(--ink);border:2px solid var(--edge);font-size:13px;font-weight:900}
+.cap .code::before{content:"";width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0 -11C1 -3 3 -1 11 0C3 1 1 3 0 11C-1 3 -3 1 -11 0C-3 -1 -1 -3 0 -11Z' fill='%232b2438'/%3E%3C/svg%3E") center/contain no-repeat}
+.cap b{display:block;font-size:26px;line-height:1.12;font-weight:900;color:#fff;margin-bottom:10px;text-wrap:balance}
+.cap p{margin:0;font-size:16.5px;line-height:1.5;font-weight:700;color:var(--t2);text-wrap:pretty}
+.cap small{display:block;margin-top:12px;font-size:13px;line-height:1.4;font-weight:800;color:var(--t3)}
+.cap .ot{display:none;float:right;width:74px;margin:2px 0 8px 12px;border-radius:12px;border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge)}
+.cap.flash{animation:fl .35s ease-out}
+@keyframes fl{from{opacity:.25;transform:translateY(8px)}}
+.bar{height:10px;border-radius:99px;background:#0f0c28;border:2px solid var(--edge);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .6s}
+.steps{display:flex;flex-direction:column;gap:3px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13.5px;color:var(--t4)}
+.steps li i{width:20px;height:20px;border-radius:50%;border:2px solid #4a4280;flex:none;display:grid;place-items:center;font-style:normal;font-size:11.5px}
+.steps li.on{color:#fff}.steps li.on i{border-color:var(--gold);background:rgba(255,201,60,.2)}
+.steps li.ok{color:var(--t3)}.steps li.ok i{border-color:#4ee08c;background:#4ee08c;color:#0b0818}
+.again{display:none;align-self:flex-start;border:2px solid var(--edge);border-radius:16px;background:var(--p);color:#fff;font:900 16px Nunito;padding:13px 22px;cursor:pointer;box-shadow:0 5px 0 var(--pd)}
+.src{display:none;margin:0;padding:14px 16px;border-radius:18px;background:var(--s1);border:2px solid var(--edge);font-size:13px;line-height:1.5;font-weight:700;color:var(--t3);max-height:34vh;overflow:auto}
+.src b{color:#fff}
+.src a{color:#cbbcff}
+.start{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,6,22,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .4s}
+.start.off{opacity:0;pointer-events:none}
+.sbox{width:min(440px,92vw);text-align:center;padding:26px 26px 24px;border-radius:30px;background:var(--s1);border:2px solid var(--edge);box-shadow:0 7px 0 var(--edge),0 30px 80px rgba(0,0,0,.6)}
+.art{position:relative;height:150px;margin:0 auto 4px;width:300px}
+.art>span{position:absolute;line-height:0}
+.art .o{left:50%;top:50%;transform:translate(-50%,-50%)}
+.art .a{left:6px;top:70px}.art .b{right:18px;top:4px}.art .c{right:0;top:92px}
+.sbox small{display:block;font-weight:900;font-size:14px;color:#b9a4ff}
+.sbox h2{margin:6px 0 8px;font-size:30px;line-height:1.1;font-weight:900;color:#fff}
+.sbox p{margin:0 0 20px;font-size:16px;line-height:1.5;font-weight:700;color:var(--t2)}
+.sbox button{width:100%;border:2px solid var(--edge);border-radius:18px;background:var(--p);color:#fff;font:900 19px Nunito;padding:17px;cursor:pointer;box-shadow:0 6px 0 var(--pd),0 14px 34px rgba(124,92,240,.45);transition:transform .12s,box-shadow .12s}
+.sbox button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--pd)}
+.sbox span.n{display:block;margin-top:14px;font-size:13px;font-weight:800;color:var(--t4)}
+@media (prefers-reduced-motion:no-preference){.art .o{animation:fy 3.2s ease-in-out infinite}.art .a,.art .b,.art .c{animation:fz 4s ease-in-out infinite}.art .b{animation-delay:-1.3s}.art .c{animation-delay:-2.4s}.o-eye{transform-box:fill-box;transform-origin:center;animation:bl 5s infinite}}
+@keyframes fy{50%{transform:translate(-50%,calc(-50% - 7px))}}@keyframes fz{50%{transform:translateY(-6px)}}@keyframes bl{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.12)}}
+@media (max-width:899px){body{flex-direction:column;justify-content:flex-start;gap:10px;padding:10px 12px;height:100dvh}.lbl{display:none}.col{gap:0}.pan{width:100%;gap:8px}.brand,.steps{display:none}.cap{min-height:0;padding:13px 15px;border-radius:18px}.cap .code{margin-bottom:6px;font-size:11.5px}.cap b{font-size:19px;margin-bottom:5px}.cap p{font-size:13.5px;line-height:1.42}.cap small{display:none}.pan{flex:1;min-height:0}.cap{flex:0 1 auto;overflow:auto;overscroll-behavior:contain}.again{align-self:center;padding:11px 18px;font-size:14px}}
+@media (max-width:1179px){.cap .ot{display:block}}
+.ph.none::after{content:'Bu ekran yeni, öncesi yok';position:absolute;inset:0;display:grid;place-items:center;padding:40px;text-align:center;font:900 20px/1.3 Nunito;color:var(--t4)}
+</style></head><body>
+<div class="start" id="start"><div class="sbox"><div class="art" aria-hidden="true"><span class="a"><svg class="adskp" width="88" height="88" viewBox="-17 -33 34 36" aria-hidden="true"><ellipse cx="0" cy="0" rx="10" ry="3" fill="rgba(28,18,64,.22)"/><g class="adulS"><ellipse cx="-4" cy="-0.6" rx="2.7" ry="1.6" fill="#bd7352" stroke="#2b2438" stroke-width="1.1"/><ellipse cx="4" cy="-0.6" rx="2.7" ry="1.6" fill="#bd7352" stroke="#2b2438" stroke-width="1.1"/><path d="M0 -19L-2.2 -25" fill="none" stroke="#2b2438" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-2.4" cy="-26.2" r="2" fill="#ffd34d" stroke="#2b2438" stroke-width="1.1"/><path d="M-9 -2C-10 -12 -6 -19 0 -19C6 -19 10 -12 9 -2Q0 1 -9 -2Z" fill="#ff9a53" stroke="#2b2438" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M3.2 -18.2C8 -16 10 -10 9 -2Q5.6 -.4 2.4 -.6C6.4 -6 6.4 -13 3.2 -18.2Z" fill="#d38052"/><ellipse cx="-4.4" cy="-14" rx="2.2" ry="1.3" transform="rotate(-35 -4.4 -14)" fill="#fff" opacity=".6"/><path d="M-3.2 -10.3q2.4 -3.8 4.8 0" fill="none" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-1 -5.6q2 1.7 4 0" fill="none" stroke="#2b2438" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.4" cy="-7" rx="1.7" ry="1" fill="#ff9fc8" opacity=".85"/><g class="adatk"><path d="M-7.8 -4.6C-10.6 -5.6 -12.8 -5.4 -15.4 -7.6L-14.6 -4.2C-12.6 -3 -10.4 -2.9 -8.2 -2.9Z" fill="#7052d9" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M-8 -3.4C-10.2 -2 -11.6 -.6 -13.8 -.2L-12.2 1.2C-10.6 .4 -9.4 -.8 -7.4 -2.2Z" fill="#7052d9" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M-9.7 -5.9Q0 -2.6 9.7 -5.9L9.4 -3.4Q0 -.1 -9.4 -3.4Z" fill="#7c5cf0" stroke="#2b2438" stroke-width="1.2" stroke-linejoin="round"/><circle cx="-7.6" cy="-3.6" r="1.9" fill="#7758e6" stroke="#2b2438" stroke-width="1.1"/><path d="M-7.6 -6.9L-6.8 -5L-4.7 -4.8L-6.2 -3.4L-5.8 -1.3L-7.6 -2.4L-9.4 -1.3L-9 -3.4L-10.5 -4.8L-8.4 -5Z" fill="#ffd34d" stroke="#2b2438" stroke-width=".9" stroke-linejoin="round"/></g></g><ellipse cx="-4" cy="-0.6" rx="2.7" ry="1.6" fill="#bd7352" stroke="#2b2438" stroke-width="1.1"/><ellipse cx="4" cy="-0.6" rx="2.7" ry="1.6" fill="#bd7352" stroke="#2b2438" stroke-width="1.1"/><path d="M0 -19L-2.2 -25" fill="none" stroke="#2b2438" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-2.4" cy="-26.2" r="2" fill="#ffd34d" stroke="#2b2438" stroke-width="1.1"/><path d="M-9 -2C-10 -12 -6 -19 0 -19C6 -19 10 -12 9 -2Q0 1 -9 -2Z" fill="#ff9a53" stroke="#2b2438" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M3.2 -18.2C8 -16 10 -10 9 -2Q5.6 -.4 2.4 -.6C6.4 -6 6.4 -13 3.2 -18.2Z" fill="#d38052"/><ellipse cx="-4.4" cy="-14" rx="2.2" ry="1.3" transform="rotate(-35 -4.4 -14)" fill="#fff" opacity=".6"/><path d="M-3.2 -10.3q2.4 -3.8 4.8 0" fill="none" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-1 -5.6q2 1.7 4 0" fill="none" stroke="#2b2438" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.4" cy="-7" rx="1.7" ry="1" fill="#ff9fc8" opacity=".85"/><g class="adatk"><path d="M-7.8 -4.6C-10.6 -5.6 -12.8 -5.4 -15.4 -7.6L-14.6 -4.2C-12.6 -3 -10.4 -2.9 -8.2 -2.9Z" fill="#7052d9" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M-8 -3.4C-10.2 -2 -11.6 -.6 -13.8 -.2L-12.2 1.2C-10.6 .4 -9.4 -.8 -7.4 -2.2Z" fill="#7052d9" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M-9.7 -5.9Q0 -2.6 9.7 -5.9L9.4 -3.4Q0 -.1 -9.4 -3.4Z" fill="#7c5cf0" stroke="#2b2438" stroke-width="1.2" stroke-linejoin="round"/><circle cx="-7.6" cy="-3.6" r="1.9" fill="#7758e6" stroke="#2b2438" stroke-width="1.1"/><path d="M-7.6 -6.9L-6.8 -5L-4.7 -4.8L-6.2 -3.4L-5.8 -1.3L-7.6 -2.4L-9.4 -1.3L-9 -3.4L-10.5 -4.8L-8.4 -5Z" fill="#ffd34d" stroke="#2b2438" stroke-width=".9" stroke-linejoin="round"/></g></svg></span><span class="b"><svg class="adskp" width="64" height="64" viewBox="-17 -33 34 36" aria-hidden="true"><ellipse cx="0" cy="0" rx="10" ry="3" fill="rgba(28,18,64,.22)"/><g class="adulS"><ellipse cx="-5" cy="-0.6" rx="2.4" ry="1.4" fill="#c99a6b" stroke="#2b2438" stroke-width="1"/><ellipse cx="3" cy="-0.6" rx="2.4" ry="1.4" fill="#c99a6b" stroke="#2b2438" stroke-width="1"/><ellipse cx="-1" cy="-6.6" rx="10" ry="6.8" fill="#f1d3a6" stroke="#2b2438" stroke-width="1.4"/><path d="M-10.6 -4L-13.4 -8.2L-9.8 -9.2L-11.2 -13.8L-6.9 -12.7L-6.2 -17.4L-2.7 -14.2L0 -18.6L1.7 -13.8L5.2 -15.8L4.7 -11.2Q0 -9.2 -3.2 -8Q-7 -6.2 -10.6 -4Z" fill="#ffcf4a" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-6.9 -12.7L-4.6 -10.2M-2.7 -14.2L-1.6 -10.8M1.7 -13.8L1 -10.6" fill="none" stroke="#bd984b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="7.6" cy="-5.6" rx="3.7" ry="2.7" fill="#f4dcb8" stroke="#2b2438" stroke-width="1.2"/><circle cx="10.8" cy="-5.9" r="1.4" fill="#2b2438"/><path d="M3.6 -8.2q1.4 -2.2 2.7 0" fill="none" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="5" cy="-5.2" rx="1.7" ry="1" fill="#ff9fc8" opacity=".85"/><path class="adskz" d="M-4.2 -25.4L-6.8 -21.2H-4.4L-6 -17.6L-1.8 -22.4H-4.2L-2.6 -25.4Z" fill="#fff2a8" stroke="#2b2438" stroke-width="1" stroke-linejoin="round"/><g class="adatk"><path d="M2.4 -4.6C-.2 -4.8 -2.2 -3.8 -4.6 -5L-4 -2C-2 -1.4 .2 -2.4 2.2 -2.8Z" fill="#d2534f" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.2 -3.2C.4 -1.8 -1 -.6 -3 0L-1.6 1.2C.2 .2 1.4 -1 2.8 -2.2Z" fill="#d2534f" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.2 -5.2Q5.6 -2.9 9.4 -3.9L9 -1.5Q5.3 -.4 1.9 -2.7Z" fill="#ee5d4f" stroke="#2b2438" stroke-width="1.2" stroke-linejoin="round"/><circle cx="2.6" cy="-3.8" r="1.9" fill="#e2594f" stroke="#2b2438" stroke-width="1.1"/></g></g><ellipse cx="-5" cy="-0.6" rx="2.4" ry="1.4" fill="#c99a6b" stroke="#2b2438" stroke-width="1"/><ellipse cx="3" cy="-0.6" rx="2.4" ry="1.4" fill="#c99a6b" stroke="#2b2438" stroke-width="1"/><ellipse cx="-1" cy="-6.6" rx="10" ry="6.8" fill="#f1d3a6" stroke="#2b2438" stroke-width="1.4"/><path d="M-10.6 -4L-13.4 -8.2L-9.8 -9.2L-11.2 -13.8L-6.9 -12.7L-6.2 -17.4L-2.7 -14.2L0 -18.6L1.7 -13.8L5.2 -15.8L4.7 -11.2Q0 -9.2 -3.2 -8Q-7 -6.2 -10.6 -4Z" fill="#ffcf4a" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-6.9 -12.7L-4.6 -10.2M-2.7 -14.2L-1.6 -10.8M1.7 -13.8L1 -10.6" fill="none" stroke="#bd984b" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="7.6" cy="-5.6" rx="3.7" ry="2.7" fill="#f4dcb8" stroke="#2b2438" stroke-width="1.2"/><circle cx="10.8" cy="-5.9" r="1.4" fill="#2b2438"/><path d="M3.6 -8.2q1.4 -2.2 2.7 0" fill="none" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="5" cy="-5.2" rx="1.7" ry="1" fill="#ff9fc8" opacity=".85"/><path class="adskz" d="M-4.2 -25.4L-6.8 -21.2H-4.4L-6 -17.6L-1.8 -22.4H-4.2L-2.6 -25.4Z" fill="#fff2a8" stroke="#2b2438" stroke-width="1" stroke-linejoin="round"/><g class="adatk"><path d="M2.4 -4.6C-.2 -4.8 -2.2 -3.8 -4.6 -5L-4 -2C-2 -1.4 .2 -2.4 2.2 -2.8Z" fill="#d2534f" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.2 -3.2C.4 -1.8 -1 -.6 -3 0L-1.6 1.2C.2 .2 1.4 -1 2.8 -2.2Z" fill="#d2534f" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.2 -5.2Q5.6 -2.9 9.4 -3.9L9 -1.5Q5.3 -.4 1.9 -2.7Z" fill="#ee5d4f" stroke="#2b2438" stroke-width="1.2" stroke-linejoin="round"/><circle cx="2.6" cy="-3.8" r="1.9" fill="#e2594f" stroke="#2b2438" stroke-width="1.1"/></g></svg></span><span class="c"><svg class="adskp" width="74" height="74" viewBox="-17 -33 34 36" aria-hidden="true"><ellipse cx="0" cy="0" rx="10" ry="3" fill="rgba(28,18,64,.22)"/><g class="adulS"><ellipse cx="-7.2" cy="-0.9" rx="3" ry="1.6" fill="#2daaac" stroke="#2b2438" stroke-width="1.1"/><ellipse cx="7.2" cy="-0.9" rx="3" ry="1.6" fill="#2daaac" stroke="#2b2438" stroke-width="1.1"/><path d="M-9.6 -2C-10.6 -9 -6 -12.6 0 -12.6C6 -12.6 10.6 -9 9.6 -2Q0 1 -9.6 -2Z" fill="#30dbcb" stroke="#2b2438" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 -12C8 -10.6 10.4 -7 9.6 -2Q6.6 -.6 3.6 -.4C6.6 -4 6.8 -9 4 -12Z" fill="#2eb4b2"/><ellipse cx="0" cy="-3.6" rx="5.6" ry="2.6" fill="#98ede5"/><circle cx="-4.4" cy="-12.6" r="3.9" fill="#30dbcb" stroke="#2b2438" stroke-width="1.4"/><circle cx="4.4" cy="-12.6" r="3.9" fill="#30dbcb" stroke="#2b2438" stroke-width="1.4"/><path d="M-8 -12.1q1.8 -2.9 3.6 0" fill="none" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M0.8 -12.1q1.8 -2.9 3.6 0" fill="none" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-5 -6Q0 -2.8 5 -6" fill="none" stroke="#2b2438" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-6.6" cy="-6.8" rx="1.7" ry="1" fill="#ff9fc8" opacity=".85"/><ellipse cx="6.6" cy="-6.8" rx="1.7" ry="1" fill="#ff9fc8" opacity=".85"/><ellipse cx="-3.4" cy="-0.4" rx="1.9" ry="1" fill="#2eb4b2" stroke="#2b2438" stroke-width="0.9"/><ellipse cx="3.4" cy="-0.4" rx="1.9" ry="1" fill="#2eb4b2" stroke="#2b2438" stroke-width="0.9"/><g class="adatk"><path d="M-8.4 -3.6C-11.2 -4.6 -13.4 -4.2 -15.8 -6L-15 -2.8C-13 -1.8 -10.8 -2 -8.6 -2Z" fill="#e063a1" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M-8.4 -2.4C-10.6 -1 -12 .4 -14.2 .8L-12.6 2.2C-11 1.4 -9.8 .2 -7.8 -1.2Z" fill="#e063a1" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M-10.1 -4.6Q0 -1.4 10.1 -4.6L9.8 -2.2Q0 1 -9.8 -2.2Z" fill="#ff6fae" stroke="#2b2438" stroke-width="1.2" stroke-linejoin="round"/><circle cx="-8.2" cy="-2.6" r="1.9" fill="#f26aa8" stroke="#2b2438" stroke-width="1.1"/></g></g><ellipse cx="-7.2" cy="-0.9" rx="3" ry="1.6" fill="#2daaac" stroke="#2b2438" stroke-width="1.1"/><ellipse cx="7.2" cy="-0.9" rx="3" ry="1.6" fill="#2daaac" stroke="#2b2438" stroke-width="1.1"/><path d="M-9.6 -2C-10.6 -9 -6 -12.6 0 -12.6C6 -12.6 10.6 -9 9.6 -2Q0 1 -9.6 -2Z" fill="#30dbcb" stroke="#2b2438" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 -12C8 -10.6 10.4 -7 9.6 -2Q6.6 -.6 3.6 -.4C6.6 -4 6.8 -9 4 -12Z" fill="#2eb4b2"/><ellipse cx="0" cy="-3.6" rx="5.6" ry="2.6" fill="#98ede5"/><circle cx="-4.4" cy="-12.6" r="3.9" fill="#30dbcb" stroke="#2b2438" stroke-width="1.4"/><circle cx="4.4" cy="-12.6" r="3.9" fill="#30dbcb" stroke="#2b2438" stroke-width="1.4"/><path d="M-8 -12.1q1.8 -2.9 3.6 0" fill="none" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M0.8 -12.1q1.8 -2.9 3.6 0" fill="none" stroke="#2b2438" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-5 -6Q0 -2.8 5 -6" fill="none" stroke="#2b2438" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-6.6" cy="-6.8" rx="1.7" ry="1" fill="#ff9fc8" opacity=".85"/><ellipse cx="6.6" cy="-6.8" rx="1.7" ry="1" fill="#ff9fc8" opacity=".85"/><ellipse cx="-3.4" cy="-0.4" rx="1.9" ry="1" fill="#2eb4b2" stroke="#2b2438" stroke-width="0.9"/><ellipse cx="3.4" cy="-0.4" rx="1.9" ry="1" fill="#2eb4b2" stroke="#2b2438" stroke-width="0.9"/><g class="adatk"><path d="M-8.4 -3.6C-11.2 -4.6 -13.4 -4.2 -15.8 -6L-15 -2.8C-13 -1.8 -10.8 -2 -8.6 -2Z" fill="#e063a1" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M-8.4 -2.4C-10.6 -1 -12 .4 -14.2 .8L-12.6 2.2C-11 1.4 -9.8 .2 -7.8 -1.2Z" fill="#e063a1" stroke="#2b2438" stroke-width="1.1" stroke-linejoin="round"/><path d="M-10.1 -4.6Q0 -1.4 10.1 -4.6L9.8 -2.2Q0 1 -9.8 -2.2Z" fill="#ff6fae" stroke="#2b2438" stroke-width="1.2" stroke-linejoin="round"/><circle cx="-8.2" cy="-2.6" r="1.9" fill="#f26aa8" stroke="#2b2438" stroke-width="1.1"/></g></svg></span><span class="o"><svg class="orbi3 om-happy of-kask" width="132" height="132" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="oow6ho"><circle cx="60" cy="62" r="38"/></clipPath></defs>
+  <ellipse cx="60" cy="113" rx="26" ry="5" fill="rgba(43,36,56,.14)"/>
+  <path d="M60 25V11" stroke="#2b2438" stroke-width="3.5" stroke-linecap="round"/>
+  <path class="o-ant" d="M60 2l2.6 5.4 5.4 2.6-5.4 2.6L60 18l-2.6-5.4L52 10l5.4-2.6z" fill="#ffc93c" stroke="#2b2438" stroke-width="2.4" stroke-linejoin="round"/>
+  <g transform="rotate(-12 60 83)"><ellipse cx="60" cy="83" rx="55" ry="12" fill="none" stroke="#2b2438" stroke-width="10"/><ellipse cx="60" cy="83" rx="55" ry="12" fill="none" stroke="#b9a6ff" stroke-width="5"/></g>
+  <ellipse cx="22" cy="72" rx="7" ry="9" fill="#7c5cf0" stroke="#2b2438" stroke-width="3.5"/><ellipse cx="98" cy="72" rx="7" ry="9" fill="#7c5cf0" stroke="#2b2438" stroke-width="3.5"/>
+  <g clip-path="url(#oow6ho)"><rect x="0" y="0" width="120" height="120" fill="#5a3dd1"/><circle cx="54" cy="55" r="38" fill="#7c5cf0"/></g>
+  <circle cx="60" cy="62" r="38" fill="none" stroke="#2b2438" stroke-width="3.5"/>
+  <path d="M35 44q8-14 24-17" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="34" y="48" width="52" height="28" rx="14" fill="#231a3f" stroke="#2b2438" stroke-width="3"/><g class="o-eye"><path d="M44 64q5-8 10 0M66 64q5-8 10 0" stroke="#8ff3ff" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  </g><circle cx="39" cy="79" r="3.6" fill="#ff9fc8" opacity=".75"/><circle cx="81" cy="79" r="3.6" fill="#ff9fc8" opacity=".75"/><path d="M53 79q7 6 14 0" stroke="#2b2438" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-12 60 83)"><path d="M5 83A55 12 0 0 0 115 83" fill="none" stroke="#2b2438" stroke-width="10" stroke-linecap="round"/><path d="M5 83A55 12 0 0 0 115 83" fill="none" stroke="#b9a6ff" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="o-helm"><path d="M24 52C24 18 96 18 96 52Z" fill="#f4f6ff" stroke="#2b2438" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 50h72" stroke="#2b2438" stroke-width="3.5"/><rect x="20" y="46" width="80" height="9" rx="4.5" fill="#d8dcf0" stroke="#2b2438" stroke-width="3.5"/><circle cx="60" cy="31" r="5" fill="#ff5a6a" stroke="#2b2438" stroke-width="2.6"/><path d="M36 33q6-9 15-11" stroke="#5ba9ff" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></span></div>
+<small>merak. 3.3 · Yeni Yıldız Adası</small><h2>Ada artık üç boyutlu, gökyüzü boş başlıyor</h2><p>Uygulama kendi kendine gezilecek, yaklaşık 6 dakika. Solda önceki sunum, ortada yeni hâli canlı, sağda ne değiştiği.</p><button id="go">Sunumu başlat</button><span class="n">Hiçbir şeye dokunmana gerek yok. Telefonda da açılıyor.</span></div></div>
+<div class="col old" id="oldc"><div class="ph" id="oph"><img id="oimg" alt="Eski tasarım ekran görüntüsü"></div><span class="lbl">Önceki sunum</span></div>
+<div class="col"><div class="ph" id="ph"><iframe id="f" title="merak. uygulama"></iframe><div class="cur" id="cur"></div></div><span class="lbl now">Yeni · canlı</span></div>
+<div class="pan"><div class="brand"><b>merak<i>.</i></b><span>3.3 · Yeni Yıldız Adası</span></div>
+  <div class="cap" id="cap"><b>Tur hazırlanıyor…</b><p>Hiçbir şeye dokunmana gerek yok.</p></div>
+  <div class="bar"><i id="bar"></i></div>
+  <ol class="steps" id="steps"></ol>
+  <div class="src" id="src"><b>Nasıl düşündük</b><br>
+  Ada görünümünü Codex’in (Astra) üç boyutlu yorumundan aldık ve çizimlerini geliştirdik: gün saatine göre ışık ve gökyüzü, gece yanan pencereler ve ateşböcekleri, adanın altında bulutlar, sakin evleri ve kemerler için yeni modeller. Codex’in başka sistemlerini (kapılar, hatlar, zemin, stüdyo) almadık. Telefon üç boyutu açamazsa ada eski çizimiyle açılıyor.<br>
+  Gökyüzü boş başlıyor, çünkü ilerleme ilk dakikada görünmeli: ilk merakta ilk yıldız yanıyor. Takımyıldızın adı sona kadar gizli kalınca son yıldız merak ediliyor.<br>
+  Dostluk, sakinin sorusuna bağlı; soru da aralıklı tekrardan geliyor. Yani dostluk ezberle değil, hatırlamakla büyüyor. Eşikler 3, 6 ve 10; her biri adada görünen bir şey getiriyor (atkı, ev, sır). Kemerler v4’teki tema bağlarının konu ikililerinden çıktı: 21 ikili, 21 kemer.<br>
+  Eklenmeyenler: kalp ya da can, sandık, lig, Görevler sekmesi, yeni alt menü sekmesi.</div>
+  <button class="again" id="again">Turu baştan oynat</button></div>
+<script>{
+const Q=new URLSearchParams(location.search),SP=Math.max(1,+(Q.get('hiz')||1));
+const f=document.getElementById('f'),cur=document.getElementById('cur'),capEl=document.getElementById('cap'),ph=document.getElementById('ph'),oph=document.getElementById('oph'),oimg=document.getElementById('oimg');
+const STEPS=['Boş gökyüzü','Şekil beliriyor','Takımyıldız doğuyor','Adını sen koy, paylaş','Ada artık üç boyutlu','Döndür ve yakınlaş','Saat ve hava','İki soru balonu','Dostluk','Sakinin evi','Can dostu ve sır','Solucan deliği, kemer','Işıldayan kemer','Mahalleler','Sürükle, gör, bırak','Dokununca canlanıyor','Ada günlüğü','Kart arkasında sakin','Bugün tek satır','Özet'];
+document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<li id="st${i}"><i>${i+1}</i>${s}</li>`).join('');
+const fit=()=>{const m=innerWidth<900,wide=innerWidth>=1180;document.body.classList.toggle('wide',wide);
+  const k=m?Math.min((innerWidth-24)/390,(innerHeight-290)/844):Math.min(1,(innerHeight-90)/844,wide?(innerWidth-40-430-90)/800:(innerWidth-40-430-40)/400);
+  for(const p of [ph,oph]){p.style.transform=`scale(${k})`;p.style.margin=`${-(844*(1-k))/2}px ${-(390*(1-k))/2}px`}};addEventListener('resize',fit);fit();
+const W=()=>f.contentWindow,D=()=>f.contentDocument,$=s=>D().querySelector(s),$$=s=>[...D().querySelectorAll(s)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms/SP));
+let stepN=-1,onceSrc='';
+function step(i,once){if(stepN>=0)document.getElementById('st'+stepN).className='ok';stepN=i;document.getElementById('st'+i).className='on';document.getElementById('bar').style.width=((i+1)/STEPS.length*100)+'%';
+  onceSrc=once?`once/${once}.jpg`:'';oimg.classList.add('off');oph.classList.toggle('none',!once);if(once)setTimeout(()=>{oimg.src=onceSrc;oimg.onload=()=>oimg.classList.remove('off')},150)}
+function cap(code,t,p,src){capEl.innerHTML=`${onceSrc?`<img class="ot" src="${onceSrc}" alt="Önceki sunum">`:''}${code?`<span class="code">${code}</span>`:''}<b>${t}</b><p>${p}</p>${src?`<small>${src}</small>`:''}`;capEl.classList.remove('flash');void capEl.offsetWidth;capEl.classList.add('flash')}
+async function waitFor(sel,t=9000){const t0=Date.now();while(Date.now()-t0<t){const e=typeof sel==='function'?sel():$(sel);if(e)return e;await new Promise(r=>setTimeout(r,100))}throw new Error('bulunamadı: '+sel)}
+const el=x=>typeof x==='string'?$(x):typeof x==='function'?x():x;
+async function point(x,ms=700){const e=await waitFor(()=>el(x));e.scrollIntoView({block:'center',behavior:'smooth'});await wait(420);const r=e.getBoundingClientRect();cur.style.opacity=1;cur.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px)`;await wait(ms);return e}
+async function tap(x,after=900){const e=await point(x);cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');await wait(180);e.click();await wait(after);return e}
+const clearDemo=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('merakdemo:')).forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('merakdemo:boot')}catch(e){}};
+
+/* merak. 3.2 sunumu (sunum-v6): demo durumu. Tur (v6-tur.html) ve öncesi ekranları (Ada 2) aynı kodu kullanır.
+   v6Seed: localStorage'a 'merakdemo:' önekli bir kullanıcı yazar. v6Setup: adayı sessizce kurar (yeniden yüklemeden sonra). */
+function v6Seed(w){const QS=w.__m.QS,DY=864e5,now=Date.now(),ids=Object.keys(QS).sort(),by={};ids.forEach(id=>{(by[QS[id].cat]=by[QS[id].cat]||[]).push(id)});
+  /* Uzay'ın hepsi (takımyıldızı tamam, altın anıt), öbürleri farklı ölçülerde */
+  const N={Uzay:99,Biyoloji:9,Tarih:8,'Fizik':8,Zihin:4,Teknoloji:4,'Doğa':4};
+  /* kaç gün önce tekrar edilmeliydi: en çok Uzay ve Biyoloji unutulmuş, sakinlerin ilk ikisi onlar */
+  const OD={Uzay:6.5,Biyoloji:5.2,Tarih:2.6,Fizik:1.9,Zihin:1.6,Teknoloji:1.4,'Doğa':1.2},UST={Uzay:1,Biyoloji:1,Tarih:1};
+  const seen=[];Object.keys(N).forEach(c=>(by[c]||[]).slice(0,N[c]).forEach(i=>seen.push('q:'+i)));
+  const right=seen.filter((x,i)=>i%6!==5),learn={},cnt={};
+  seen.forEach(x=>{const c=QS[x.slice(2)].cat,j=cnt[c]=(cnt[c]||0)+1;learn[x]=j%3===1?{t:now-OD[c]*DY-j*36e5,iv:1}:{t:now-.3*DY,iv:j%3===2&&UST[c]?16:4}});
+  const d=x=>new Date(x).toISOString().slice(0,10),t=d(now);
+  const days=[...Array(13)].map((_,i)=>d(now-i*DY)).filter((_,i)=>i!==4&&i!==9).reverse();
+  Object.keys(w.localStorage).filter(k=>k.startsWith('merakdemo:')).forEach(k=>w.localStorage.removeItem(k));w.sessionStorage.removeItem('merakdemo:boot');
+  w.localStorage.setItem('merakdemo:guest',JSON.stringify({state:{xp:120,seen,right,streak:8,lastDay:t,days,dayQ:{d:t,n:2},chainMax:9,nick:'Ece',consDone:{Uzay:1},
+    bg:{learn,myNis:{'Harika açıklama':2},boards:{'Sınavda işe yarar':[seen[1],seen[20]]},ilk:{start:d(now-14*DY),picks:['Uzay','Biyoloji','Tarih']},story:1,efs:['Uzay'],
+      ada:{intro:1,saat:'ogle',dost:{Uzay:2,Biyoloji:4,Tarih:1,Fizik:1}}}},updated:now}));
+  w.sessionStorage.setItem('merakdemo:boot','1')}
+
+async function v6Setup(w){const S=w.__bg.S,R=w.__bg.render,sl=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>w.document.querySelector(s),D=i=>new Date(Date.now()-i*864e5).toISOString().slice(0,10);
+  S.bgMute=true;S.asked1=true;S.adHv='acik';S.consDone=Object.assign(S.consDone||{},{Uzay:1});S.scr='ada';R();await sl(700);
+  const au=q('[data-a=adauto]');if(au)au.click();await sl(1400);
+  const a=S.bg.ada,P=a.p;
+  /* ışık kulesi rafta kalsın: turda Fizik mahallesi gözümüzün önünde kurulacak */
+  const f3=Object.keys(P).find(x=>P[x]==='f3');if(f3)delete P[f3];if(a.mh)delete a.mh.Fizik;
+  /* ağaçlar farklı yaşlarda: fidandan meyveli ağaca */
+  const dd=(S.days||[]).slice().sort(),T=Object.keys(P).filter(x=>P[x]==='agac'),AG=[dd[0],dd[0],dd[1],dd[dd.length-5],dd[dd.length-3],dd[dd.length-1]];
+  T.forEach((x,i)=>{a.tg[x]=AG[i%AG.length]});
+  /* bilinen sakinler, seviyeler ve puan: adaya girerken eski olaylar yeniden duyurulmasın */
+  if(w.__ada){try{const sk=Object.keys(w.__ada.sk());if(sk.length)a.sk=sk;a.puan=w.__ada.puan();sk.forEach(c=>{const l=w.__ada.lv(c);a.lv[c]=(l&&l.lv)||1})}catch(e){}}
+  /* günlük: günlere yayılmış bir geçmiş */
+  if(Array.isArray(a.log)){const mh=Object.keys(a.mh||{}).filter(c=>c!=='Fizik');
+    a.log=[{d:D(1),t:'dost',x:'Zıpzıp dostluk atkısını taktı',c:'Biyoloji'},
+      ...mh.slice(0,2).map((c,i)=>({d:D(2+i*3),t:'mah',x:`${c} mahallesi kuruldu`,c})),
+      {d:D(3),t:'agac',x:'İki ağaç meyve verdi',c:'agac'},
+      {d:D(4),t:'lv',x:'Uzay yapıları 3. seviyeye çıktı',c:'Uzay'},
+      {d:D(6),t:'buyu',x:'Ada büyüdü: artık 7×7',c:null},
+      {d:D(7),t:'puan',x:`Ada puanı ${a.puan||3} yıldız oldu`,c:null},
+      {d:D(8),t:'gel',x:'Tosbi adaya taşındı',c:'Tarih'},
+      {d:D(10),t:'gel',x:'Zıpzıp adaya taşındı',c:'Biyoloji'},
+      {d:D(12),t:'gel',x:'Pıtır adaya taşındı',c:'Uzay'},
+      {d:D(13),t:'yeni',x:'Yeni parça geldi: Teleskop',c:'u1'}].sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0)}
+  a.saat='ogle';S.adSel=null;S.adPl=null;S.adMv=null;S.scr='home';S.tab='gok';R();await sl(500)}
+
+const S=()=>W().__bg.S,R=()=>W().__bg.render();
+async function home(tab='gok'){const s=S();s.ch=null;s.uFocus=null;s.skyFocus=null;s.adPl=null;s.adMv=null;s.cdone=null;s.scr='home';s.tab=tab;R();await wait(700)}
+const closeSh=async(ms=450)=>{const sh=$('.ssh');if(sh)sh.remove();await wait(ms)};
+async function tapEl(e,after=1300){if(!e)return;await point(e,800);cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');await wait(180);e.dispatchEvent(new MouseEvent('click',{bubbles:true}));await wait(after)}
+const yest=()=>new Date(Date.now()-864e5).toISOString().slice(0,10);
+const near=(k,keys)=>{const [r,c]=k.split(',').map(Number);return Math.min(99,...keys.map(u=>{const [r2,c2]=u.split(',').map(Number);return Math.max(Math.abs(r-r2),Math.abs(c-c2))}))};
+
+/* 3B ada: dokunuşlar tuvale gidiyor, noktaları uygulamanın kendi kamerası veriyor */
+const A3=()=>W().__ad3;let PID=40;
+const fire=(t,x,y,tg)=>(tg||W()).dispatchEvent(new (W().PointerEvent)(t,{bubbles:true,cancelable:true,pointerId:PID,pointerType:'touch',clientX:x,clientY:y,button:0,isPrimary:true}));
+async function at(pt,ms=800){if(!pt)return false;cur.style.opacity=1;cur.style.transform=`translate(${pt[0]}px,${pt[1]}px)`;await wait(ms);return true}
+const kP=k=>A3()&&A3().pt(k),cP=k=>A3()&&A3().eng()&&A3().eng().cellPt(k),sP=c=>{const p=A3()&&A3().sk(c);return p&&[p[0],p[1]-12]},oP=()=>A3()&&A3().orbi();
+async function tap3(get,after=1300){const cv=$('.ad3cv');let pt=get();if(!cv||!pt)return;await at(pt,800);pt=get()||pt;cur.style.transform=`translate(${pt[0]}px,${pt[1]}px)`;
+  cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');await wait(180);PID++;fire('pointerdown',pt[0],pt[1],cv);await new Promise(z=>setTimeout(z,80));fire('pointerup',pt[0],pt[1],cv);await wait(after)}
+async function spin3(dx,dy=0,n=26,fy=.66){const cv=$('.ad3cv');if(!cv)return;const r=cv.getBoundingClientRect(),x0=r.left+r.width*.5,y0=r.top+r.height*fy;PID++;
+  await at([x0,y0],700);cur.classList.add('hold');fire('pointerdown',x0,y0,cv);await new Promise(z=>setTimeout(z,60));
+  for(let i=1;i<=n;i++){const x=x0+dx*i/n,y=y0+dy*i/n;fire('pointermove',x,y,cv);cur.style.transform=`translate(${x}px,${y}px)`;await wait(42)}
+  fire('pointerup',x0+dx,y0+dy,cv);cur.classList.remove('hold');await wait(800)}
+async function drag3(from,to){const cv=$('.ad3cv'),p0=kP(from),p1=cP(to);if(!cv||!p0||!p1)return;const y1=p1[1]+26;PID++;
+  await at(p0,900);cur.classList.add('hold');fire('pointerdown',p0[0],p0[1],cv);await new Promise(z=>setTimeout(z,560));await wait(300);
+  const N=28;for(let i=1;i<=N;i++){const t=i/N,x=p0[0]+(p1[0]-p0[0])*t,y=p0[1]+(y1-p0[1])*t-Math.sin(Math.PI*t)*30;fire('pointermove',x,y,cv);cur.style.transform=`translate(${x}px,${y}px)`;await wait(45)}
+  await wait(1700);fire('pointerup',p1[0],y1,cv);cur.classList.remove('hold');await wait(1500)}
+const freeCells=()=>{const P=S().bg.ada.p,K=(A3().st()||{}).K||3,o=[];for(let r=3-K;r<=3+K;r++)for(let c=3-K;c<=3+K;c++){const k=r+','+c;if(!P[k])o.push(k)}return o};
+/* kemer için: iki yanında Uzay ve Biyoloji yapısı olan boş bir kare yoksa, bir Biyoloji yapısını sessizce boş karenin yanına taşı */
+function gkRoom(){if((W().__ada.mh('gub')||[]).length)return;const a=S().bg.ada,P=a.p,fr=freeCells(),U=x=>/^u[0-9a]$/.test(P[x]||''),Bk=Object.keys(P).filter(x=>/^b[0-9a]$/.test(P[x])),keep=new Set(W().__ada.mh('f3')||[]);
+  const nb=k=>{const [r,c]=k.split(',').map(Number),o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)o.push((r+dr)+','+(c+dc));return o};
+  for(const F of fr){if(keep.has(F))continue;const N=nb(F);if(!N.some(U))continue;const G=N.find(x=>x!==F&&!U(x)&&P[x]!=='ev'&&!keep.has(x)&&(fr.includes(x)||P[x]));const B=Bk.find(x=>x!==G&&!N.includes(x));if(!G||!B)continue;
+    const t=P[G],tg=a.tg[G];P[G]=P[B];if(t){P[B]=t;if(tg){a.tg[B]=tg;delete a.tg[G]}}else delete P[B];if((W().__ada.mh('gub')||[]).length)return}}
+async function island(){if(!$('.uorbi'))await home('gok');await tap('.uorbi',900);await waitFor(()=>A3()&&A3().on()&&$('.ad3cv'));await wait(2000)}
+/* sakine dokun, sorusunu doğru cevapla; dost verilirse dostluğu oraya getir (birkaç gün geçmiş gibi) */
+async function skAsk(c,dost){const a=S().bg.ada;if(dost!=null){a.dost[c]=dost;a.sq[c]=yest();R();await wait(900)}
+  const q=$(`.ad3q[data-v="${c}"]`);if(q)await tapEl(q,1500);else await tap3(()=>sP(c),1500);
+  await point('.ssh .addst',1500);
+  const X=S().adSkX;if(X&&X.x){const qq=W().__m.QS[X.x.slice(2)];await tap(`.ssh [data-a=adskpick][data-v="${qq.correct}"]`,1500)}}
+/* paylaşım: telefondaki paylaşım ekranı yerine kartı sunumun içinde göster */
+function shareHook(){const nav=W().navigator;
+  Object.defineProperty(nav,'canShare',{value:()=>true,configurable:true});
+  Object.defineProperty(nav,'share',{configurable:true,value:async o=>{const u=W().URL.createObjectURL(o.files[0]),d=D().createElement('div');d.className='turpay';
+    d.style.cssText='position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:rgba(8,6,24,.78)';d.innerHTML=`<img src="${u}" alt="Gökyüzü paylaşım kartı" style="width:64%;border-radius:18px;border:2px solid #0b0820;box-shadow:0 14px 40px rgba(0,0,0,.55)">`;D().body.appendChild(d)}})}
+
+async function tour(){
+  document.getElementById('again').style.display='none';document.getElementById('src').style.display='none';stepN=-1;document.querySelectorAll('.steps li').forEach(l=>l.className='');
+  clearDemo();f.src='app.html?tur='+Date.now();await new Promise(r=>f.onload=r);await waitFor(()=>W().__m&&W().__bg);
+  v6Seed(W());f.contentWindow.location.reload();await new Promise(r=>f.onload=r);await waitFor(()=>W().__bg&&W().__ada);await wait(600);
+  await waitFor(()=>W().THREE||W().__3dbad,6000).catch(()=>{});
+  await v6Setup(W());await home('gok');await waitFor('.uorbi');await wait(500);
+
+  step(0,'baslangic');cap('Gökyüzü · ilk açılış','Gökyüzü boş başlıyor','İlk açılışta konu seçtirmiyoruz. Ekranda boş bir gökyüzü var: “Burası senin gökyüzün. Şimdilik bomboş.” Arkada bir takımyıldız kendini çiziyor, altında üç adım yazıyor: bir merak çöz, yıldızlar birleşsin, takımyıldız doğsun. Tek düğme var, “İlk yıldızımı yak”.','Konuyla başlamak isteyen alttaki “Konu seçerek başla”ya dokunuyor.');
+  {const s=S();s.scr='start';R();await wait(1200)}
+  await point('.v5s-art',2400);await point('.v5steps',2600);await point('[data-a=chain][data-v=all]',1600);
+
+  step(1,'gok');cap('Gökyüzü · takımyıldızlar','Her konu bir şekil çiziyor, adı sona kadar gizli','Her merak bir yıldız yakıyor. Komşu yıldızlar yanınca aralarına çizgi çekiliyor, yarıyı geçince şeklin silueti beliriyor: Uzay bir roket, Fizik bir elma. Takımyıldızın adı son yıldızda açılıyor; panelde kaç yıldız kaldığı yazıyor.','Üstteki sayaç yaktığın yıldızları ve tamamladığın takımyıldızları gösteriyor. Ona dokununca paylaşım kartı hazırlanıyor.');
+  await home('gok');await wait(600);await point('.v5cnt',2200);
+  {W().__v5.focus('Biyoloji');await wait(900);await point('#upanel',2800)}
+  {W().__v5.focus('Uzay');await wait(900);await point('#upanel',2400)}
+
+  step(2,'tamam');cap('Gökyüzü · tören','Son yıldız yanınca takımyıldız doğuyor','Bir konunun son merakını da bilince ekran kararıyor, çizgiler tek tek çekiliyor ve takımyıldız adıyla beliriyor. Altında kaç yıldızı ilk denemede bildiğin yazıyor. Buradan ödül videosuna, efsane karta ya da adadaki anıta gidiliyor.','Tören her takımyıldız için bir kez oluyor. Sunumda Doğa’nın son merakına atlıyoruz.');
+  {const QS=W().__m.QS,s=S(),d=Object.keys(QS).sort().filter(i=>QS[i].cat==='Doğa').map(i=>'q:'+i),rest=d.filter(x=>!s.seen.includes(x)),last=rest[rest.length-1];
+   rest.slice(0,-1).forEach((x,i)=>{s.seen.push(x);if(i%4!==3)s.right.push(x)});
+   s.ch={cat:'Doğa',mode:'chain',hist:[last],cur:last,pick:null,flip:false,jump:null};s.scr='chain';R();await wait(1300);
+   await tap(`[data-a=cpick][data-v="${QS[last.slice(2)].correct}"]`,1600)}
+  await tap('[data-a=cnext]',1200);await waitFor('.v5cer');await wait(1600);
+  await point('.v5c-art',2400);await point('#v5nm',1800);await point('.v5c-row',1800);
+
+  step(3,'tamam');cap('Gökyüzü · ad ve paylaşım','Adını sen koyuyorsun, sonra paylaşıyorsun','“Kendi adını ver”e dokununca öneriler çıkıyor ya da kendin yazıyorsun. Bu ad gökyüzünde ve paylaşımlarda görünüyor. “Paylaş” hikâye boyunda bir kart hazırlıyor: yaktığın yıldızlar, tamamladığın takımyıldızlar ve verdiğin adlar.','Telefonda paylaşım ekranı açılıyor, bilgisayarda resim iniyor. Sunumda kartı burada gösteriyoruz.');
+  await tap('[data-a=v5ren]',1300);
+  {const i=await waitFor('#v5ri');await point(i,500);i.value='';for(const ch of 'Tıpış’ın Yaprağı'){i.value+=ch;await wait(70)}await wait(600)}
+  await tap('[data-a=v5renok]',1800);await point('#v5nm',1600);
+  shareHook();await tap('.v5c-acts [data-a=v5share]',2200);{const o=$('.turpay');if(o){await point(o.firstChild,3200);o.remove()}}
+  await tap('[data-a=v5cerx]',1500);{const p=$('#upanel');if(p)await point(p,2000)}
+
+  step(4,'ada-sahne');cap('Yeni · Yıldız Adası','Ada artık üç boyutlu','Codex’in (Astra) ada yorumunu temel aldık ve çizimlerini geliştirdik. Ada artık yuvarlak kenarlı, yüzen bir kara parçası: kıyısında kristaller ve şelaleler, çevresinde küçük adacıklar ve bulutlar, arkada halkalı gezegenli bir bulutsu var. Yapılar oyuncak gibi üç boyutlu.','Mekaniklerin hepsi bizde kaldı. Codex’ten yalnızca görünümü aldık; sakinler hâlâ bizim çizimlerimiz, sakin evleri, kemerler ve Orbi heykeli için yeni modeller yaptık.');
+  await point('.uorbi',1600);await island();
+  await at((()=>{const c=$('.ad3cv').getBoundingClientRect();return [c.left+c.width*.5,c.top+c.height*.5]})(),1800);
+  await tap3(oP,2600);
+
+  step(5);cap('Yeni · kamera','Tek parmakla döndür, iki parmakla yaklaş','Adayı tek parmakla sürükleyince etrafında dönüyorsun, aşağı yukarı çekince bakış açın değişiyor. İki parmakla ya da + düğmesiyle yaklaşınca sürüklemek adanın üstünde gezdiriyor. Çift dokunuş her şeyi ilk hâline getiriyor.','Hareket azaltma açıksa giriş uçuşu ve süs hareketleri kapanıyor.');
+  await spin3(-170,0);await spin3(120,36);
+  await tap('[data-a=adzoom][data-v="1"]',1100);await tap('[data-a=adzoom][data-v="1"]',1300);await spin3(70,50,22,.5);
+  {const cv=$('.ad3cv'),r=cv.getBoundingClientRect();await at([r.left+r.width/2,r.top+r.height*.5],600);cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');await wait(120);cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');cv.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));await wait(1600)}
+
+  step(6,'ada-gece');cap('Yeni · ışık ve hava','Saat ve hava adayı değiştiriyor','Sabah pembe bir ışık var, öğlen gökyüzü parlıyor, akşam güneş batıyor. Gece ay çıkıyor, pencereler yanıyor, ateşböcekleri uçuşuyor; Gökyüzü sekmesinde yaktığın takımyıldızlar adanın üstünde de parlıyor. Yağmurlu günler fidanlara iki gün sayılıyor, gökkuşaklı günlerde gündüz de kayan yıldız geçiyor.','Saat düğmesiyle otomatik, sabah, öğle, akşam ve gece arasında geçiliyor.');
+  for(const m of ['sabah','aksam']){S().bg.ada.saat=m;R();await wait(1800)}
+  {S().bg.ada.saat='gece';R();await wait(1900);const c=$$('.adsky .adcons');if(c.length)await point(c[0],2000);await tap3(()=>{const P=S().bg.ada.p,k=Object.keys(P).find(x=>/^y|^u2$|^t1$|^ev$/.test(P[x]));return k&&kP(k)},400)}
+  await closeSh(300);
+  {S().bg.ada.saat='ogle';S().adHv='yagmur';R();await wait(1600);await point('.adpuan',2200)}
+  {S().adHv='gokkusagi';R();await wait(1400);W().__ada.met();await wait(280);const m=$('.admet');if(m){cur.style.transition='transform .25s ease-out,opacity .3s';const r=m.getBoundingClientRect();cur.style.opacity=1;cur.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px)`;await new Promise(z=>setTimeout(z,300));cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');m.click();cur.style.transition=''}await wait(3600)}
+  await closeSh(200);{S().adHv='acik';R();await wait(700)}
+
+  step(7,'ada-sahne');cap('Sadeleşme · soru balonları','Aynı anda en fazla iki sakin soruyor','Önceden yedi sakinin hepsinin başında soru balonu vardı ve ada bir yapılacaklar listesine dönüyordu. Şimdi yalnızca unutmaya en yakın iki kartın sakini soruyor. Birini cevaplayınca sıradaki sakin balonunu açıyor.','Sıra, kartın tekrar gününü ne kadar geçtiğine göre. Balonu olmayan sakin de dokununca soruyor.');
+  {const q=$$('.ad3q');for(const e of q.slice(0,2))await point(e,2200)}
+
+  step(8,'ada-sakin');cap('Mekanik · dostluk','Doğru cevap dostluğu büyütüyor','Sakinin sorusunu bilince dostluğunuz bir artıyor. Çubuktaki noktalar eşikleri gösteriyor: 3’te sakin kendi renginde bir atkı takıyor, 6’da adaya evi geliyor, 10’da can dostu oluyorsunuz. Pıtır şimdi 3’e çıktı ve atkısını taktı.','Sakin başına günde bir soru. Yanlış cevap dostluğu düşürmüyor, kaçırılan gün de ceza getirmiyor.');
+  await skAsk('Uzay');await point('.ssh .admil',3000);await closeSh();
+  await at(sP('Uzay'),2200);
+
+  step(9);cap('Dostluk 6 · sakin evi','Her sakinin kendi evi var','Pıtır’ın kubbeli evi, Kıvılcım’ın paratonerli kulübesi, Bip’in çanaklı şarj istasyonu, Bilge’nin direk üstündeki kuş evi, Zıpzıp’ın mantar evi, Tosbi’nin amforalı taş evi ve Tıpış’ın yaprak çatılı kütük evi. Evi yerleştirince sakin gündüzleri kapısının önünde duruyor.','Sunumda dostluğu birkaç gün ilerlemiş gibi atlatıyoruz.');
+  await skAsk('Uzay',5);await point('.ssh .admil',2200);await tap('.ssh [data-a=adyvgo]',1500);
+  {const a=S().bg.ada.p,U=Object.keys(a).filter(k=>/^u[0-9a]$/.test(a[k])),keep=new Set(W().__ada.mh('f3')||[]),free=freeCells().filter(k=>!keep.has(k)).sort((p,q)=>near(p,U)-near(q,U));
+   if(free.length){await tap3(()=>cP(free[0]),2400);await at(kP(free[0]),1600)}
+   await at(sP('Uzay'),1800)}
+
+  step(10);cap('Dostluk 10 · can dostu','Can dostu olunca bir sır veriyor','Atkının düğümünde altın bir yıldız beliriyor ve sakin kendi konusundan şaşırtıcı bir bilgi anlatıyor. Pıtır’ınki Venüs’le ilgili: orada bir gün, bir yıldan uzun sürüyor. Sır, sakinin kartında hep duruyor.','Yedi sakinin yedi ayrı sırrı var.');
+  await skAsk('Uzay',9);await point('.ssh .admil',2200);await point('.ssh .adsir',3400);await closeSh();
+
+  step(11);cap('Bağ · solucan deliği','İki gökyüzü arasında geçince adaya kemer geliyor','Zincirin beşinci halkasında açılan solucan deliğinden geçince o iki gökyüzünün geçit kemeri adanın rafına düşüyor. Burada Uzay’dan Biyoloji’ye geçiyoruz; kemerin adı Astrobiyoloji. Yedi konunun her ikilisi için bir kemer var, toplam 21.','Kemerin adı ve açıklaması, solucan deliğinin anlattığı bağdan geliyor.');
+  {const QS=W().__m.QS,s=S(),u=Object.keys(QS).sort().filter(i=>QS[i].cat==='Uzay').map(i=>'q:'+i),x=u[5],pad=u.slice(0,4);
+   s.ch={cat:'Uzay',mode:'chain',hist:[...pad,x],cur:x,pick:null,flip:false,jump:null,voy:{at:Date.now(),stops:pad.map(p=>({x:p,ok:true,first:false,k:'',why:''}))}};s.scr='chain';R();await wait(1100);
+   const q=QS[x.slice(2)];await tap(`[data-a=cpick][data-v="${q.correct}"]`,1500)}
+  await tap('[data-a=cnext]',1300);await waitFor('.v4dsc');
+  {const P=S().ch.portal,QS=W().__m.QS;if(P&&P.portal){const to=P.portal.to;if(!(to&&to.startsWith('q:')&&QS[to.slice(2)]&&QS[to.slice(2)].cat==='Biyoloji')){
+    const b=Object.keys(QS).sort().filter(i=>QS[i].cat==='Biyoloji').map(i=>'q:'+i);P.portal={to:b.find(y=>!S().seen.includes(y))||b[0],why:'Başka gezegende yaşam ararken önce Dünya’nın en dayanıklı canlılarına bakılıyor.',from:'Uzay'};R();await wait(600)}}}
+  await point('.v4wtop',2800);await tap('[data-a=v4door][data-v=portal]',2400);await point('.fcf',1500);
+
+  step(12);cap('Ada · geçit kemeri','İki konunun arasına koyunca ışıldıyor','Kemeri seçince ışıldayacağı kareler yıldızla işaretleniyor: iki yanında Uzay ve Biyoloji yapıları olan yerler. Oraya koyunca kemerin içinde bir solucan deliği dönmeye başlıyor. Kemere dokununca hangi iki gökyüzünü bağladığı ve kaç kemer açtığın görünüyor.','Başka bir yere de konabiliyor; o zaman ışıldamadan duruyor.');
+  await home('gok');gkRoom();await island();
+  await tap('[data-a=adtab][data-v=sus]',1100);await tap('.adcard[data-a=adpick][data-v="gub"]',1500);
+  {const m=(W().__ada.mh('gub')||[]);if(m.length)await at(cP(m[0]),1600)}await point('.adtip',2400);
+  {const k=(W().__ada.mh('gub')||[])[0]||freeCells()[0];if(k){await tap3(()=>cP(k),2600);await at(kP(k),1400)}}
+  if(S().adPl){S().adPl=null;R();await wait(500)}
+  {const a=S().bg.ada.p,k=Object.keys(a).find(x=>a[x]==='gub');if(k){await tap3(()=>kP(k),1500);await point('.ssh .adgkr',2600);await closeSh()}}
+
+  step(13,'ada-yerlestir');cap('Ada · mahalleler','Mahallenin nerede kurulacağı önceden görünüyor','Bir yapıyı yerleştirirken mahalle kurulacak ya da büyüyecek kareler o konunun renginde boyanıyor, üstlerinde küçük bayraklar sallanıyor. Aynı konudan üç yapı yan yana gelince mahalle kuruluyor: zemin o renge bürünüyor, yapıların arasına bayrak dizileri geriliyor ve Orbi duyuruyor.','Rengi zeminde de, sınır çizgisinde de görüyorsun.');
+  await tap('[data-a=adtab][data-v=yapi]',1000);
+  {const c=$('.adcard[data-a=adpick][data-v="f3"]');if(c){await tap(c,1400);{const m=W().__ada.mh('f3')||[];if(m.length)await at(cP(m[0]),1600)}await point('.adtip',2400);
+    const k=(W().__ada.mh('f3')||[])[0]||freeCells()[0];if(k){await tap3(()=>cP(k),3000);await at(kP(k),1800)}}}
+  if(S().adPl){S().adPl=null;R();await wait(500)}
+
+  step(14);cap('Ada · sürükle-bırak','Bırakmadan önce nereye gideceği görünüyor','Bir yapıyı basılı tutup sürükleyince yarı saydam bir kopyası gideceği karede beliriyor, zemin sarıya dönüyor. Orada mahalle kurulacaksa ya da kemer ışıldayacaksa parmağının üstünde yazıyor. Bırakınca yerleşiyor, yanlışlıkla taşıdıysan “Geri al” birkaç saniye duruyor.','Dolu bir kareye bırakınca iki yapı yer değiştiriyor.');
+  {const P=S().bg.ada.p,T=Object.keys(P).filter(k=>P[k]==='agac'||P[k]==='cam'),fr=freeCells();
+   if(T.length&&fr.length){const from=T[0],to=fr.sort((p,q)=>near(q,[from])-near(p,[from]))[0];await drag3(from,to);{const u=$('.adundo');if(u)await point(u,1600)}}}
+
+  step(15);cap('Ada · dokunma','Dokunduğun şey tepki veriyor','Yapılar dokununca hafifçe esniyor, sakinler zıplıyor. Meyveli bir ağaca dokununca dalından elma düşüyor. Ağacın kartında bir sonraki boya kaç merak günü kaldığı yazıyor.','Yağmurlu günler burada iki gün sayılıyor.');
+  {const a=S().bg.ada,T=Object.keys(a.p).filter(k=>a.p[k]==='agac').sort((p,q)=>W().__ada.tg(q)-W().__ada.tg(p));
+   if(T[0]){await tap3(()=>kP(T[0]),1500);{const r=$('.ssh .adtgr');if(r)await point(r,2000)}await closeSh()}
+   const f=T.find(k=>W().__ada.tg(k)<W().__ada.tg(T[0]));if(f){await tap3(()=>kP(f),1300);{const r=$('.ssh .adtgr');if(r)await point(r,2000)}await closeSh()}}
+  {await tap3(()=>sP('Tarih'),1300);await closeSh()}
+
+  step(16,'ada-ad');cap('Ada · hafıza','Ada günlüğü','Adanın adına dokununca açılan kartta bir günlük var: kim ne zaman taşındı, hangi mahalle kuruldu, hangi kemer açıldı, hangi sakinle dost oldun. Olaylar “Bugün”, “Dün” ve tarihe göre gruplanıyor.','Son 80 olay saklanıyor.');
+  await tap('[data-a=adname]',1400);{const l=$('.ssh .adlog');if(l)await point(l,1600)}{const r=$$('.ssh .adlgr');if(r.length)await point(r[0],1800);if(r.length>5)await point(r[5],1800)}await closeSh();
+
+  step(17,'zincir-arka');cap('Bağ · merak zinciri','Kartın arkasında sakin hatırlatıyor','Bir merakı bilince kartın arkasında o konunun sakini görünüyor: “Kıvılcım bunu aklına yazdı. Unutmaya başlayınca adada sana soracak.” Aralıklı tekrar ile ada arasındaki bağ böylece ilk günden belli oluyor.','Her konu için günde bir kez çıkıyor, kartı kalabalıklaştırmıyor.');
+  {const QS=W().__m.QS,s=S(),f=Object.keys(QS).sort().filter(i=>QS[i].cat==='Fizik'&&!s.seen.includes('q:'+i)).map(i=>'q:'+i),x=f[0]||('q:'+Object.keys(QS).sort().find(i=>QS[i].cat==='Fizik'));
+   s.adPl=null;s.adMv=null;s.ch={cat:'Fizik',mode:'chain',hist:[x],cur:x,pick:null,flip:false,jump:null};s.scr='chain';R();await wait(1100);
+   await tap(`[data-a=cpick][data-v="${QS[x.slice(2)].correct}"]`,2000)}
+  await point('.adskhint',3200);
+
+  step(18,'bugun');cap('Sadeleşme · Bugün','Bugün’de ada için tek satır','Rafta bekleyen parçalar ve sakinlerin soruları aynı satırda. Düğme duruma göre “Yerleştir” ya da “Git” oluyor ve doğrudan adayı açıyor.','Bekleyen bir şey yoksa satır hiç çıkmıyor.');
+  await home('gok');await tap('.bgday',1500);{const r=$('.bgrow[data-a=adopen]');if(r)await point(r,3000)}
+
+  step(19);cap('','merak. 3.3','Gökyüzü boş başlıyor, takımyıldızlar şekilleriyle doğuyor, adını sen koyuyor ve paylaşıyorsun. Yıldız Adası üç boyutlu: dönüyor, yaklaşıyor, saatle ve havayla değişiyor. Adada dostluk ve atkılar, yedi sakin evi, can dostu sırları, 21 geçit kemeri, mahalle önizlemesi, sürüklerken önizleme, dokunma tepkileri, ada günlüğü, kart arkasında sakin ve Bugün’de tek satır var.','Önceki sunumdaki altı özellik ve Ada 2 de bu sürümle ana uygulamaya geçti. Kalp, sandık, lig ya da Görevler sekmesi eklenmedi; alt menü aynı beş sekme.');
+  {const r=$('.bgrow[data-a=adopen]');if(r)await tap(r,2600);else{await island()}}
+  await spin3(-120,0);
+  cur.style.opacity=0;document.getElementById('st'+stepN).className='ok';document.getElementById('src').style.display='block';document.getElementById('again').style.display='block'}
+
+const err=e=>{cap('','Tur takıldı',String(e&&e.message||e));document.getElementById('again').style.display='block';console.error(e)};
+document.getElementById('again').onclick=()=>tour().catch(err);
+document.getElementById('go').onclick=()=>{const s=document.getElementById('start');s.classList.add('off');setTimeout(()=>s.remove(),400);tour().catch(err)};
+if(Q.get('oto'))document.getElementById('go').click();
+}</script></body></html>
