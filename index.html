@@ -2866,6 +2866,22 @@ button.bgrow:active{transform:scale(.98);background:rgba(255,255,255,.09)}
 
 /* ---------- demo sadeleştirme: profildeki yan bölümler gizli (geri açmak için bu kuralı sil) ---------- */
 .prof .v3idrow,.prof .adpro,.prof .bgph,.prof .bgcol,.prof .szsw,.prof .pcons{display:none!important}
+
+/* ---------- Ortam Bilgisi: ortamda anlatmalık kısa bilgiler ---------- */
+.obx{position:absolute;inset:0;z-index:60;background:radial-gradient(120% 70% at 50% 0,#3a2d78,#15122e 62%);display:flex;flex-direction:column;color:#fff}
+.obh{flex:none;display:flex;align-items:center;gap:12px;padding:14px 16px 8px}
+.obh button{width:40px;height:40px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:900 16px Nunito,system-ui,sans-serif;cursor:pointer}
+.obh b{flex:1;font:900 19px Nunito,system-ui,sans-serif}.obh small{display:block;font:800 12px Nunito,system-ui,sans-serif;color:#b9aee8}
+.obh em{font:900 13px Nunito,system-ui,sans-serif;font-style:normal;color:#ffe9a8;font-variant-numeric:tabular-nums}
+.obf{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}.obf::-webkit-scrollbar{display:none}
+.obc{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:10px 22px 26px;box-sizing:border-box}
+.obc small{font:900 12px Nunito,system-ui,sans-serif;letter-spacing:.12em;color:var(--c)}
+.obc h3{margin:10px 0 14px;font:900 27px/1.22 Nunito,system-ui,sans-serif}
+.obc p{margin:0 0 22px;font:700 16px/1.5 Nunito,system-ui,sans-serif;color:#d6cff5}
+.obb{display:flex;gap:10px}
+.obb button{flex:1;padding:13px 8px;border-radius:16px;border:2px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:900 14.5px Nunito,system-ui,sans-serif;cursor:pointer}
+.obb button.pri{background:#7c5cf0;border-color:#7c5cf0;box-shadow:0 5px 0 #4a34a8}
+.obb button:active{transform:translateY(2px)}
 </style></head><body>
 <div class="stage"><div class="side"><span class="k">Taslak C · Evrenim</span><h1>Konunu seç ya da rastgele keşfet</h1><p>Evrenim kişisel evren haritan: 7 gezegen (kategori), 22 alt konu, her alt konu bir ders. Yanında "Beni şaşırt" çarkı rastgele yeni bir merak getiriyor. İçerik: merak.'ın 109 soru kartı ve Çınar'ın 160 videosu.</p><div class="anno"><b>Bu ekranda</b><span id="anno"></span></div><a class="alt" href="#" id="reset">↺ Baştan başlat</a></div>
 <div class="phone"><div id="app"></div></div></div>
@@ -9276,10 +9292,61 @@ window.__ad3={on:()=>ad3Live(),bad:()=>AD3_BAD,pt:k=>AD3&&AD3.keyPt(k),sk:c=>AD3
 const KGC={'Spor':'#c8f03c','İnsan Vücudu':'#b794ff','Bulmaca':'#ffe9a8'};
 const kgSvg=c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="${c}" opacity=".14"/><g fill="none" stroke-linecap="round"><path d="M32 32c1-9 12-12 18-5s3 19-9 23" stroke="${c}" stroke-width="5.5" opacity=".95"/><path d="M32 32c-1 9-12 12-18 5s-3-19 9-23" stroke="${c}" stroke-width="5.5" opacity=".95"/><path d="M32 32c6-5 15 0 14 9M32 32c-6 5-15 0-14-9" stroke="#fff" stroke-width="2" opacity=".55"/><circle cx="50" cy="14" r="1.4" fill="#fff" stroke="none"/><circle cx="12" cy="48" r="1.2" fill="#fff" stroke="none"/><circle cx="54" cy="44" r="1" fill="#fff" stroke="none"/></g><circle cx="32" cy="32" r="9" fill="${c}" opacity=".55"/><circle cx="32" cy="32" r="5" fill="#fff"/></svg>`;
 /* başlangıç seçicilerinde yeni alanlar: dokununca Keşfet o filtreyle açılır */
-function kgPick(sz){return Object.keys(KFX).map(n=>`<button data-kgal="${n}" style="--c:${KGC[n]}"><span class="kgpi" style="width:${sz}px;height:${Math.round(sz*.72)}px;--s:${Math.round(sz*1.25)}px">${kgSvg(KGC[n])}</span><span>${n}</span></button>`).join('')}
-function kgRing(){const names=[...Object.keys(KFX),...CATS],vids=DATA.reels.filter(r=>r.video);
+function kgPick(sz){return [...Object.keys(KFX),OBN].map(n=>`<button data-kgal="${n}" style="--c:${KGC[n]}"><span class="kgpi" style="width:${sz}px;height:${Math.round(sz*.72)}px;--s:${Math.round(sz*1.25)}px">${kgSvg(KGC[n])}</span><span>${n}</span></button>`).join('')}
+function kgRing(){const names=[...Object.keys(KFX),OBN,...CATS],vids=DATA.reels.filter(r=>r.video);
   return `<div class="kgring">${names.map((n,i)=>{const a=(i/names.length)*Math.PI*2-Math.PI/2+Math.PI/names.length,c=KGC[n]||CATC[n],cnt=vids.filter(r=>KFX[n]?KFX[n](r):(r.cat===n&&!r.tag)).length;
-    return `<button class="kgal" data-kgal="${n}" style="--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)};--i:${i};--c:${c}" aria-label="${n} galaksisi, ${cnt} video">${kgSvg(c)}<b>${n}</b><small>${cnt} video</small></button>`}).join('')}</div>`}
+    return `<button class="kgal" data-kgal="${n}" style="--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)};--i:${i};--c:${c}" aria-label="${n} galaksisi">${kgSvg(c)}<b>${n}</b><small>${n===OBN?OBD.length+' bilgi':cnt+' video'}</small></button>`}).join('')}</div>`}
+
+/* ---------- Ortam Bilgisi galaksisi ---------- */
+const OBN='Ortam Bilgisi';KGC[OBN]='#ff9de1';
+const OBD=[
+['Tarih','Kleopatra, piramitlerden çok Ay’a inişe yakın yaşadı','Büyük Piramit, Kleopatra doğmadan yaklaşık 2500 yıl önce bitmişti. Ay’a iniş ise ondan yaklaşık 2000 yıl sonra.'],
+['Tarih','Oxford Üniversitesi, Aztek İmparatorluğu’ndan eski','Oxford’da 1096’da ders veriliyordu. Azteklerin başkenti Tenochtitlan ise 1325’te kuruldu.'],
+['Tarih','Tarihin en kısa savaşı bir saatten kısa sürdü','1896’daki İngiltere–Zanzibar Savaşı 38 ile 45 dakika arasında bitti.'],
+['Tarih','Fransa’da giyotinle son idam, Star Wars’un çıktığı yıl yapıldı','İkisi de 1977. Giyotin sanıldığı kadar eski bir geçmişte kalmadı.'],
+['Tarih','Nintendo 1889’da kuruldu','Şirket ilk yıllarında video oyunu değil, elde boyanmış oyun kartları üretiyordu.'],
+['Tarih','Çakmak, kibritten önce icat edildi','Döbereiner’in lambası 1823’te ortaya çıktı. Sürtünmeyle yanan kibrit ise 1826’da.'],
+['Tarih','Ketçap bir zamanlar ilaç diye satıldı','1830’larda Amerika’da domates hapları hazımsızlığa iyi geldiği iddiasıyla pazarlanıyordu.'],
+['Tarih','Lale Hollanda’ya Osmanlı’dan gitti','Lale soğanları Avrupa’ya 16. yüzyılda Osmanlı topraklarından ulaştı. Hollanda’daki lale çılgınlığı ondan sonra başladı.'],
+['Tarih','Noel Baba Antalyalı','Aziz Nikolaos, Patara’da doğdu ve bugünkü Demre’de piskoposluk yaptı.'],
+['Tarih','“Yoğurt” dünyaya Türkçeden yayıldı','İngilizce yogurt, Fransızca yaourt, Almanca Joghurt: hepsi Türkçe “yoğurt” sözcüğünden gelir.'],
+['Uzay','Venüs’te bir gün, bir yıldan uzun','Venüs kendi çevresinde 243 Dünya gününde dönüyor, Güneş’in çevresini ise 225 günde dolanıyor.'],
+['Uzay','Dünya’daki ağaçlar, Samanyolu’ndaki yıldızlardan fazla','Dünya’da yaklaşık 3 trilyon ağaç var. Samanyolu’ndaki yıldız sayısı 100 ile 400 milyar arasında tahmin ediliyor.'],
+['Uzay','Satürn suda yüzerdi','Ortalama yoğunluğu sudan düşük. Yeterince büyük bir okyanus bulunsa batmazdı.'],
+['Uzay','Ay her yıl bizden 3,8 santim uzaklaşıyor','Astronotların Ay’a bıraktığı aynalara lazer tutularak ölçülüyor.'],
+['Uzay','Bir çay kaşığı nötron yıldızı milyarlarca ton çeker','Nötron yıldızında madde o kadar sıkışıktır ki bir kaşığı, bir dağın kütlesine denk gelir.'],
+['Doğa','Yıldırım, Güneş’in yüzeyinden beş kat sıcak','Yıldırımın geçtiği hava yaklaşık 30.000 dereceye çıkıyor. Güneş’in yüzeyi 5.500 derece civarında.'],
+['Doğa','Köpekbalıkları ağaçlardan eski','Köpekbalıkları yaklaşık 450 milyon yıldır var. İlk gerçek ağaçlar ise yaklaşık 380 milyon yıl önce ortaya çıktı.'],
+['Doğa','Bir bulut yüzlerce ton ağırlığında','Ortalama bir kümülüs bulutundaki su yaklaşık 500 ton eder. Damlacıklar çok küçük ve dağınık olduğu için havada kalır.'],
+['Doğa','Everest’in zirvesinde deniz fosili var','Zirvedeki kireçtaşı bir zamanlar deniz tabanıydı. Kıtalar çarpışınca yukarı itildi.'],
+['Doğa','Eyfel Kulesi yazın uzuyor','Demir ısınınca genleşir. Kule sıcak günlerde yaklaşık 15 santim uzar.'],
+['Doğa','Su aynı anda hem kaynayıp hem donabilir','Üçlü nokta denen belirli bir sıcaklık ve basınçta su; katı, sıvı ve gaz hâlinde aynı anda bulunur.'],
+['Biyoloji','Ahtapotun üç kalbi var, kanı da mavi','İki kalp solungaçlara, biri vücuda kan pompalar. Kanındaki oksijeni demir değil bakır taşır.'],
+['Biyoloji','Bal bozulmaz','Mısır mezarlarında bulunan binlerce yıllık balın hâlâ yenebilir olduğu görüldü. Çok az su içerir, bakteri barınamaz.'],
+['Biyoloji','Muz hafif radyoaktif','İçindeki potasyumun küçük bir kısmı radyoaktif. Miktar tamamen zararsız.'],
+['Biyoloji','Vombatın dışkısı küp şeklinde','Bağırsağının son bölümündeki farklı sertlikteki bölgeler dışkıyı köşeli hâle getiriyor.'],
+['Biyoloji','Zürafanın boynunda da yedi omur var','İnsanla aynı sayıda. Fark, her omurun 25 santimi aşabilmesi.'],
+['Biyoloji','Kutup ayısı aslında beyaz değil','Kılları şeffaf ve içi boş, ışığı saçtığı için beyaz görünür. Altındaki deri siyah.'],
+['Biyoloji','Tavuk, T. rex’in yaşayan akrabası','Kuşlar, etçil dinozorların soyundan geliyor. Bugün yaşayan dinozorlar onlar.'],
+['Biyoloji','Yunuslar birbirine adıyla sesleniyor','Her yunusun kendine özgü bir ıslığı var. Diğerleri onu çağırmak için o ıslığı taklit ediyor.'],
+['Biyoloji','Koalanın parmak izi insanınkine çok benziyor','Mikroskop altında bile ayırmak zor. Olay yeri incelemesinde karışabilecek kadar benzer.'],
+['Fizik','İnsanın ses hızını aştığı ilk alet kırbaç','Kırbacın şaklaması, ucunun ses hızını geçerken oluşturduğu küçük bir ses patlamasıdır.'],
+['Doğa','Turuncu havuç sonradan çıktı','İlk havuçlar mor ve sarıydı. Turuncu havuç 17. yüzyılda Hollanda’da yaygınlaştı.']
+];
+function obSeen(){try{return JSON.parse(localStorage.getItem('merak:ortam')||'[]')}catch(e){return []}}
+function obOpen(){const old=app.querySelector('.obx');old&&old.remove();const seen=obSeen();
+  const idx=OBD.map((_,i)=>i).sort(()=>Math.random()-.5).sort((a,b)=>(seen.includes(a)?1:0)-(seen.includes(b)?1:0));
+  const d=document.createElement('div');d.className='obx';d.setAttribute('role','dialog');d.setAttribute('aria-label',OBN);
+  d.innerHTML=`<div class="obh"><button data-ob="x" aria-label="Kapat">✕</button><b>${OBN}<small>Ortamda anlatmalık kısa bilgiler</small></b><em id="obn">1 / ${OBD.length}</em></div>
+  <div class="obf">${idx.map((i,k)=>{const [c,t,x]=OBD[i];return `<div class="obc" data-i="${i}" data-k="${k}" style="--c:${CATC[c]||'#ffe9a8'}"><small>${c.toLocaleUpperCase('tr')}</small><h3>${esc(t)}</h3><p>${esc(x)}</p><div class="obb"><button data-ob="c">Kopyala</button><button class="pri" data-ob="n">Sıradaki ↓</button></div></div>`}).join('')}</div>`;
+  app.appendChild(d);const f=d.querySelector('.obf'),n=d.querySelector('#obn');
+  const mark=k=>{const el=f.children[k];if(!el)return;n.textContent=`${k+1} / ${OBD.length}`;const s=obSeen(),i=+el.dataset.i;if(!s.includes(i)){s.push(i);try{localStorage.setItem('merak:ortam',JSON.stringify(s))}catch(e){}}};mark(0);
+  f.addEventListener('scroll',()=>mark(Math.round(f.scrollTop/(f.clientHeight||1))));
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-ob]');if(!b)return;e.stopPropagation();const a=b.dataset.ob,c=b.closest('.obc');
+    if(a==='x'){d.remove();return}
+    if(a==='n'){const k=+c.dataset.k+1;f.scrollTo({top:(k>=OBD.length?0:k)*f.clientHeight,behavior:'smooth'});return}
+    if(a==='c'){const t=c.querySelector('h3').textContent+'. '+c.querySelector('p').textContent;const ok=()=>{b.textContent='Kopyalandı';setTimeout(()=>{b.textContent='Kopyala'},1400)};
+      try{navigator.clipboard.writeText(t).then(ok,()=>toast('Kopyalanamadı'))}catch(x){toast('Kopyalanamadı')}}})}
 {const g0=vGok;vGok=function(){return g0().replace('<div class="ustar" id="ustar">',kgRing()+'<div class="ustar" id="ustar">')}}
 /* galaksiler gökyüzüyle birlikte döner: motorun kamerasıyla her karede yeniden yerleştirilir */
 let KGRAF=0;
@@ -9289,5 +9356,5 @@ function kgTrack(){cancelAnimationFrame(KGRAF);const ring=document.querySelector
     bs.forEach((b,i)=>{const a=i/N*Math.PI*2-Math.PI/2+Math.PI/N-cam.yaw,sn=Math.sin(a);
       b.style.setProperty('--x',Math.cos(a).toFixed(4));b.style.setProperty('--y',sn.toFixed(4));b.style.scale=(1-.13*sn).toFixed(3);b.style.zIndex=String(Math.round(50-sn*40))})};fr()}
 {const s0=setupSky;setupSky=function(){s0();kgTrack()}}
-app.addEventListener('click',e=>{const g=e.target.closest('[data-kgal]');if(!g)return;e.stopPropagation();try{typeof sClose==='function'&&sClose()}catch(x){}S.bgStack=[];KF={items:[],top:0,scope:g.dataset.kgal,ans:{}};S.scr='home';S.tab='kesfet';render()});
+app.addEventListener('click',e=>{const g=e.target.closest('[data-kgal]');if(!g)return;e.stopPropagation();if(g.dataset.kgal===OBN){try{typeof sClose==='function'&&sClose()}catch(x){}obOpen();return}try{typeof sClose==='function'&&sClose()}catch(x){}S.bgStack=[];KF={items:[],top:0,scope:g.dataset.kgal,ans:{}};S.scr='home';S.tab='kesfet';render()});
 }</script></body></html>
