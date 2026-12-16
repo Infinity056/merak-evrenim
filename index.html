@@ -3058,7 +3058,7 @@ let KF={items:[],top:0,scope:'all',ans:{}};
 /* Keşfet'e özel ek filtreler: gezegen değil, video etiketi */
 const KBUL=['zihin-zehirli-sise-bulmacasi','zihin-uc-kapi-araba','zihin-iki-fitil-45-dakika','zihin-iki-bekci-tek-soru','zihin-kopru-fener-17-dakika','zihin-iki-bidon-dort-litre','zihin-sekiz-bilye'];
 const KFX={'Spor':r=>r.tag==='Spor','İnsan Vücudu':r=>r.tag==='İnsan Vücudu','Bulmaca':r=>KBUL.includes(r.id)};
-function kfPick(kind){let pool=kind==='r'?DATA.reels.filter(r=>r.video).map(r=>'r:'+r.id):DATA.qs.map(q=>'q:'+q.id);if(KF.scope!=='all')pool=pool.filter(x=>KFX[KF.scope]?(x.startsWith('r:')&&KFX[KF.scope](R[x.slice(2)])):itemCat(x)===KF.scope);
+function kfPick(kind){let pool=kind==='r'?DATA.reels.filter(r=>r.video).map(r=>'r:'+r.id):DATA.qs.map(q=>'q:'+q.id);if(KF.scope!=='all')pool=pool.filter(x=>KFX[KF.scope]?(x.startsWith('r:')&&KFX[KF.scope](R[x.slice(2)])):(itemCat(x)===KF.scope&&!(x.startsWith('r:')&&R[x.slice(2)].tag)));/* etiketli (Spor, İnsan Vücudu) videolar yalnız kendi filtresinde */
   const recent=new Set(KF.items.slice(-12));let f=pool.filter(x=>!KF.items.includes(x)&&!S.seen.includes(x));if(!f.length)f=pool.filter(x=>!KF.items.includes(x));if(!f.length)f=pool.filter(x=>!recent.has(x));if(!f.length)f=pool;
   if(kind==='r'){const v=f.filter(x=>R[x.slice(2)].video);if(v.length&&Math.random()<.55)f=v}
   const last=KF.items.length?itemCat(KF.items[KF.items.length-1]):null;const g=f.filter(x=>itemCat(x)!==last);if(g.length)f=g;
@@ -3072,7 +3072,7 @@ function kfCard(x,i){const q=QS[x.slice(2)],pk=KF.ans[i],cat=q.cat;
   <div class="opts">${q.options.map((o,k)=>`<button class="opt ${pk==null?'':k===q.correct?'ok':k===pk?'no':''}" data-kq="${i}:${k}" ${pk!=null?'disabled':''}><span class="n">${pk!=null&&k===q.correct?'✓':k+1}</span>${esc(o)}</button>`).join('')}</div>
   ${pk!=null?`<p class="kwhy">${esc(q.explain)}</p>`:''}</div>${pk!=null?`<button class="knext" data-knext="${i}">Sıradaki ↓</button>`:''}`}
 function vKesfet(){if(!KF.items.length)kfMore(10);
-  const chips=['all',...CATS,...Object.keys(KFX)].map(c=>`<button class="cp ${KF.scope===c?'on':''}" data-kscope="${c}">${c==='all'?'Hepsi':c}</button>`).join('');
+  const chips=['all',...Object.keys(KFX),...CATS].map(c=>`<button class="cp ${KF.scope===c?'on':''}" data-kscope="${c}">${c==='all'?'Hepsi':c}</button>`).join('');
   return `<div class="kwrap"><div class="feed" id="kfeed">${KF.items.map(kfSlot).join('')}</div><div class="kchips cps" id="kchips">${chips}</div></div>`}
 function setupKesfet(){const feed=document.getElementById('kfeed');if(!feed)return;let cur=null,curC=null,pend=0;const chips=document.getElementById('kchips');
   const deact=()=>{if(curC){curC.destroy();CTRLS=CTRLS.filter(c=>c!==curC);curC=null}if(cur&&cur.dataset.r)cur.innerHTML=kfPoster(R[cur.dataset.r])};
