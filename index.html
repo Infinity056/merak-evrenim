@@ -3082,7 +3082,12 @@ function setupKesfet(){const feed=document.getElementById('kfeed');if(!feed)retu
       curC=mountReel(el,r,{noQ:true,onEnd:c=>{const x='r:'+r.id;if(!S.seen.includes(x)){S.seen.push(x);addXp(1);toast('+1 puan · kartlarına eklendi');scheduleSave()}
         if(!el.querySelector('.endc')){const e=document.createElement('div');const eq=null;/* Keşfet'te video sorusu yok */e.className='endc'+(eq?' hasq':'');
           e.innerHTML=eq?`<small>VİDEO SORUSU</small><h5>${esc(eq.q)}</h5><div class="eqo">${eq.o.map((o,k)=>`<button class="opt" data-eq="${k}"><span class="n">${k+1}</span>${esc(o)}</button>`).join('')}</div><p class="eqr"></p><div class="eqb"><button data-kre>Tekrar izle</button><button data-knext="${i}">Sıradaki ↓</button></div>`:`<h5>${esc(r.title)}</h5><button data-kre>Tekrar izle</button><button data-knext="${i}">Sıradaki ↓</button>`;
-          el.appendChild(e);e.querySelector('[data-kre]').onclick=ev=>{ev.stopPropagation();e.remove();c.replay()};
+          el.appendChild(e);
+          /* otomatik geçiş: 3 sn sonra sıradaki video; karta dokununca durur */
+          const nb=e.querySelector('[data-knext]');let left=3;nb.textContent=`Sıradaki · ${left}`;
+          const tm=setInterval(()=>{if(!e.isConnected||cur!==sl){clearInterval(tm);return}if(document.hidden)return;left--;if(left<=0){clearInterval(tm);nb.click()}else nb.textContent=`Sıradaki · ${left}`},1000);
+          e.addEventListener('click',()=>{clearInterval(tm);nb.textContent='Sıradaki ↓'});
+          e.querySelector('[data-kre]').onclick=ev=>{ev.stopPropagation();clearInterval(tm);e.remove();c.replay()};
           e.querySelectorAll('[data-eq]').forEach(bt=>bt.onclick=ev=>{ev.stopPropagation();const k=+bt.dataset.eq,ok=k===eq.c;e.querySelectorAll('[data-eq]').forEach((x,j)=>{x.disabled=true;if(j===eq.c)x.classList.add('ok');else if(j===k)x.classList.add('no')});
             e.querySelector('.eqr').textContent=ok?'Doğru! +2 puan':'Doğrusu: '+eq.o[eq.c];beep(ok);if(ok)addXp(2);scheduleSave()})}}});curC.play_();cmAttach(el,r.id)}
     ahead(i);
@@ -6253,7 +6258,7 @@ const BG_NOT=[[/ahtapot/,'Ahtapotun iki kalbi kanı solungaçlara, üçüncüsü
   return h.replace('<div class="ssort"',`<div class="bgnote2"><div class="bgn2h"><b>Aslında…</b><span>${BI.check(11)} Ekip onayladı</span></div><p>${esc(n[1])}</p><small>Kaynak: ${esc(n[2])} · notu yazan ${esc(n[3])}</small></div><div class="ssort"`)}}
 
 /* ---------- A6 bugünlük bu kadar (Keşfet) ---------- */
-const BG_KF=12;
+const BG_KF=Infinity;/* Keşfet sonsuz: günlük sınır kartı çıkmaz */
 {const ic=itemCat;itemCat=function(x){return x==='end:'?null:ic(x)}}
 {const k0=kfMore;kfMore=function(n){if(KF.items.includes('end:')){if(!KF.bgMore)return;return k0(n)}
   k0(n);if(!KF.bgMore&&KF.items.length>=BG_KF){KF.items=KF.items.slice(0,BG_KF);KF.items.push('end:')}}}
