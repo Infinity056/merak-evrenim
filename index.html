@@ -3726,7 +3726,7 @@ function uniStart(cv){const ctx=cv.getContext('2d');const dpr=Math.min(2,window.
   const P=new Map();let down=null,pinch0=0,dist0=0;
   const pd=e=>{cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);idle=0;cam.vy=0;if(P.size===1){down={x:e.clientX,y:e.clientY,t:performance.now(),m:0};if(onOrbi(...cvXY(e)))OB.classList.add('dn')}if(P.size===2){OB&&OB.classList.remove('dn');const [a,b]=[...P.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);dist0=cam.tdist}};
   const pm=e=>{if(!P.has(e.pointerId))return;const pr=P.get(e.pointerId);const dx=e.clientX-pr[0],dy=e.clientY-pr[1];P.set(e.pointerId,[e.clientX,e.clientY]);idle=0;
-    if(P.size===1&&down){down.m+=Math.abs(dx)+Math.abs(dy);if(down.m>6){OB&&OB.classList.remove('dn');cam.tyaw=null;uStar(null);cam.yaw+=dx*.0055;cam.vy=dx*.0055*60;cam.tpitch=cam.pitch=Math.max(PMIN,Math.min(PMAX,cam.pitch+dy*.0035))}}
+    if(P.size===1&&down){down.m+=Math.abs(dx)+Math.abs(dy);if(down.m>6){OB&&OB.classList.remove('dn');cam.tyaw=null;uStar(null);cam.yaw+=dx*.0055;cam.vy=dx*.0055*60/* dikey çevirme kapalı: gökyüzü yalnızca sağa sola döner */}}
     else if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0)cam.tdist=Math.max(DMIN,Math.min(DMAX,dist0*pinch0/d));if(down)down.m=99}};
   const pu=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);OB&&OB.classList.remove('dn');if(P.size===0&&down){if(down.m<8&&performance.now()-down.t<450){cam.vy=0;const r=cv.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)}down=null}};
   const wh=e=>{e.preventDefault();cam.tdist=Math.max(DMIN,Math.min(DMAX,cam.tdist*(1+e.deltaY*.0012)));idle=0};
@@ -6478,7 +6478,7 @@ function uniKis(cv){const ctx=cv.getContext('2d');const dpr=Math.min(2,window.de
   const P=new Map();let down=null,pinch0=0,dist0=0;
   const pd=e=>{cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);idle=0;cam.vy=0;if(P.size===1)down={x:e.clientX,y:e.clientY,t:performance.now(),m:0};if(P.size===2){const [a,b]=[...P.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);dist0=cam.tdist}};
   const pm=e=>{if(!P.has(e.pointerId))return;const pr=P.get(e.pointerId);const dx=e.clientX-pr[0],dy=e.clientY-pr[1];P.set(e.pointerId,[e.clientX,e.clientY]);idle=0;
-    if(P.size===1&&down){down.m+=Math.abs(dx)+Math.abs(dy);if(down.m>6){cam.tyaw=null;uStar(null);cam.yaw+=dx*.0055;cam.vy=dx*.0055*60;cam.tpitch=cam.pitch=Math.max(PMIN,Math.min(PMAX,cam.pitch+dy*.0035))}}
+    if(P.size===1&&down){down.m+=Math.abs(dx)+Math.abs(dy);if(down.m>6){cam.tyaw=null;uStar(null);cam.yaw+=dx*.0055;cam.vy=dx*.0055*60/* dikey çevirme kapalı: gökyüzü yalnızca sağa sola döner */}}
     else if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0)cam.tdist=Math.max(DMIN,Math.min(DMAX,dist0*pinch0/d));if(down)down.m=99}};
   const pu=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size===0&&down){if(down.m<8&&performance.now()-down.t<450){cam.vy=0;const r=cv.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)}down=null}};
   const wh=e=>{e.preventDefault();cam.tdist=Math.max(DMIN,Math.min(DMAX,cam.tdist*(1+e.deltaY*.0012)));idle=0};
