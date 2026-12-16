@@ -2847,6 +2847,21 @@ button.bgrow:active{transform:scale(.98);background:rgba(255,255,255,.09)}
 @media (prefers-reduced-motion:reduce){.ad3q{animation:none}}
 /* adaya çemberle girerken arkada beyaz telefon zemini görünmesin */
 .phone:has(.adscr),#app:has(> .adscr){background:#0f0c28}
+
+/* ---------- Gökyüzü: alan galaksileri (dokun → Keşfet o filtreyle açılır) ---------- */
+.kgring{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .3s}
+.uni.foc .kgring{opacity:0;visibility:hidden}
+.kgal{position:absolute;left:calc(50% + var(--x)*39%);top:calc(49% + var(--y)*23%);width:74px;margin:-37px 0 0 -37px;padding:0;border:0;background:none;color:#fff;cursor:pointer;pointer-events:auto;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent;animation:kgbob 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
+.kgal:active{filter:brightness(1.35)}
+.kgal svg{display:block;width:58px;height:58px;transform:rotate(-18deg) scaleY(.62);filter:drop-shadow(0 0 8px var(--c))}
+.kgal svg g{transform-origin:32px 32px;animation:kgspin 26s linear infinite}
+.kgal b{margin-top:-9px;font:900 11.5px/1.15 Nunito,system-ui,sans-serif;text-shadow:0 1px 4px #0b0820,0 0 10px #0b0820;white-space:nowrap}
+.kgal small{font:800 9.5px/1.2 Nunito,system-ui,sans-serif;color:var(--c);text-shadow:0 1px 4px #0b0820}
+@keyframes kgbob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes kgspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.kgal,.kgal svg g{animation:none}}
+@media(max-height:820px){.kgal{top:calc(44% + var(--y)*19%)}.kgal svg{width:52px;height:52px}}
+@media(max-height:640px){.kgal{top:calc(43% + var(--y)*17%)}.kgal svg{width:44px;height:44px}.kgal small{display:none}}
 </style></head><body>
 <div class="stage"><div class="side"><span class="k">Taslak C · Evrenim</span><h1>Konunu seç ya da rastgele keşfet</h1><p>Evrenim kişisel evren haritan: 7 gezegen (kategori), 22 alt konu, her alt konu bir ders. Yanında "Beni şaşırt" çarkı rastgele yeni bir merak getiriyor. İçerik: merak.'ın 109 soru kartı ve Çınar'ın 160 videosu.</p><div class="anno"><b>Bu ekranda</b><span id="anno"></span></div><a class="alt" href="#" id="reset">↺ Baştan başlat</a></div>
 <div class="phone"><div id="app"></div></div></div>
@@ -9248,4 +9263,13 @@ app.addEventListener('dblclick',e=>{if(e.target.classList&&e.target.classList.co
 window.__ad3={on:()=>ad3Live(),bad:()=>AD3_BAD,pt:k=>AD3&&AD3.keyPt(k),sk:c=>AD3&&AD3.skPt(c),orbi:()=>AD3&&AD3.orbiPt(),st:()=>AD3&&AD3.state(),
   eng:()=>AD3,t:()=>AD3_T};
 
+
+/* ---------- Gökyüzü: alan galaksileri ---------- */
+const KGC={'Spor':'#c8f03c','İnsan Vücudu':'#b794ff','Bulmaca':'#ffe9a8'};
+const kgSvg=c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="${c}" opacity=".14"/><g fill="none" stroke-linecap="round"><path d="M32 32c1-9 12-12 18-5s3 19-9 23" stroke="${c}" stroke-width="5.5" opacity=".95"/><path d="M32 32c-1 9-12 12-18 5s-3-19 9-23" stroke="${c}" stroke-width="5.5" opacity=".95"/><path d="M32 32c6-5 15 0 14 9M32 32c-6 5-15 0-14-9" stroke="#fff" stroke-width="2" opacity=".55"/><circle cx="50" cy="14" r="1.4" fill="#fff" stroke="none"/><circle cx="12" cy="48" r="1.2" fill="#fff" stroke="none"/><circle cx="54" cy="44" r="1" fill="#fff" stroke="none"/></g><circle cx="32" cy="32" r="9" fill="${c}" opacity=".55"/><circle cx="32" cy="32" r="5" fill="#fff"/></svg>`;
+function kgRing(){const names=[...Object.keys(KFX),...CATS],vids=DATA.reels.filter(r=>r.video);
+  return `<div class="kgring">${names.map((n,i)=>{const a=(i/names.length)*Math.PI*2-Math.PI/2+Math.PI/names.length,c=KGC[n]||CATC[n],cnt=vids.filter(r=>KFX[n]?KFX[n](r):(r.cat===n&&!r.tag)).length;
+    return `<button class="kgal" data-kgal="${n}" style="--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)};--i:${i};--c:${c}" aria-label="${n} galaksisi, ${cnt} video">${kgSvg(c)}<b>${n}</b><small>${cnt} video</small></button>`}).join('')}</div>`}
+{const g0=vGok;vGok=function(){return g0().replace('<div class="ustar" id="ustar">',kgRing()+'<div class="ustar" id="ustar">')}}
+app.addEventListener('click',e=>{const g=e.target.closest('[data-kgal]');if(!g)return;e.stopPropagation();KF={items:[],top:0,scope:g.dataset.kgal,ans:{}};S.scr='home';S.tab='kesfet';render()});
 }</script></body></html>
