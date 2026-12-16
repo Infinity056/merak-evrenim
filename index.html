@@ -2857,6 +2857,7 @@ button.bgrow:active{transform:scale(.98);background:rgba(255,255,255,.09)}
 .kgal svg g{transform-origin:32px 32px;animation:kgspin 26s linear infinite}
 .kgal b{margin-top:-9px;font:900 11.5px/1.15 Nunito,system-ui,sans-serif;text-shadow:0 1px 4px #0b0820,0 0 10px #0b0820;white-space:nowrap}
 .kgal small{font:800 9.5px/1.2 Nunito,system-ui,sans-serif;color:var(--c);text-shadow:0 1px 4px #0b0820}
+.kgpi{display:flex;align-items:center;justify-content:center}.kgpi svg{width:var(--s);height:var(--s);flex:none;transform:rotate(-18deg) scaleY(.62);filter:drop-shadow(0 0 6px var(--c))}
 @keyframes kgbob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 @keyframes kgspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.kgal,.kgal svg g{animation:none}}
@@ -5694,6 +5695,7 @@ const M={items:[],cur:null,done:false,busy:false,open:{},rep:{},rto:null,f:{},ta
 function socOpenM(){M.items=[];M.cur=null;M.done=false;M.open={};M.rep={};M.rto=null;M.compose=false;S.mret={scr:S.scr,tab:S.tab};S.scr='meydan';render()}
 function mChips(){const f=M.f,on=(k,v)=>f[k]===v;const ch=[`<button class="mc${!f.topic&&!f.school&&!f.city?' on':''}" data-x="fclr">Hepsi</button>`];
   CATS.forEach(c=>ch.push(`<button class="mc${on('topic',c)?' on':''}" data-x="fset" data-k="topic" data-v="${c}" style="--c:${CATC[c]}">${typeof cico==='function'?cico(c,14):''}${c}</button>`));
+  Object.keys(KFX).forEach(c=>ch.push(`<button class="mc${on('topic',c)?' on':''}" data-x="fset" data-k="topic" data-v="${c}" style="--c:${KGC[c]}">${c}</button>`));
   const sc=[...new Set([...(f.school?[f.school]:[]),...M.tags.school])],ci=[...new Set([...(f.city?[f.city]:[]),...M.tags.city])];
   sc.forEach(v=>ch.push(`<button class="mc${on('school',v)?' on':''}" data-x="fset" data-k="school" data-v="${esc(v)}">${ICO.school(13)}${esc(v)}</button>`));
   ci.forEach(v=>ch.push(`<button class="mc${on('city',v)?' on':''}" data-x="fset" data-k="city" data-v="${esc(v)}">${ICO.pin(13)}${esc(v)}</button>`));
@@ -5734,7 +5736,7 @@ function mCompose(){const f=M.f;const s=sSheet(`<div class="sshh"><b>Meydana yaz
   <p class="slab">Etiket ekle <small>(isteğe bağlı, seni bulmalarını kolaylaştırır)</small></p>
   <label class="sfld">${ICO.school(15)}<input class="m-school" list="okullar" maxlength="60" placeholder="Okul / üniversite" value="${esc(f.school||'')}"></label><datalist id="okullar">${OKULLAR.map(o=>`<option value="${o}">`).join('')}</datalist>
   <label class="sfld">${ICO.pin(15)}<select class="m-city"><option value="">Şehir</option>${ILLER.map(c=>`<option${f.city===c?' selected':''}>${c}</option>`).join('')}</select></label>
-  <div class="mtop" role="radiogroup" aria-label="İlgi alanı">${CATS.map(c=>`<button type="button" class="mc${f.topic===c?' on':''}" data-x="mtopic" data-v="${c}" style="--c:${CATC[c]}">${typeof cico==='function'?cico(c,14):''}${c}</button>`).join('')}</div>
+  <div class="mtop" role="radiogroup" aria-label="İlgi alanı">${CATS.map(c=>`<button type="button" class="mc${f.topic===c?' on':''}" data-x="mtopic" data-v="${c}" style="--c:${CATC[c]}">${typeof cico==='function'?cico(c,14):''}${c}</button>`).join('')}${Object.keys(KFX).map(c=>`<button type="button" class="mc${f.topic===c?' on':''}" data-x="mtopic" data-v="${c}" style="--c:${KGC[c]}">${c}</button>`).join('')}</div>
   <button class="b3" data-x="mpost">Paylaş</button>`,'tall');
   const ta=s.querySelector('textarea');ta.addEventListener('input',()=>{s.querySelector('.scnt').textContent=ta.value.length+'/500';s.querySelector('.serr').textContent=''});setTimeout(()=>ta.focus(),250)}
 function mSearch(){const f=M.f;sSheet(`<div class="sshh"><b>Okul ya da şehre göre bul</b></div>
@@ -6730,7 +6732,7 @@ function v3Tabs(){const nv=app.querySelector('.tabs.dark');if(!nv)return;const i
 vSplash=function(){return `<div class="scr night v3spl"><div class="center"><div class="v3orbit" aria-hidden="true"><div class="v3o-ring"></div><div class="v3o-or">${orbi('happy',150)}</div><span class="v3o-p a">${kplanet('Uzay',74,{tight:1})}</span><span class="v3o-p b">${kplanet('Zihin',58,{tight:1})}</span><span class="v3o-p c">${kplanet('Biyoloji',66,{tight:1})}</span><span class="v3o-s s1">${spk(16)}</span><span class="v3o-s s2">${spk(11,'#fff')}</span><span class="v3o-s s3">${spk(13)}</span></div><div class="word">m<i>e</i>rak<i>.</i></div><p class="v3tag">Her soru, yeni bir evren.</p></div><div class="foot"><button class="b3" data-a="go" data-v="start">Başla</button><button class="b3 ghost" data-a="auth" data-v="login" style="margin-top:12px">Zaten hesabım var</button></div></div>`};
 
 /* ---------- 4) başla: gezegen karoları ---------- */
-{const s0=vStart;vStart=function(){return s0().replace(/<div class="spick">[\s\S]*?<\/div>/,`<div class="spick v3pick">${CATS.map(c=>`<button data-a="chain" data-v="${c}" style="--c:${CATC[c]}">${kplanet(c,70,{tight:1})}<span>${c}</span></button>`).join('')}</div>`).replace('✦ Beni şaşırt',`${spk(16,'#fff',false)} Beni şaşırt`).replace(`${orbi('happy',110)}`,orbi('happy',96))}}
+{const s0=vStart;vStart=function(){return s0().replace(/<div class="spick">[\s\S]*?<\/div>/,`<div class="spick v3pick">${CATS.map(c=>`<button data-a="chain" data-v="${c}" style="--c:${CATC[c]}">${kplanet(c,70,{tight:1})}<span>${c}</span></button>`).join('')}${kgPick(70)}</div>`).replace('✦ Beni şaşırt',`${spk(16,'#fff',false)} Beni şaşırt`).replace(`${orbi('happy',110)}`,orbi('happy',96))}}
 
 /* ---------- 5) giriş / profil oluştur: gece ---------- */
 {const a0=vAuth;vAuth=function(){return a0().replace('<div class="scr">','<div class="scr night2 v3auth">')}}
@@ -6970,20 +6972,23 @@ const V4A={q:'',c:'all'};
 const V4MAG=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>`;
 const V4PLAY=`<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>`;
 function v4Find(){const q=v4N(V4A.q).trim(),ws=q.split(/\s+/).filter(Boolean);if(!ws.length)return [];
-  return v4Ix().filter(o=>V4A.c==='all'||o.c===V4A.c).map(o=>{let s=0;for(const w of ws){if(o.h.includes(w))s+=3;else if(o.b.includes(w))s+=1;else return null}return [s,o]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,40).map(a=>a[1])}
+  return v4Ix().filter(o=>V4A.c==='all'||(KFX[V4A.c]?(o.x.startsWith('r:')&&KFX[V4A.c](R[o.x.slice(2)])):o.c===V4A.c)).map(o=>{let s=0;for(const w of ws){if(o.h.includes(w))s+=3;else if(o.b.includes(w))s+=1;else return null}return [s,o]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,40).map(a=>a[1])}
 function v4Hl(t){const ws=v4N(V4A.q).split(/\s+/).filter(w=>w.length>1);let o=esc(t);if(!ws.length)return o;
   /* vurgulama: normalize edilmiş metinde konumu bul, asıl metinden kes */
   const n=v4N(t);const marks=[];ws.forEach(w=>{let i=n.indexOf(w);if(i>=0)marks.push([i,i+w.length])});if(!marks.length)return o;marks.sort((a,b)=>a[0]-b[0]);
   let r='',p=0;marks.forEach(([a,b])=>{if(a<p)return;r+=esc(t.slice(p,a))+'<mark>'+esc(t.slice(a,b))+'</mark>';p=b});return r+esc(t.slice(p))}
-function v4Res(){const L=v4Find();if(!V4A.q.trim())return v4Subs();
+function v4Res(){const L=v4Find();if(!V4A.q.trim())return KFX[V4A.c]?v4Vids():v4Subs();
   if(!L.length)return `<div class="v4bos">${orbi('think',64)}<b>"${esc(V4A.q)}" için bir şey bulamadım</b><small>Başka bir kelime dene ya da kategoriyi "Hepsi" yap.</small></div>`;
-  return `<p class="v4rn">${L.length} sonuç</p>`+L.map(o=>{const isR=o.x.startsWith('r:'),sn=S.seen.includes(o.x);return `<button class="v4r" data-a="v4go" data-v="${o.x}" style="--c:${CATC[o.c]}"><span class="v4ri">${isR?V4PLAY:kplanet(o.c,30,{tight:1,icon:0})}</span><span class="v4rt"><b>${v4Hl(o.t)}</b><small>${isR?'Video':'Merak kartı'} · ${o.c}${o.s?' · '+esc(o.s):''}</small></span>${sn?`<span class="v4rs" aria-label="Görüldü">${starSvgIcon()}</span>`:''}</button>`}).join('')}
+  return `<p class="v4rn">${L.length} sonuç</p>`+L.map(o=>{const isR=o.x.startsWith('r:'),sn=S.seen.includes(o.x);return `<button class="v4r" data-a="v4go" data-v="${o.x}" style="--c:${CATC[o.c]}"><span class="v4ri">${isR?V4PLAY:kplanet(o.c,30,{tight:1,icon:0})}</span><span class="v4rt"><b>${v4Hl(o.t)}</b><small>${isR?'Video':'Merak kartı'} · ${(isR&&R[o.x.slice(2)].tag)||o.c}${o.s?' · '+esc(o.s):''}</small></span>${sn?`<span class="v4rs" aria-label="Görüldü">${starSvgIcon()}</span>`:''}</button>`}).join('')}
+/* Spor / İnsan Vücudu / Bulmaca seçiliyken alt konu yerine o alanın videoları */
+function v4Vids(){const L=DATA.reels.filter(r=>r.video&&KFX[V4A.c](r));
+  return `<h3 class="bgh3">${V4A.c} videoları <em>${L.length} video</em></h3>`+L.map(r=>{const x='r:'+r.id,sn=S.seen.includes(x);return `<button class="v4r" data-a="v4go" data-v="${x}" style="--c:${KGC[V4A.c]}"><span class="v4ri">${V4PLAY}</span><span class="v4rt"><b>${esc(r.title)}</b><small>Video · ${V4A.c}</small></span>${sn?`<span class="v4rs" aria-label="Görüldü">${starSvgIcon()}</span>`:''}</button>`}).join('')}
 function v4SubP(sb){const it=[...sb.qs.map(i=>'q:'+i),...sb.reels.map(i=>'r:'+i)],d=it.filter(x=>S.seen.includes(x)).length;return [d,it.length]}
 function v4Subs(){const subs=DATA.subs.filter(s=>V4A.c==='all'||s.cat===V4A.c),tot=DATA.subs.length,done=DATA.subs.filter(s=>{const [d,t]=v4SubP(s);return d===t}).length;
   return `<h3 class="bgh3">${V4A.c==='all'?`${tot} alt konu`:V4A.c+' alt konuları'} <em>${done?done+' tanesi tamam':'henüz biten yok'}</em></h3><div class="v4subs">${subs.map(s=>{const [d,t]=v4SubP(s),p=d/t;return `<button class="v4sb${d===t?' tam':''}" data-a="v4sub" data-v="${s.id}" style="--c:${CATC[s.cat]}"><span class="v4ri">${kplanet(s.cat,30,{tight:1,icon:0})}</span><span class="v4rt"><b>${esc(s.t)}</b><small>${d}/${t} · ${s.qs.length} kart, ${s.reels.length} video</small><i class="bgbar"><i style="width:${p*100}%;background:${CATC[s.cat]}"></i></i></span></button>`}).join('')}</div>`}
 OV.ara=function(){const sug=['kara delik','uyku','deprem','yapay zekâ','Osmanlı','ışık'];
   const body=`<div class="v4sbox"><span class="v4mag">${V4MAG(20)}</span><input id="v4q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ne merak ediyorsun? ör. kara delik" value="${esc(V4A.q)}" aria-label="Merak ara">${V4A.q?'<button class="v4clr" data-a="v4clr" aria-label="Temizle">✕</button>':''}</div>
-  <div class="v4cats">${['all',...CATS].map(c=>`<button class="${V4A.c===c?'on':''}" data-a="v4cat" data-v="${c}" style="--c:${c==='all'?'#7c5cf0':CATC[c]}">${c==='all'?'Hepsi':c}</button>`).join('')}</div>
+  <div class="v4cats">${['all',...Object.keys(KFX),...CATS].map(c=>`<button class="${V4A.c===c?'on':''}" data-a="v4cat" data-v="${c}" style="--c:${c==='all'?'#7c5cf0':CATC[c]||KGC[c]}">${c==='all'?'Hepsi':c}</button>`).join('')}</div>
   ${V4A.q?'':`<div class="v4sug">${sug.map(s=>`<button data-a="v4sug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
   <div id="v4res">${v4Res()}</div>`;
   return bgWrap('Ara',`${DATA.qs.length} merak kartı · ${DATA.reels.length} video`,body,'v4ara')};
@@ -8700,7 +8705,7 @@ vStart=function(){
   <ol class="v5steps"><li><i>${spk(15,'#ffd34d',false)}</i><span><b>Bir merak çöz</b>Bir yıldız yanar</span></li><li><i class="ln"></i><span><b>Yıldızlar birleşir</b>Bir şekil belirir</span></li><li><i>${IC.star?IC.star(16):'★'}</i><span><b>Takımyıldız doğar</b>Adını sen koyarsın</span></li></ol>
   </div><div class="foot"><button class="b3" data-a="chain" data-v="all">${spk(16,'#fff',false)} İlk yıldızımı yak</button><button class="skip lt" data-a="v5kat">Konu seçerek başla</button></div></div>`};
 function v5Kat(){bgSheet(`<div class="sshh"><b>Nereden başlayalım?</b><small>Seçtiğin gökyüzünden bir merakla başlarsın. Sonra her yere gidebilirsin.</small></div>
-  <div class="v5kat">${CATS.map(c=>`<button data-a="chain" data-v="${c}" style="--c:${CATC[c]}">${kplanet(c,52,{tight:1})}<span>${c}</span></button>`).join('')}</div>
+  <div class="v5kat">${CATS.map(c=>`<button data-a="chain" data-v="${c}" style="--c:${CATC[c]}">${kplanet(c,52,{tight:1})}<span>${c}</span></button>`).join('')}${kgPick(52)}</div>
   <button class="sopt ghost" data-x="sclose">Vazgeç</button>`,'v5sh')}
 
 /* ---------- 2) Gökyüzü ekranı: sade üst şerit, boş gökyüzü, paylaş ---------- */
@@ -9267,6 +9272,8 @@ window.__ad3={on:()=>ad3Live(),bad:()=>AD3_BAD,pt:k=>AD3&&AD3.keyPt(k),sk:c=>AD3
 /* ---------- Gökyüzü: alan galaksileri ---------- */
 const KGC={'Spor':'#c8f03c','İnsan Vücudu':'#b794ff','Bulmaca':'#ffe9a8'};
 const kgSvg=c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="${c}" opacity=".14"/><g fill="none" stroke-linecap="round"><path d="M32 32c1-9 12-12 18-5s3 19-9 23" stroke="${c}" stroke-width="5.5" opacity=".95"/><path d="M32 32c-1 9-12 12-18 5s-3-19 9-23" stroke="${c}" stroke-width="5.5" opacity=".95"/><path d="M32 32c6-5 15 0 14 9M32 32c-6 5-15 0-14-9" stroke="#fff" stroke-width="2" opacity=".55"/><circle cx="50" cy="14" r="1.4" fill="#fff" stroke="none"/><circle cx="12" cy="48" r="1.2" fill="#fff" stroke="none"/><circle cx="54" cy="44" r="1" fill="#fff" stroke="none"/></g><circle cx="32" cy="32" r="9" fill="${c}" opacity=".55"/><circle cx="32" cy="32" r="5" fill="#fff"/></svg>`;
+/* başlangıç seçicilerinde yeni alanlar: dokununca Keşfet o filtreyle açılır */
+function kgPick(sz){return Object.keys(KFX).map(n=>`<button data-kgal="${n}" style="--c:${KGC[n]}"><span class="kgpi" style="width:${sz}px;height:${Math.round(sz*.72)}px;--s:${Math.round(sz*1.25)}px">${kgSvg(KGC[n])}</span><span>${n}</span></button>`).join('')}
 function kgRing(){const names=[...Object.keys(KFX),...CATS],vids=DATA.reels.filter(r=>r.video);
   return `<div class="kgring">${names.map((n,i)=>{const a=(i/names.length)*Math.PI*2-Math.PI/2+Math.PI/names.length,c=KGC[n]||CATC[n],cnt=vids.filter(r=>KFX[n]?KFX[n](r):(r.cat===n&&!r.tag)).length;
     return `<button class="kgal" data-kgal="${n}" style="--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)};--i:${i};--c:${c}" aria-label="${n} galaksisi, ${cnt} video">${kgSvg(c)}<b>${n}</b><small>${cnt} video</small></button>`}).join('')}</div>`}
@@ -9279,5 +9286,5 @@ function kgTrack(){cancelAnimationFrame(KGRAF);const ring=document.querySelector
     bs.forEach((b,i)=>{const a=i/N*Math.PI*2-Math.PI/2+Math.PI/N-cam.yaw,sn=Math.sin(a);
       b.style.setProperty('--x',Math.cos(a).toFixed(4));b.style.setProperty('--y',sn.toFixed(4));b.style.scale=(1-.13*sn).toFixed(3);b.style.zIndex=String(Math.round(50-sn*40))})};fr()}
 {const s0=setupSky;setupSky=function(){s0();kgTrack()}}
-app.addEventListener('click',e=>{const g=e.target.closest('[data-kgal]');if(!g)return;e.stopPropagation();KF={items:[],top:0,scope:g.dataset.kgal,ans:{}};S.scr='home';S.tab='kesfet';render()});
+app.addEventListener('click',e=>{const g=e.target.closest('[data-kgal]');if(!g)return;e.stopPropagation();try{typeof sClose==='function'&&sClose()}catch(x){}S.bgStack=[];KF={items:[],top:0,scope:g.dataset.kgal,ans:{}};S.scr='home';S.tab='kesfet';render()});
 }</script></body></html>
