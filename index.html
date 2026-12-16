@@ -9271,5 +9271,13 @@ function kgRing(){const names=[...Object.keys(KFX),...CATS],vids=DATA.reels.filt
   return `<div class="kgring">${names.map((n,i)=>{const a=(i/names.length)*Math.PI*2-Math.PI/2+Math.PI/names.length,c=KGC[n]||CATC[n],cnt=vids.filter(r=>KFX[n]?KFX[n](r):(r.cat===n&&!r.tag)).length;
     return `<button class="kgal" data-kgal="${n}" style="--x:${Math.cos(a).toFixed(3)};--y:${Math.sin(a).toFixed(3)};--i:${i};--c:${c}" aria-label="${n} galaksisi, ${cnt} video">${kgSvg(c)}<b>${n}</b><small>${cnt} video</small></button>`}).join('')}</div>`}
 {const g0=vGok;vGok=function(){return g0().replace('<div class="ustar" id="ustar">',kgRing()+'<div class="ustar" id="ustar">')}}
+/* galaksiler gökyüzüyle birlikte döner: motorun kamerasıyla her karede yeniden yerleştirilir */
+let KGRAF=0;
+function kgTrack(){cancelAnimationFrame(KGRAF);const ring=document.querySelector('.kgring');if(!ring)return;const bs=[...ring.children],N=bs.length;let ly=null;
+  const fr=()=>{if(!ring.isConnected)return;KGRAF=requestAnimationFrame(fr);let cam=null;try{cam=UNI&&UNI.state&&UNI.state.cam}catch(e){}
+    if(!cam||typeof cam.yaw!=='number'||cam.yaw===ly)return;ly=cam.yaw;
+    bs.forEach((b,i)=>{const a=i/N*Math.PI*2-Math.PI/2+Math.PI/N-cam.yaw,sn=Math.sin(a);
+      b.style.setProperty('--x',Math.cos(a).toFixed(4));b.style.setProperty('--y',sn.toFixed(4));b.style.scale=(1-.13*sn).toFixed(3);b.style.zIndex=String(Math.round(50-sn*40))})};fr()}
+{const s0=setupSky;setupSky=function(){s0();kgTrack()}}
 app.addEventListener('click',e=>{const g=e.target.closest('[data-kgal]');if(!g)return;e.stopPropagation();KF={items:[],top:0,scope:g.dataset.kgal,ans:{}};S.scr='home';S.tab='kesfet';render()});
 }</script></body></html>
