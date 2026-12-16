@@ -3032,7 +3032,7 @@ mountReel=function(el,r,o={}){if(!r.video)return _mountReel(el,r,o);
   CTRLS.filter(c=>c.shared).forEach(c=>c.destroy());CTRLS=CTRLS.filter(c=>!c.shared);
   VPOOL.forEach(x=>{if(x!==v&&!x.paused)x.pause()});v.pause();el.querySelector('.vslot').appendChild(v);v.muted=!SOUND_ON;try{if(v.currentTime>.05)v.currentTime=0}catch(e){}
   const pz=el.querySelector('.paused'),bar=el.querySelector('.vbar i'),sq=el.querySelector('.stopq'),mb=el.querySelector('.vmute'),pst=el.querySelector('.vposter');
-  const C={el,r,ended:false,stopped:false,qDone:!r.vq,raf:0,shared:true};
+  const C={el,r,ended:false,stopped:false,qDone:!r.vq||!!o.noQ,raf:0,shared:true};
   const watch=()=>{cancelAnimationFrame(C.raf);if(v.paused||C.qDone)return;if(v.currentTime>=r.vq.at){v.pause();showQ();return}C.raf=requestAnimationFrame(watch)};
   on('playing',()=>{pst.style.opacity=0;watch()});if(v.readyState>=2)pst.style.opacity=0;else on('loadeddata',()=>{pst.style.opacity=0});
   function showQ(){C.stopped=true;el.classList.add('asking');const q=r.vq;sq.hidden=false;sq.innerHTML=`<small>DUR, TAHMİN ET</small><h5>${esc(q.q)}</h5><div class="opts">${q.o.map((x,i)=>`<button class="opt" data-sa="${i}"><span class="n">${i+1}</span>${esc(x)}</button>`).join('')}</div><p></p>`}
@@ -3045,7 +3045,7 @@ mountReel=function(el,r,o={}){if(!r.video)return _mountReel(el,r,o);
     v.play().catch(err=>{if(C.dead)return;if(err&&err.name==='NotAllowedError'&&!v.muted){v.muted=true;mb.hidden=false;v.play().catch(()=>{pz.hidden=false})}else pz.hidden=false})};
   C.pause=u=>{v.pause();if(u)pz.hidden=false};
   C.skip=()=>{v.pause();C.qDone=true;sq.hidden=true;el.classList.remove('asking');C.stopped=false;if(!C.ended){C.ended=true;bar.style.width='100%';if(o.onEnd)o.onEnd(C)}};
-  C.replay=()=>{C.ended=false;C.qDone=!r.vq;v.currentTime=0;C.play_()};
+  C.replay=()=>{C.ended=false;C.qDone=!r.vq||!!o.noQ;v.currentTime=0;C.play_()};
   C.destroy=()=>{C.dead=true;cancelAnimationFrame(C.raf);ac.abort();v.pause();v.muted=true;if(VACT===v)VACT=null;if(v.parentNode===el.querySelector('.vslot'))v.remove()};
   mb.addEventListener('click',e=>{e.stopPropagation();SOUND_ON=true;v.muted=false;mb.hidden=true;if(v.paused)C.play_()});
   el.addEventListener('click',e=>{const sa=e.target.closest('[data-sa]');if(sa){if(!sa.disabled)answerQ(+sa.dataset.sa);return}if(e.target.closest('.stopq'))return;const lk=e.target.closest('[data-like]');if(lk){S.liked[r.id]=!S.liked[r.id];lk.classList.toggle('on');return}
@@ -3055,12 +3055,12 @@ mountReel=function(el,r,o={}){if(!r.video)return _mountReel(el,r,o);
 function heartBurst(el,e){const h=document.createElement('div');h.className='hburst';h.innerHTML=HEART;const b=el.getBoundingClientRect();h.style.left=(e.clientX-b.left)+'px';h.style.top=(e.clientY-b.top)+'px';el.appendChild(h);setTimeout(()=>h.remove(),800)}
 /* ---------- keşfet akışı ---------- */
 let KF={items:[],top:0,scope:'all',ans:{}};
-function kfPick(kind){let pool=kind==='r'?DATA.reels.map(r=>'r:'+r.id):DATA.qs.map(q=>'q:'+q.id);if(KF.scope!=='all')pool=pool.filter(x=>itemCat(x)===KF.scope);
+function kfPick(kind){let pool=kind==='r'?DATA.reels.filter(r=>r.video).map(r=>'r:'+r.id):DATA.qs.map(q=>'q:'+q.id);if(KF.scope!=='all')pool=pool.filter(x=>itemCat(x)===KF.scope);
   const recent=new Set(KF.items.slice(-12));let f=pool.filter(x=>!KF.items.includes(x)&&!S.seen.includes(x));if(!f.length)f=pool.filter(x=>!KF.items.includes(x));if(!f.length)f=pool.filter(x=>!recent.has(x));if(!f.length)f=pool;
   if(kind==='r'){const v=f.filter(x=>R[x.slice(2)].video);if(v.length&&Math.random()<.55)f=v}
   const last=KF.items.length?itemCat(KF.items[KF.items.length-1]):null;const g=f.filter(x=>itemCat(x)!==last);if(g.length)f=g;
   return f[Math.floor(Math.random()*f.length)]}
-function kfMore(n=6){const pat=['r','q','r','q','q'];for(let i=0;i<n;i++){const k=pat[KF.items.length%pat.length];const x=kfPick(k);if(x)KF.items.push(x)}}
+function kfMore(n=6){const pat=['r']/* Keşfet: yalnızca video */;for(let i=0;i<n;i++){const k=pat[KF.items.length%pat.length];const x=kfPick(k);if(x)KF.items.push(x)}}
 function kfSlot(x,i){if(x.startsWith('r:')){const r=R[x.slice(2)];return `<div class="slot" data-i="${i}" data-r="${r.id}">${kfPoster(r)}</div>`}
   return `<div class="slot" data-i="${i}"><div class="qcard kq" id="kq${i}">${kfCard(x,i)}</div></div>`}
 function kfPoster(r){return `<div class="reel kpost"><img class="fr on" src="${r.frames[0]}" alt="" loading="lazy" decoding="async"><div class="kpmeta"><span class="chip">${typeof cico==='function'?cico(r.cat,16):planet(CATC[r.cat],18)}${(r.tag||r.cat).toLocaleUpperCase('tr')}</span></div></div>`}
@@ -3076,8 +3076,8 @@ function setupKesfet(){const feed=document.getElementById('kfeed');if(!feed)retu
   const ahead=i=>{for(let k=Math.max(0,i-1);k<=i+3&&k<KF.items.length;k++){if(k===i)continue;const x=KF.items[k];if(x.startsWith('r:'))warm(R[x.slice(2)]);else{const im=new Image();void im}}};
   const act=sl=>{if(sl===cur)return;deact();cur=sl;const i=+sl.dataset.i;
     if(sl.dataset.r){const r=R[sl.dataset.r];sl.innerHTML=reelHTML(r);const el=sl.querySelector('.reel');
-      curC=mountReel(el,r,{onEnd:c=>{const x='r:'+r.id;if(!S.seen.includes(x)){S.seen.push(x);addXp(1);toast('+1 puan · kartlarına eklendi');scheduleSave()}
-        if(!el.querySelector('.endc')){const e=document.createElement('div');const eq=r.quiz&&r.quiz[0];e.className='endc'+(eq?' hasq':'');
+      curC=mountReel(el,r,{noQ:true,onEnd:c=>{const x='r:'+r.id;if(!S.seen.includes(x)){S.seen.push(x);addXp(1);toast('+1 puan · kartlarına eklendi');scheduleSave()}
+        if(!el.querySelector('.endc')){const e=document.createElement('div');const eq=null;/* Keşfet'te video sorusu yok */e.className='endc'+(eq?' hasq':'');
           e.innerHTML=eq?`<small>VİDEO SORUSU</small><h5>${esc(eq.q)}</h5><div class="eqo">${eq.o.map((o,k)=>`<button class="opt" data-eq="${k}"><span class="n">${k+1}</span>${esc(o)}</button>`).join('')}</div><p class="eqr"></p><div class="eqb"><button data-kre>Tekrar izle</button><button data-knext="${i}">Sıradaki ↓</button></div>`:`<h5>${esc(r.title)}</h5><button data-kre>Tekrar izle</button><button data-knext="${i}">Sıradaki ↓</button>`;
           el.appendChild(e);e.querySelector('[data-kre]').onclick=ev=>{ev.stopPropagation();e.remove();c.replay()};
           e.querySelectorAll('[data-eq]').forEach(bt=>bt.onclick=ev=>{ev.stopPropagation();const k=+bt.dataset.eq,ok=k===eq.c;e.querySelectorAll('[data-eq]').forEach((x,j)=>{x.disabled=true;if(j===eq.c)x.classList.add('ok');else if(j===k)x.classList.add('no')});
