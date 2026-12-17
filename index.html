@@ -2940,6 +2940,13 @@ button.bgrow:active{transform:scale(.98);background:rgba(255,255,255,.09)}
 #app .rside .vspd{width:36px;height:36px;min-height:36px;border:1.6px solid #fff;border-radius:50%;font:700 12px system-ui!important;margin-top:2px}
 #app .rside .vspd.on{background:none!important}
 #app .rside button:active{opacity:.6}
+.svid{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 4px;padding:8px;border:0;border-radius:14px;background:#1C1C1E;color:#fff;text-align:left;cursor:pointer;font-family:inherit}
+.svid img{flex:none;width:46px;height:62px;border-radius:8px;object-fit:cover;background:#2C2C2E}
+.svid span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.svid small{font:600 10.5px system-ui;letter-spacing:.06em;color:#AEAEB2}
+.svid b{font:600 14px/1.25 system-ui;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.svid em{flex:none;font:600 13px system-ui;font-style:normal;color:#fff;background:#0A84FF;border-radius:999px;padding:8px 12px}
+.svid:active{opacity:.7}
 .obx{background:#000}.obb button{border:0;background:#1C1C1E;border-radius:14px}.obb button.pri{background:#0A84FF;box-shadow:none}.obh button{border:0;background:#1C1C1E}
 </style>
 </head><body>
@@ -5624,6 +5631,10 @@ const SOC=(()=>{
     if(vB){add({video_id:vB,author:'u:ali',body:'Bunun bir de sınavda çıkma ihtimali var mı?',tag:'soru',like_count:2,created_at:t-6*h});
       add({video_id:vB,author:'u:zeynep',body:'Videonun sonundaki soru çok iyiydi.',tag:'yorum',like_count:3,created_at:t-9*h})}
     if(vC)add({video_id:vC,author:'u:mert',body:'Bunu deneyen oldu mu?',tag:'soru',like_count:1,created_at:t-2*d});
+    {const vS=((DATA.reels||[]).find(r=>r.video&&r.tag==='Spor')||{}).id,vI=((DATA.reels||[]).find(r=>r.video&&r.tag==='İnsan Vücudu')||{}).id;
+      if(vS){const q=add({video_id:vS,author:'u:kaan',body:'Bunu maçta gerçekten deneyen oldu mu, işe yarıyor mu?',tag:'soru',like_count:11,created_at:t-70*m});
+        add({video_id:vS,author:'u:ali',parent_id:q.id,body:'Halı sahada denedim, herkes güldü ama gol oldu.',like_count:7,created_at:t-45*m})}
+      if(vI)add({video_id:vI,author:'u:zeynep',body:'Bu herkeste aynı mı, yoksa kişiden kişiye değişiyor mu?',tag:'soru',like_count:6,created_at:t-110*m})}
     const mm=[{author:'u:ece',body:"Boğaziçi'ndeyim, uzay seven var mı? Kampüste gözlem gecesi yapmak istiyoruz.",school:'Boğaziçi Üniversitesi',city:'İstanbul',topic:'Uzay',like_count:21,created_at:t-50*m},
       {author:'u:kaan',body:'Ankara\'da fizik olimpiyatına hazırlanan var mı? Beraber soru çözelim.',city:'Ankara',topic:'Fizik',school:'Lise',like_count:8,created_at:t-4*h},
       {author:'u:zeynep',body:'İzmir\'den biyoloji seven, YKS\'ye hazırlanan arkadaş arıyorum.',city:'İzmir',topic:'Biyoloji',like_count:12,created_at:t-7*h},
@@ -5735,6 +5746,7 @@ function sItem(p,o={}){const q=p.tag==='soru'&&!p.parent_id;const tags=[];
     <div class="sih"><b>${esc(p.nick||'?')}</b>${q?`<span class="sq">${ICO.qmark(12)}Soru</span>`:''}${p.demo?'<span class="sdemo">örnek</span>':''}<small>${sAgo(p.created_at)}</small></div>
     ${tags.length?`<div class="stgs">${tags.join('')}</div>`:''}
     <p class="sit">${esc(p.body)}</p>
+    ${o.vid&&p.kind==='video'&&!p.parent_id&&R[p.video_id]?(r=>`<button class="svid" data-x="tgo" data-v="${esc(r.id)}"><img src="${r.frames[0]}" alt="" loading="lazy"><span><small>${esc((r.tag||r.cat).toLocaleUpperCase('tr'))} · VİDEO</small><b>${esc(r.title)}</b></span><em>Videoyu izle</em></button>`)(R[p.video_id]):''}
     <div class="sia"><button class="sl${p.liked?' on':''}" data-x="like" data-id="${esc(p.id)}" aria-label="Beğen" aria-pressed="${!!p.liked}">${ICO.heart(17,p.liked)}<span>${p.like_count||''}</span></button>
       <button data-x="reply" data-id="${esc(p.parent_id||p.id)}" data-n="${esc(p.nick||'')}">${ICO.reply(16)}Cevapla</button>
       <button class="smore" data-x="more" data-id="${esc(p.id)}" aria-label="Diğer">${ICO.more(18)}</button></div>
@@ -5779,18 +5791,22 @@ function mChips(){const f=M.f,on=(k,v)=>f[k]===v;const ch=[`<button class="mc${!
   sc.forEach(v=>ch.push(`<button class="mc${on('school',v)?' on':''}" data-x="fset" data-k="school" data-v="${esc(v)}">${ICO.school(13)}${esc(v)}</button>`));
   ci.forEach(v=>ch.push(`<button class="mc${on('city',v)?' on':''}" data-x="fset" data-k="city" data-v="${esc(v)}">${ICO.pin(13)}${esc(v)}</button>`));
   ch.push(`<button class="mc srch" data-x="fsearch">${ICO.plus(13)}Okul / şehir</button>`);return ch.join('')}
-OV.meydan=function(){return `<div class="scr night2 soc">${sHead('Meydan','Merak edenler burada buluşuyor')}
+OV.meydan=function(){return `<div class="scr night2 soc">${sHead('Meydan','Videolar üzerine sorular ve yorumlar')}
   <div class="mchips" id="mchips">${mChips()}</div>
   <div class="sbd" id="sbd"><div class="sptr" id="sptr">${ICO.refresh(18)}<span>Yenilemek için bırak</span></div>
     <button class="mnew" data-x="mcompose">${sAv((SOC.st.prof||{}).nick||(ACC&&ACC.name)||'?',36)}<span>Okulun, şehrin, merak ettiğin… Ne paylaşmak istersin?</span></button>
     <div id="slist"><p class="sload">Yükleniyor…</p></div><div id="ssen"></div></div>
   <div id="sfoot"></div></div>`};
-async function mLoad(reset){const g=++M.gen;if(reset){M.items=[];M.cur=null;M.done=false}if(M.done)return;M.busy=true;
-  try{const rows=await SOC.feed({kind:'meydan',sort:'new',cur:M.cur,...M.f});if(g!==M.gen)return;M.items=M.items.concat(rows);M.done=rows.length<20;const l=rows[rows.length-1];if(l)M.cur={score:l.score,created_at:l.created_at,id:l.id};M.err=null}
+async function mLoad(reset){const g=++M.gen;if(reset){M.items=[];M.cur=null;M.done=false;M.vdone=false}if(M.done)return;M.busy=true;
+  try{/* Meydan'da asıl içerik: videolara yazılan soru ve yorumlar; ardından serbest gönderiler */
+    let vrows=[];const f=M.f;
+    if(!M.vdone){M.vdone=true;if(!f.school&&!f.city){vrows=(await SOC.feed({kind:'video',sort:'new'})).filter(p=>R[p.video_id]);
+      if(f.topic)vrows=vrows.filter(p=>{const r=R[p.video_id];return typeof KFX!=='undefined'&&KFX[f.topic]?KFX[f.topic](r):(r.cat===f.topic&&!r.tag)})}}
+    const rows=await SOC.feed({kind:'meydan',sort:'new',cur:M.cur,...M.f});if(g!==M.gen)return;M.items=M.items.concat(vrows,rows);M.done=rows.length<20;const l=rows[rows.length-1];if(l)M.cur={score:l.score,created_at:l.created_at,id:l.id};M.err=null}
   catch(e){if(g!==M.gen)return;M.err=socCode(e)}M.busy=false;mPaint()}
 function mPaint(){const el=document.getElementById('slist');if(!el)return;const f=M.f,any=f.topic||f.school||f.city;
   if(M.err&&!M.items.length){el.innerHTML=sEmpty('Meydana şu an ulaşılamıyor','Bağlantını kontrol edip yenile.');return}
-  el.innerHTML=M.items.length?M.items.map(p=>sItem(p,{open:M.open[p.id],replies:M.rep[p.id]})).join('')+(M.done?'':'<p class="sload">Yükleniyor…</p>')
+  el.innerHTML=M.items.length?M.items.map(p=>sItem(p,{open:M.open[p.id],replies:M.rep[p.id],vid:true})).join('')+(M.done?'':'<p class="sload">Yükleniyor…</p>')
     :sEmpty(any?'Bu filtrede henüz kimse yok':'Meydan henüz sessiz',any?'İlk yazan sen ol, benzer meraktakiler seni bulsun.':'İlk gönderiyi sen yaz: okulun, şehrin ya da merak ettiğin bir şey.')}
 async function mTags(){try{M.tags=await SOC.topTags();const c=document.getElementById('mchips');if(c)c.innerHTML=mChips()}catch(e){}}
 
@@ -5868,7 +5884,7 @@ function setReplyUI(r){const f=document.getElementById('sfoot');if(!f)return;con
 async function sSend(btn){const f=document.getElementById('sfoot'),ta=f&&f.querySelector('.sin');if(!ta)return;const body=ta.value.trim();const err=f.querySelector('.serr');if(!body)return;
   if(!(await sGate()))return;const isT=S.scr==='tartis',X=isT?T:M,rto=X.rto;
   btn.disabled=true;err.textContent='';
-  try{const p=await SOC.post(isT?{kind:'video',video_id:T.vid,parent_id:rto?rto.id:null,body,tag:rto?null:T.tag}:{kind:'meydan',parent_id:rto.id,body});
+  try{const p=await SOC.post(isT?{kind:'video',video_id:T.vid,parent_id:rto?rto.id:null,body,tag:rto?null:T.tag}:(par=>par&&par.kind==='video'?{kind:'video',video_id:par.video_id,parent_id:rto.id,body}:{kind:'meydan',parent_id:rto.id,body})(M.items.find(q=>q.id===rto.id)));
     ta.value='';ta.dispatchEvent(new Event('input'));
     if(p.parent_id){const par=X.items.find(x=>x.id===p.parent_id);if(par){par.reply_count=(par.reply_count||0)+1;if(X.rep[par.id]&&X.open[par.id])X.rep[par.id]=X.rep[par.id].concat(p);else{try{X.rep[par.id]=await SOC.replies(par.id)}catch(er){X.rep[par.id]=[p]}if(!X.rep[par.id].some(q=>q.id===p.id))X.rep[par.id].push(p)}X.open[par.id]=true}}
     else{X.items.unshift(p)}
@@ -5885,6 +5901,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!
   if(x==='back'){sClose();const v=document.querySelector('.tv video');v&&v.pause();const r=S.scr==='tartis'?S.tret:S.scr==='meydan'?S.mret:S.aret;S.scr=(r&&r.scr)||'home';S.tab=(r&&r.tab)||S.tab;render();return}
   if(x==='refresh'){if(S.scr==='sadmin'){adLoad();return}SOC.st.cntAt={};if(isT){tLoad(true);SOC.counts([T.vid])}else{mLoad(true);mTags()}toast('Yenilendi');return}
   if(x==='sort'){T.sort=b.dataset.v;app.querySelectorAll('.ssort button').forEach(k=>{k.classList.toggle('on',k===b);k.setAttribute('aria-selected',k===b)});document.getElementById('slist').innerHTML='<p class="sload">Yükleniyor…</p>';tLoad(true);return}
+  if(x==='tgo'){sClose();socOpenT(b.dataset.v);return}
   if(x==='tplay'){const r=R[T.vid];const v=document.createElement('video');v.src=r.video;v.poster=r.frames[0];v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.className='tvv';b.replaceWith(v);v.play().catch(()=>{});return}
   if(x==='ttag'){T.tag=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(k=>{k.classList.toggle('on',k===b);k.setAttribute('aria-checked',k===b)});return}
   if(x==='like'){if(!(await sGate()))return;const p=sFind(id);if(!p)return;const on=!p.liked;p.liked=on;p.like_count=Math.max(0,(p.like_count||0)+(on?1:-1));
