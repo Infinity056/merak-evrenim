@@ -2947,6 +2947,40 @@ button.bgrow:active{transform:scale(.98);background:rgba(255,255,255,.09)}
 .svid b{font:600 14px/1.25 system-ui;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .svid em{flex:none;font:600 13px system-ui;font-style:normal;color:#fff;background:#0A84FF;border-radius:999px;padding:8px 12px}
 .svid:active{opacity:.7}
+/* ---------- Halat çekme: aynı telefonda iki kişilik düello ---------- */
+.hcgo{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 12px;padding:14px;border:0;border-radius:16px;background:#0A84FF;color:#fff;text-align:left;cursor:pointer;font-family:inherit}
+.hcgo span{flex:1}.hcgo b{display:block;font:700 18px system-ui}.hcgo small{display:block;margin-top:2px;font:500 13.5px/1.3 system-ui;color:#fff;opacity:.9}
+.hcgo i{font:600 22px system-ui;font-style:normal}
+.hcx{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;background:#000;color:#fff;font-family:system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hch{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px;overflow:hidden;flex:1 1 0;min-height:0}
+.hch.p1{padding-right:46px}.hch.p2{padding-left:46px}
+.hch.p2{transform:rotate(180deg);background:#1A1206}.hch.p1{background:#06121F}
+.hcw{display:flex;align-items:center;justify-content:space-between}.hcw b{font:700 15px system-ui}.p1 .hcw b{color:#4DA3FF}.p2 .hcw b{color:#FFB340}
+.hcc{font:600 11px system-ui;letter-spacing:.08em;color:#AEAEB2}
+.hcq{margin:0;font:600 17px/1.28 system-ui;min-height:44px}
+.hcos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hco{min-height:52px;padding:6px 8px;border:0;border-radius:14px;background:#1C1C1E;color:#fff;font:600 14.5px/1.2 system-ui;cursor:pointer}
+.hco.ok{background:#1F7A3A!important}.hco.no{background:#8A1F1A!important}.hco.dim{opacity:.4}
+.hch.lock .hco{pointer-events:none}
+.hcm{min-height:20px;font:600 13.5px system-ui;color:#EBEBF5;text-align:center}
+.hcr{flex:none;height:2px;background:#3A3A3C}
+/* dikey halat: düğüm, soruyu bilen oyuncuya doğru çekilir */
+.hcl{position:absolute;top:0;bottom:0;right:8px;width:30px;z-index:6;pointer-events:none}
+.hcrp{position:absolute;left:11px;top:0;bottom:0;width:8px;border-radius:4px;background:repeating-linear-gradient(180deg,#D8C28A 0 9px,#8F7A45 9px 18px);background-position-y:0;transition:background-position-y .5s cubic-bezier(.2,.9,.3,1.25)}
+.hcg{position:absolute;left:0;width:30px;height:4px;border-radius:2px}
+.hcg.g1{top:85%;background:#0A84FF}.hcg.g2{top:15%;background:#FF9F0A}
+.hcmid{position:absolute;left:5px;width:20px;top:calc(50% - 1px);height:2px;background:#fff;opacity:.5}
+.hck{position:absolute;left:0;top:calc(50% - 15px);width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid #FF453A;box-shadow:0 2px 8px rgba(0,0,0,.6);transition:top .5s cubic-bezier(.2,.9,.3,1.25),transform .3s}
+.hcl.tug1 .hcrp{animation:hctug1 .5s}.hcl.tug2 .hcrp{animation:hctug2 .5s}
+@keyframes hctug1{30%{transform:translateY(10px) scaleX(.8)}}@keyframes hctug2{30%{transform:translateY(-10px) scaleX(.8)}}
+.hcv{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:inherit}
+.hcv h2{margin:0;font:700 26px system-ui}.hcv p{margin:0;font:500 15px/1.4 system-ui;color:#AEAEB2;max-width:300px}
+.hcb{min-width:200px;min-height:54px;border:0;border-radius:16px;font:600 17px system-ui;color:#fff;cursor:pointer}
+.p1 .hcb{background:#0A84FF}.p2 .hcb{background:#C77700}.hcb.on{background:#1F7A3A!important}
+.hcb.sec{min-height:44px;background:#2C2C2E!important;font-size:15px}
+.hcn{font:700 72px system-ui}
+.hcs{display:flex;gap:5px}.hcs i{width:14px;height:6px;border-radius:3px;background:#3A3A3C}.p1 .hcs i.on{background:#0A84FF}.p2 .hcs i.on{background:#FF9F0A}
+@media(prefers-reduced-motion:reduce){.hck,.hcrp{transition:none}.hcl.tug1 .hcrp,.hcl.tug2 .hcrp{animation:none}}
 .obx{background:#000}.obb button{border:0;background:#1C1C1E;border-radius:14px}.obb button.pri{background:#0A84FF;box-shadow:none}.obh button{border:0;background:#1C1C1E}
 </style>
 </head><body>
@@ -9434,4 +9468,35 @@ function kgTrack(){cancelAnimationFrame(KGRAF);const ring=document.querySelector
       b.style.setProperty('--x',Math.cos(a).toFixed(4));b.style.setProperty('--y',sn.toFixed(4));b.style.scale=(1-.13*sn).toFixed(3);b.style.zIndex=String(Math.round(50-sn*40))})};fr()}
 {const s0=setupSky;setupSky=function(){s0();kgTrack()}}
 app.addEventListener('click',e=>{const g=e.target.closest('[data-kgal]');if(!g)return;e.stopPropagation();if(g.dataset.kgal===OBN){try{typeof sClose==='function'&&sClose()}catch(x){}obOpen();return}try{typeof sClose==='function'&&sClose()}catch(x){}S.bgStack=[];KF={items:[],top:0,scope:g.dataset.kgal,ans:{}};S.scr='home';S.tab='kesfet';render()});
+
+/* ---------- Halat çekme: aynı telefonda iki kişilik düello ---------- */
+function hcOpen(){const old=app.querySelector('.hcx');old&&old.remove();try{CTRLS.forEach(c=>c.pause&&c.pause())}catch(e){}
+  const QS2=DATA.qs.filter(q=>q.options.length===4&&q.q.length<=95&&Math.max(...q.options.map(o=>o.length))<=30),WIN=5,STEP=3.2;
+  const d=document.createElement('div');d.className='hcx';d.setAttribute('role','dialog');d.setAttribute('aria-label','Halat çekme');
+  d.innerHTML='<section class="hch p2"></section><div class="hcr"></div><section class="hch p1"></section><div class="hcl" aria-hidden="true"><i class="hcrp"></i><i class="hcg g2"></i><i class="hcg g1"></i><i class="hcmid"></i><i class="hck"></i></div>';app.appendChild(d);
+  const H={1:d.querySelector('.p1'),2:d.querySelector('.p2')},knot=d.querySelector('.hck'),lane=d.querySelector('.hcl'),rope=d.querySelector('.hcrp');let pos=0,qi=0,order=[],cur=null,ans={},ready={},phase='lobby',tm=0;
+  const nm=p=>p===1?'Mavi':'Turuncu',sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  /* Mavi altta: pos arttıkça düğüm aşağı (Mavi'ye), azaldıkça yukarı (Turuncu'ya) çekilir; ±5 adımda hedef çizgisine varır */
+  const layout=()=>{knot.style.top=`calc(${50+pos*7}% - 15px)`;rope.style.backgroundPositionY=(pos*54)+'px'};
+  const score=p=>{const n=p===1?Math.max(0,pos):Math.max(0,-pos);return `<span class="hcs" aria-label="${n} / ${WIN}">${Array.from({length:WIN},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`};
+  const msg=(p,t)=>{const m=H[p].querySelector('.hcm');if(m)m.textContent=t};
+  function lobby(){phase='lobby';pos=0;ready={};layout();for(const p of [1,2])H[p].innerHTML=`<div class="hcv"><h2>${nm(p)} oyuncu</h2><p>Telefonu aranıza koyun. Aynı soru ikinize de gelir; doğruyu önce bilen halatı çeker. Yanlış basan o soruda bekler.</p><button class="hcb" data-hc="ready" data-p="${p}">Hazırım</button><button class="hcb sec" data-hc="x">Çık</button></div>`}
+  function count(){phase='count';let n=3;const tk=()=>{if(!d.isConnected)return;for(const p of [1,2])H[p].innerHTML=`<div class="hcv"><div class="hcn">${n}</div></div>`;if(n--<=0){order=sh(QS2.map((_,i)=>i));qi=0;next()}else tm=setTimeout(tk,700)};tk()}
+  function next(){phase='q';ans={};cur=QS2[order[qi++%order.length]];const idx=sh([0,1,2,3]);
+    for(const p of [1,2]){H[p].classList.remove('lock');H[p].innerHTML=`<div class="hcw"><b>${nm(p)}</b>${score(p)}</div><div class="hcc">${esc(cur.cat.toLocaleUpperCase('tr'))}</div><p class="hcq">${esc(cur.q)}</p><div class="hcos">${idx.map(k=>`<button class="hco" data-hc="k" data-p="${p}" data-k="${k}">${esc(cur.options[k])}</button>`).join('')}</div><div class="hcm"></div>`}}
+  function pick(p,k,b){if(phase!=='q'||ans[p]!=null)return;ans[p]=k;const ok=k===cur.correct,o=p===1?2:1;H[p].classList.add('lock');
+    if(ok){b.classList.add('ok');pos+=p===1?1:-1;layout();lane.classList.remove('tug1','tug2');void lane.offsetWidth;lane.classList.add('tug'+p);try{beep(true)}catch(e){}fin(p)}else{b.classList.add('no');try{beep(false)}catch(e){}msg(p,'Yanlış. Bu soruda bekliyorsun.');if(ans[o]!=null)fin(0)}}
+  function fin(w){phase='show';for(const p of [1,2]){H[p].classList.add('lock');H[p].querySelectorAll('.hco').forEach(b=>{if(+b.dataset.k===cur.correct)b.classList.add('ok');else if(!b.classList.contains('no'))b.classList.add('dim')});msg(p,w===0?'İkiniz de bilemediniz.':w===p?'Sen çektin!':nm(w)+' çekti.')}
+    knot.style.transform='scale(1.25)';setTimeout(()=>{knot.style.transform=''},300);tm=setTimeout(()=>{if(!d.isConnected)return;Math.abs(pos)>=WIN?end(pos>0?1:2):next()},1500)}
+  function end(w){phase='end';for(const p of [1,2])H[p].innerHTML=`<div class="hcv"><h2>${w===p?'Kazandın!':'Kaybettin'}</h2><p>${w===p?'Halat sende.':nm(w)+' halatı çekti.'}</p><button class="hcb" data-hc="again">Tekrar oyna</button><button class="hcb sec" data-hc="x">Çık</button></div>`}
+  d.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hc]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.hc;
+    if(a==='x'){clearTimeout(tm);d.remove();return}
+    if(a==='ready'){ready[b.dataset.p]=1;b.classList.add('on');b.textContent='Hazır';if(ready[1]&&ready[2])setTimeout(count,350);return}
+    if(a==='again'){clearTimeout(tm);lobby();return}
+    if(a==='k')pick(+b.dataset.p,+b.dataset.k,b)});
+  d.addEventListener('click',e=>e.stopPropagation());d.addEventListener('contextmenu',e=>e.preventDefault());
+  d.__t={state:()=>({pos,phase}),pick:(p,right)=>{const k=right?cur.correct:(cur.correct+1)%4;pick(p,k,H[p].querySelector('[data-k="'+k+'"]'))}};
+  lobby();return d}
+{const d0=vDuelloTab;vDuelloTab=function(){return d0().replace('<div class="dtab">','<div class="dtab"><button class="hcgo" data-hcgo="1"><span><b>Halat çekme</b><small>Aynı telefonda iki kişi. Doğruyu önce bilen halatı çeker.</small></span><i aria-hidden="true">›</i></button>')}}
+app.addEventListener('click',e=>{if(e.target.closest('[data-hcgo]')){e.stopPropagation();hcOpen()}});
 }</script></body></html>
